@@ -746,8 +746,8 @@ async function bossBattle(key) {
 async function whiteout() {
   S.mode = 'world';
   await say('Todos os seus aliados foram derrotados...');
-  G.money = Math.floor(G.money / 2);
-  await say('Você foi afastado e levado de volta à Superintendência. Metade da verba foi bloqueada.');
+  G.money = Math.floor(G.money * 0.9);   // perder dói pouco: só 10% da verba
+  await say('Você foi afastado e levado de volta à Superintendência. A corregedoria bloqueou 10% da verba.');
   healAll(); const back = G.lastPF || startPos(); G.x = back.x; G.y = back.y; G.dir = 'up'; S.moving = false;
   saveGame(); closeDlg();
 }
@@ -1122,7 +1122,8 @@ async function doMove(side, key) {
   let total = 0, n = 0, eff = 1, crits = 0, survived = false;
   for (; n < hits && def.hp > 0; n++) {
     const r = calcDamage(att, def, mv, B.st[side], B.st[o]);
-    let dmg = r.dmg; eff = r.eff; if (r.crit > 1) crits++;
+    // o lado da PF leva menos dano: selvagens 75%, treinadores e chefões 85% (o jogador ganha mais do que perde)
+    let dmg = side === 'e' && r.dmg > 0 ? Math.max(1, Math.floor(r.dmg * (B.wild ? 0.75 : 0.85))) : r.dmg; eff = r.eff; if (r.crit > 1) crits++;
     if (hasAb(def, 'recurso') && def.hp >= stats(def).hp && dmg >= def.hp) { dmg = def.hp - 1; survived = true; }
     if (eff === 0) break;
     await hitAnim(o);

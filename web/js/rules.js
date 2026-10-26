@@ -101,6 +101,9 @@ const stageMul = s => Math.max(2, 2 + s) / Math.max(2, 2 - s);
 const accMul = s => Math.max(3, 3 + s) / Math.max(3, 3 - s);
 
 // Dano da 3ª geração. Retorna { dmg, eff, crit }.
+// Dano pela fórmula da 3ª geração, escalado pela metade: as batalhas duram 3 a 5 turnos, como no Pokémon,
+// em vez de acabar em 1 ou 2 golpes (os golpes aqui são fortes desde o nível 1). Simulação em tests/.
+const DMG_SCALE = 0.5;
 function calcDamage(att, def, mv, stA, stD) {
   const sa = stats(att), sd = stats(def);
   const cat = moveCat(mv);
@@ -115,7 +118,7 @@ function calcDamage(att, def, mv, stA, stD) {
   let dmg = Math.floor(Math.floor(Math.floor(2 * att.lvl / 5 + 2) * pow * A / D) / 50) + 2;
   const eff = typeMult(mv.type, POL[def.id].types);
   const stab = POL[att.id].types.includes(mv.type) ? (hasAb(att, 'especialista') ? 2 : 1.5) : 1;
-  dmg = Math.floor(dmg * crit * stab * eff * (85 + Math.floor(Math.random() * 16)) / 100);
+  dmg = Math.floor(dmg * crit * stab * eff * (85 + Math.floor(Math.random() * 16)) / 100 * DMG_SCALE);
   if (hasAb(def, 'blindagem') && def.hp >= sd.hp) dmg = Math.floor(dmg / 2);
   return { dmg: eff === 0 ? 0 : Math.max(1, dmg), eff, crit };
 }

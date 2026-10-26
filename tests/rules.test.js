@@ -110,7 +110,7 @@ describe('dano', () => {
       const mv = { name:'t', type:'PROPINA', pow:60, acc:100, cat:'fis' };
       const att = makeMon(STARTERS[0], 40);
       const base = POL[STARTERS[1]];
-      POL.__sup = Object.assign({}, base, { types:['DELACAO'], ability: null });   // PROPINA > DELACAO
+      POL.__sup = Object.assign({}, base, { types:['CENTRAO'], ability: null });   // PROPINA > CENTRAO
       POL.__res = Object.assign({}, base, { types:['LAVAGEM'], ability: null });   // PROPINA < LAVAGEM
       POL.__neu = Object.assign({}, base, { types:['NORMAL'], ability: null });
       const mk = id => ({ id, lvl:40, iv:[15,15,15,15,15,15], hp:999, status:null });
