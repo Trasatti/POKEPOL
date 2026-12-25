@@ -8,10 +8,10 @@ const ABILITIES = {
   imunidade:   { name: 'Imunidade Parlamentar', desc: 'Não sofre estados.' },
   blindagem:   { name: 'Blindagem',          desc: 'Recebe metade do dano com a vida cheia.' },
   contato:     { name: 'Rabo Preso',         desc: 'Quem bate nele pode virar INVESTIGADO.' },
-  fujao:       { name: 'Passaporte Pronto',  desc: 'Pode fugir da batalha a qualquer momento.' },
+  fujao:       { name: 'Passaporte Pronto',  desc: 'Pode fugir da batalha enquanto estiver com mais da metade da vida.' },
   verba:       { name: 'Verba de Gabinete',  desc: 'Recupera um pouco de vida a cada turno.' },
   pressao:     { name: 'Pressão do Centrão', desc: 'Os golpes do adversário gastam 2 PP.' },
-  especialista:{ name: 'Especialista',       desc: 'Golpes do próprio tipo ficam ainda mais fortes.' },
+  especialista:{ name: 'Especialista',       desc: 'Golpes da própria classe ficam ainda mais fortes.' },
   recurso:     { name: 'Recurso Infinito',   desc: 'Com a vida cheia, aguenta um golpe fatal com 1 de vida.' },
   acelera:     { name: 'Fuga Rápida',        desc: 'Fica mais rápido a cada turno.' },
   delator:     { name: 'Delação',            desc: 'Ao ser derrotado, baixa a Defesa de quem o derrotou.' },
@@ -24,7 +24,7 @@ const STATUS_INFO = {
 };
 
 // Golpes "especiais" (usam Ataque/Defesa Especial) quando o golpe não declara categoria.
-const SPECIAL_TYPES = new Set(['FAKE', 'DELACAO', 'LAVAGEM', 'CENTRAO']);
+const SPECIAL_TYPES = new Set(['LAVAGEM', 'PODER']);
 const moveCat = mv => mv.cat || (!mv.pow ? 'status' : SPECIAL_TYPES.has(mv.type) ? 'esp' : 'fis');
 const movePP = mv => mv.pp || (!mv.pow ? 20 : mv.pow >= 90 ? 5 : mv.pow >= 75 ? 10 : mv.pow >= 55 ? 15 : 25);
 
@@ -104,6 +104,8 @@ const accMul = s => Math.max(3, 3 + s) / Math.max(3, 3 - s);
 // Dano pela fórmula da 3ª geração, escalado pela metade: as batalhas duram 3 a 5 turnos, como no Pokémon,
 // em vez de acabar em 1 ou 2 golpes (os golpes aqui são fortes desde o nível 1). Simulação em tests/.
 const DMG_SCALE = 0.5;
+// Dano que o lado inimigo causa: um pouco menor, para o jogador vencer mais do que perder.
+const FOE_DMG_WILD = 0.65, FOE_DMG_TRAINER = 0.75;
 function calcDamage(att, def, mv, stA, stD) {
   const sa = stats(att), sd = stats(def);
   const cat = moveCat(mv);
@@ -123,17 +125,23 @@ function calcDamage(att, def, mv, stA, stD) {
   return { dmg: eff === 0 ? 0 : Math.max(1, dmg), eff, crit };
 }
 
-// Captura da 3ª geração: retorna nº de balançadas (4 = preso).
-function catchShakes(foe, ballRate) {
-  const p = POL[foe.id], max = stats(foe).hp;
-  let rate = p.catch || (p.cr ? Math.round(p.cr * 255) : p.w >= 7 ? 190 : p.w >= 4 ? 120 : 45);
-  if (hasAb(foe, 'foro')) rate = Math.floor(rate / 2);
+// Captura da 3ª geração (chance = a/255), com bônus pela cor da barra: amarela (até 50%) e vermelha (até 20%).
+// tries = tentativas que já falharam nesta batalha; cada uma ajuda a próxima.
+const CATCH_YELLOW = 1.6, CATCH_RED = 2.4;
+function catchValue(foe, ballRate, tries = 0) {
+  const p = POL[foe.id], max = stats(foe).hp, f = foe.hp / max;
+  let rate = p.catch || (p.cr ? Math.round(p.cr * 255) : p.w >= 7 ? 190 : p.w >= 4 ? 150 : 130);
+  if (hasAb(foe, 'foro')) rate *= 0.75;
   const sb = foe.status === 'vista' ? 2 : foe.status ? 1.5 : 1;
-  const a = Math.floor((3 * max - 2 * foe.hp) * rate * ballRate / (3 * max) * sb);
-  if (a >= 255) return 4;
-  const b = Math.floor(1048560 / Math.sqrt(Math.sqrt(16711680 / Math.max(1, a))));
+  const bar = f <= 0.2 ? CATCH_RED : f <= 0.5 ? CATCH_YELLOW : 1;
+  return Math.min(255, (3 * max - 2 * foe.hp) * rate * ballRate / (3 * max) * sb * bar * (1 + 0.2 * tries));
+}
+const catchChance = (foe, ballRate, tries) => catchValue(foe, ballRate, tries) / 255;
+// Retorna nº de balançadas (4 = preso).
+function catchShakes(foe, ballRate, tries = 0) {
+  const p = Math.pow(catchChance(foe, ballRate, tries), 1 / 4);
   let n = 0;
-  while (n < 4 && Math.floor(Math.random() * 65536) < b) n++;
+  while (n < 4 && Math.random() < p) n++;
   return n;
 }
 

@@ -13,7 +13,7 @@ python -m http.server 8791 --directory web
 Abra `http://localhost:8791`.
 
 - Setas ou WASD: andar (segure X para correr)
-- Z / Espaço: botão A · X / Esc: botão B · Enter: menu
+- Enter / Espaço: confirmar · Z / Esc: voltar · Enter no mapa: abre o menu · Z / Espaço no mapa: interagir
 - F: tela cheia · N: minimapa
 
 No celular, deite o aparelho e use os controles de toque.

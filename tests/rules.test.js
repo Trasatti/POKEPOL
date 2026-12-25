@@ -105,12 +105,12 @@ describe('dano', () => {
       }
     }
   });
-  test('super efetivo (x2) causa ~2x o dano neutro e resistido (x0.5) ~0.5x', () => {
+  test('vantagem de classe (STRONG) e desvantagem (WEAK) escalam o dano neutro', () => {
     const r = ev(`(function(){
       const mv = { name:'t', type:'PROPINA', pow:60, acc:100, cat:'fis' };
       const att = makeMon(STARTERS[0], 40);
       const base = POL[STARTERS[1]];
-      POL.__sup = Object.assign({}, base, { types:['CENTRAO'], ability: null });   // PROPINA > CENTRAO
+      POL.__sup = Object.assign({}, base, { types:['DESVIO'], ability: null });   // PROPINA > DESVIO
       POL.__res = Object.assign({}, base, { types:['LAVAGEM'], ability: null });   // PROPINA < LAVAGEM
       POL.__neu = Object.assign({}, base, { types:['NORMAL'], ability: null });
       const mk = id => ({ id, lvl:40, iv:[15,15,15,15,15,15], hp:999, status:null });
@@ -119,8 +119,9 @@ describe('dano', () => {
       delete POL.__sup; delete POL.__res; delete POL.__neu;
       return r;
     })()`);
-    assert.ok(r.sup > r.neu * 1.7 && r.sup < r.neu * 2.3, J(r));
-    assert.ok(r.res < r.neu * 0.6 && r.res > r.neu * 0.4, J(r));
+    const S = ev('STRONG'), W = ev('WEAK');
+    assert.ok(Math.abs(r.sup / r.neu - S) < 0.2, J(r));
+    assert.ok(Math.abs(r.res / r.neu - W) < 0.15, J(r));
   });
   test('golpe fixo causa dano igual ao nivel do atacante', () => {
     const r = ev(`calcDamage(makeMon(STARTERS[0], 33), makeMon(STARTERS[1], 33), {name:'x',type:'NORMAL',pow:1,acc:100,eff:'fixo'}, ${ST0}, ${ST0})`);

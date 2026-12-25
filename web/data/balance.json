@@ -81,7 +81,7 @@
   },
   "saidinha": {
    "name": "Saidinha",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -105,7 +105,7 @@
   },
   "cheque": {
    "name": "Cheque Cidadão",
-   "type": "PROPINA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -189,7 +189,7 @@
   },
   "bunker": {
    "name": "Bunker de 51 Mi",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 95,
    "acc": 80,
@@ -225,7 +225,7 @@
   },
   "sig_witzel": {
    "name": "Hospital de Campanha",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 62,
    "acc": 95,
@@ -249,7 +249,7 @@
   },
   "sig_respiralima": {
    "name": "Respirador Superfaturado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 88,
    "acc": 85,
@@ -393,7 +393,7 @@
   },
   "sig_jordyaluga": {
    "name": "Aluguel de Fachada",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 88,
    "acc": 85,
@@ -417,7 +417,7 @@
   },
   "dedurar": {
    "name": "Dedurar",
-   "type": "DELACAO",
+   "type": "NORMAL",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -429,7 +429,7 @@
   },
   "gravacao": {
    "name": "Gravação Secreta",
-   "type": "DELACAO",
+   "type": "NORMAL",
    "cat": "esp",
    "pow": 55,
    "acc": 100,
@@ -441,7 +441,7 @@
   },
   "grampo": {
    "name": "Grampo",
-   "type": "DELACAO",
+   "type": "NORMAL",
    "cat": "esp",
    "pow": 65,
    "acc": 95,
@@ -453,7 +453,7 @@
   },
   "delacao": {
    "name": "Delação Premiada",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 85,
    "acc": 85,
@@ -465,7 +465,7 @@
   },
   "inquerito": {
    "name": "Abrir Inquérito",
-   "type": "DELACAO",
+   "type": "NORMAL",
    "cat": "status",
    "pow": 0,
    "acc": 90,
@@ -477,7 +477,7 @@
   },
   "sig_vazacellar": {
    "name": "Vazamento Unha e Carne",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 88,
    "acc": 85,
@@ -489,7 +489,7 @@
   },
   "sig_cidelator": {
    "name": "Cartão de Vacina",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 62,
    "acc": 95,
@@ -501,7 +501,7 @@
   },
   "acampamento": {
    "name": "Acampamento no QG",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -513,7 +513,7 @@
   },
   "motociata": {
    "name": "Motociata",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -525,7 +525,7 @@
   },
   "perseguicao": {
    "name": "Perseguição Armada",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 65,
    "acc": 95,
@@ -537,7 +537,7 @@
   },
   "fuzil": {
    "name": "Rajada de Fuzil",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 90,
@@ -549,7 +549,7 @@
   },
   "minuta": {
    "name": "Minuta do Golpe",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 85,
    "acc": 85,
@@ -561,7 +561,7 @@
   },
   "granada": {
    "name": "Granada",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 85,
    "acc": 85,
@@ -573,7 +573,7 @@
   },
   "punhal": {
    "name": "Punhal Verde-Amarelo",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 95,
    "acc": 80,
@@ -585,7 +585,7 @@
   },
   "sig_silveira": {
    "name": "Vídeo Contra o STF",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 88,
    "acc": 85,
@@ -597,7 +597,7 @@
   },
   "sig_blitzvinei": {
    "name": "Blitz Eleitoral",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 88,
    "acc": 85,
@@ -609,7 +609,7 @@
   },
   "live": {
    "name": "Live Infinita",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -621,7 +621,7 @@
   },
   "disparo": {
    "name": "Disparo em Massa",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 50,
    "acc": 100,
@@ -633,7 +633,7 @@
   },
   "narrativa": {
    "name": "Narrativa Confusa",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -645,7 +645,7 @@
   },
   "deepfake": {
    "name": "Deepfake",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -657,7 +657,7 @@
   },
   "odio": {
    "name": "Gabinete do Ódio",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 90,
@@ -669,7 +669,7 @@
   },
   "hacker": {
    "name": "Hacker do CNJ",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 90,
@@ -681,7 +681,7 @@
   },
   "abin": {
    "name": "Abin Paralela",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -693,7 +693,7 @@
   },
   "sig_dovalento": {
    "name": "Falso Testemunho",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 88,
    "acc": 85,
@@ -705,7 +705,7 @@
   },
   "manobra": {
    "name": "Manobra Regimental",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -717,7 +717,7 @@
   },
   "sangria": {
    "name": "Estancar a Sangria",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -729,7 +729,7 @@
   },
   "vista": {
    "name": "Pedido de Vista",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "status",
    "pow": 0,
    "acc": 75,
@@ -741,7 +741,7 @@
   },
   "emenda": {
    "name": "Emenda Pix",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 50,
    "acc": 100,
@@ -753,7 +753,7 @@
   },
   "tomaladaca": {
    "name": "Toma Lá Dá Cá",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 60,
    "acc": 100,
@@ -765,7 +765,7 @@
   },
   "confisco": {
    "name": "Confisco da Poupança",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -777,7 +777,7 @@
   },
   "orcamento": {
    "name": "Orçamento Secreto",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -789,7 +789,7 @@
   },
   "boiada": {
    "name": "Passar a Boiada",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 85,
    "acc": 85,
@@ -801,7 +801,7 @@
   },
   "codevasf": {
    "name": "Desvio da Codevasf",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -813,7 +813,7 @@
   },
   "sig_friasdark": {
    "name": "Emenda Dark Horse",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 88,
    "acc": 85,
@@ -825,7 +825,7 @@
   },
   "fantasma": {
    "name": "Funcionário Fantasma",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -837,7 +837,7 @@
   },
   "rachadinha": {
    "name": "Rachadinha",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 55,
    "acc": 100,
@@ -849,7 +849,7 @@
   },
   "queiroz": {
    "name": "Depósito do Queiroz",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -861,7 +861,7 @@
   },
   "mansao": {
    "name": "Mansão de 6 Mi",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 85,
    "acc": 85,
@@ -873,7 +873,7 @@
   },
   "sig_discalculayer": {
    "name": "Oscip Fantasma",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 88,
    "acc": 85,
@@ -885,7 +885,7 @@
   },
   "sig_ceperjao": {
    "name": "Folha da Ceperj",
-   "type": "RACHADINHA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 88,
    "acc": 85,
@@ -897,7 +897,7 @@
   },
   "embaixada": {
    "name": "Noite na Embaixada",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -909,7 +909,7 @@
   },
   "aviao": {
    "name": "Jatinho da FAB",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -921,7 +921,7 @@
   },
   "exterior": {
    "name": "Fuga pro Exterior",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -933,7 +933,7 @@
   },
   "italia": {
    "name": "Fuga pra Itália",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 85,
    "acc": 85,
@@ -945,7 +945,7 @@
   },
   "tornozeleira": {
    "name": "Tornozeleira Rompida",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 76,
    "acc": 90,
@@ -957,7 +957,7 @@
   },
   "tarifaco": {
    "name": "Tarifaço",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 85,
    "acc": 85,
@@ -969,7 +969,7 @@
   },
   "del_conversa": {
    "name": "Conversa com o Filho do Cerveró",
-   "type": "DELACAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -981,7 +981,7 @@
   },
   "del_fuga": {
    "name": "Plano de Fuga do Cerveró",
-   "type": "DELACAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 50,
    "acc": 100,
@@ -993,7 +993,7 @@
   },
   "del_mesada": {
    "name": "Mesada à Família",
-   "type": "DELACAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 58,
    "acc": 95,
@@ -1005,7 +1005,7 @@
   },
   "del_preso": {
    "name": "Prisão no Mandato",
-   "type": "DELACAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 68,
    "acc": 95,
@@ -1017,7 +1017,7 @@
   },
   "del_lula": {
    "name": "Delação contra Lula e Dilma",
-   "type": "DELACAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 76,
    "acc": 90,
@@ -1029,7 +1029,7 @@
   },
   "del_bomba": {
    "name": "Delação do Delcídio",
-   "type": "DELACAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 88,
    "acc": 85,
@@ -1089,7 +1089,7 @@
   },
   "mac_juca": {
    "name": "Pacto Gravado com Jucá",
-   "type": "DELACAO",
+   "type": "NORMAL",
    "cat": "esp",
    "pow": 68,
    "acc": 95,
@@ -1113,7 +1113,7 @@
   },
   "mac_delacao": {
    "name": "Delação da Transpetro",
-   "type": "DELACAO",
+   "type": "NORMAL",
    "cat": "esp",
    "pow": 86,
    "acc": 85,
@@ -1125,7 +1125,7 @@
   },
   "gar_radio": {
    "name": "Programa de Rádio",
-   "type": "PROPINA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -1137,7 +1137,7 @@
   },
   "gar_campos": {
    "name": "Prefeitura de Campos",
-   "type": "PROPINA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -1149,7 +1149,7 @@
   },
   "gar_chequinho": {
    "name": "Operação Chequinho",
-   "type": "PROPINA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -1161,7 +1161,7 @@
   },
   "gar_bangu": {
    "name": "Prisão em Bangu",
-   "type": "PROPINA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 68,
    "acc": 95,
@@ -1173,7 +1173,7 @@
   },
   "gar_ficha": {
    "name": "Ficha Suja",
-   "type": "PROPINA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 76,
    "acc": 90,
@@ -1185,7 +1185,7 @@
   },
   "gar_votos": {
    "name": "Condenação por Compra de Votos",
-   "type": "PROPINA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 86,
    "acc": 85,
@@ -1197,7 +1197,7 @@
   },
   "jan_corte": {
    "name": "Corte Viral",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 42,
    "acc": 100,
@@ -1209,7 +1209,7 @@
   },
   "jan_salario": {
    "name": "Salário Devolvido",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -1221,7 +1221,7 @@
   },
   "jan_audio": {
    "name": "Áudio da Rachadinha",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 66,
    "acc": 95,
@@ -1233,7 +1233,7 @@
   },
   "jan_likes": {
    "name": "Exército de Likes",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 75,
    "acc": 90,
@@ -1245,7 +1245,7 @@
   },
   "jan_inquerito": {
    "name": "Inquérito da Rachadinha",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 82,
    "acc": 85,
@@ -1329,7 +1329,7 @@
   },
   "wit_dispensa": {
    "name": "Licitação Dispensada",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -1341,7 +1341,7 @@
   },
   "wit_emerg": {
    "name": "Contrato Emergencial",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -1353,7 +1353,7 @@
   },
   "wit_os": {
    "name": "Organização Social",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 52,
    "acc": 100,
@@ -1365,7 +1365,7 @@
   },
   "wit_edmar": {
    "name": "Delação de Edmar Santos",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 68,
    "acc": 95,
@@ -1377,7 +1377,7 @@
   },
   "wit_afasta": {
    "name": "Afastamento pelo STJ",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 76,
    "acc": 90,
@@ -1389,7 +1389,7 @@
   },
   "wit_impeach": {
    "name": "Impeachment",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 88,
    "acc": 85,
@@ -1401,7 +1401,7 @@
   },
   "sil_placa": {
    "name": "Placa Quebrada",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 42,
    "acc": 100,
@@ -1413,7 +1413,7 @@
   },
   "sil_ameaca": {
    "name": "Ameaça a Ministros",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 52,
    "acc": 100,
@@ -1425,7 +1425,7 @@
   },
   "sil_flagrante": {
    "name": "Prisão em Flagrante",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -1437,7 +1437,7 @@
   },
   "sil_tozeleira": {
    "name": "Descumprimento da Tornozeleira",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 76,
    "acc": 90,
@@ -1449,7 +1449,7 @@
   },
   "sil_graca": {
    "name": "Graça Presidencial",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 88,
    "acc": 85,
@@ -1461,7 +1461,7 @@
   },
   "car_tuite": {
    "name": "Tuíte Raivoso",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -1473,7 +1473,7 @@
   },
   "car_print": {
    "name": "Print Editado",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 42,
    "acc": 100,
@@ -1485,7 +1485,7 @@
   },
   "car_perfil": {
    "name": "Perfil Anônimo",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 50,
    "acc": 100,
@@ -1497,7 +1497,7 @@
   },
   "car_inquerito": {
    "name": "Inquérito da Abin Paralela",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 86,
    "acc": 85,
@@ -1665,7 +1665,7 @@
   },
   "cod_leilao": {
    "name": "Leilão de Cavalos",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -1677,7 +1677,7 @@
   },
   "cod_visita": {
    "name": "Visita Oficial",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -1689,7 +1689,7 @@
   },
   "cod_asfalto": {
    "name": "Asfalto da Codevasf",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -1701,7 +1701,7 @@
   },
   "cod_pgr": {
    "name": "Denúncia da PGR",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 76,
    "acc": 90,
@@ -1713,7 +1713,7 @@
   },
   "cod_saida": {
    "name": "Saída do Ministério",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 86,
    "acc": 85,
@@ -1725,7 +1725,7 @@
   },
   "boi_fiscal": {
    "name": "Fiscalização Frouxa",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -1737,7 +1737,7 @@
   },
   "boi_queimada": {
    "name": "Queimada",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -1749,7 +1749,7 @@
   },
   "boi_madeira": {
    "name": "Exportação de Madeira",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 52,
    "acc": 100,
@@ -1761,7 +1761,7 @@
   },
   "boi_akuanduba": {
    "name": "Operação Akuanduba",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -1773,7 +1773,7 @@
   },
   "boi_reuniao": {
    "name": "Reunião Ministerial",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 68,
    "acc": 95,
@@ -1785,7 +1785,7 @@
   },
   "boi_demissao": {
    "name": "Saída do Ministério",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 76,
    "acc": 90,
@@ -1797,7 +1797,7 @@
   },
   "rac_salario": {
    "name": "Salário de Assessor",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -1809,7 +1809,7 @@
   },
   "rac_anula": {
    "name": "Provas Anuladas",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 78,
    "acc": 90,
@@ -1821,7 +1821,7 @@
   },
   "zam_arma": {
    "name": "Arma em Punho",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 42,
    "acc": 100,
@@ -1833,7 +1833,7 @@
   },
   "zam_post": {
    "name": "Post Furioso",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -1845,7 +1845,7 @@
   },
   "zam_rua": {
    "name": "Perseguição na Rua",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -1857,7 +1857,7 @@
   },
   "zam_hacker_c": {
    "name": "Contratação do Hacker",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 58,
    "acc": 95,
@@ -1869,7 +1869,7 @@
   },
   "zam_mandado": {
    "name": "Mandado Falso contra Moraes",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 68,
    "acc": 95,
@@ -1881,7 +1881,7 @@
   },
   "gra_denuncia": {
    "name": "Denúncia do Mensalão",
-   "type": "DELACAO",
+   "type": "NORMAL",
    "cat": "esp",
    "pow": 42,
    "acc": 100,
@@ -1893,7 +1893,7 @@
   },
   "gra_folha": {
    "name": "Entrevista Bombástica",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -1905,7 +1905,7 @@
   },
   "gra_correios": {
    "name": "Propina nos Correios",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 52,
    "acc": 100,
@@ -1917,7 +1917,7 @@
   },
   "gra_cassacao": {
    "name": "Cassação de 2005",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -1929,7 +1929,7 @@
   },
   "gra_condena": {
    "name": "Condenação do Mensalão",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 68,
    "acc": 95,
@@ -1941,7 +1941,7 @@
   },
   "val_cadeira": {
    "name": "Cadeira do PL",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -1953,7 +1953,7 @@
   },
   "val_dinheiro": {
    "name": "Dinheiro do Mensalão",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -1965,7 +1965,7 @@
   },
   "val_renuncia": {
    "name": "Renúncia de 2005",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 50,
    "acc": 100,
@@ -1977,7 +1977,7 @@
   },
   "val_condena": {
    "name": "Condenação no Mensalão",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -1989,7 +1989,7 @@
   },
   "val_papuda": {
    "name": "Cadeia da Papuda",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 68,
    "acc": 95,
@@ -2001,7 +2001,7 @@
   },
   "val_fundo": {
    "name": "Fundo Partidário",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 76,
    "acc": 90,
@@ -2013,7 +2013,7 @@
   },
   "val_capitao": {
    "name": "Filiação do Capitão",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 86,
    "acc": 85,
@@ -2169,7 +2169,7 @@
   },
   "tar_pf": {
    "name": "Carteira da PF",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -2181,7 +2181,7 @@
   },
   "tar_wash": {
    "name": "Viagem a Washington",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -2193,7 +2193,7 @@
   },
   "tar_lobby": {
    "name": "Lobby na Casa Branca",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 58,
    "acc": 95,
@@ -2205,7 +2205,7 @@
   },
   "tar_magnitsky": {
    "name": "Sanção Magnitsky",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 68,
    "acc": 95,
@@ -2217,7 +2217,7 @@
   },
   "tar_coacao": {
    "name": "Denúncia por Coação",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 76,
    "acc": 90,
@@ -2229,7 +2229,7 @@
   },
   "abi_relatorio": {
    "name": "Relatório da Abin",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -2241,7 +2241,7 @@
   },
   "abi_spy": {
    "name": "Software de Espionagem",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -2253,7 +2253,7 @@
   },
   "abi_firstmile": {
    "name": "FirstMile",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 52,
    "acc": 100,
@@ -2265,7 +2265,7 @@
   },
   "abi_mon": {
    "name": "Monitoramento de Adversários",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -2277,7 +2277,7 @@
   },
   "abi_eua": {
    "name": "Fuga aos EUA",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 76,
    "acc": 90,
@@ -2289,7 +2289,7 @@
   },
   "abi_trama": {
    "name": "Trama Golpista",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 88,
    "acc": 85,
@@ -2301,7 +2301,7 @@
   },
   "min_carteira": {
    "name": "Carteira de Delegado",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -2313,7 +2313,7 @@
   },
   "min_orlando": {
    "name": "Viagem a Orlando",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -2325,7 +2325,7 @@
   },
   "min_busca": {
    "name": "Busca na Casa",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 52,
    "acc": 100,
@@ -2337,7 +2337,7 @@
   },
   "min_gaveta": {
    "name": "Minuta na Gaveta",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -2349,7 +2349,7 @@
   },
   "min_falha": {
    "name": "Falha no 8 de Janeiro",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 68,
    "acc": 95,
@@ -2361,7 +2361,7 @@
   },
   "min_preso": {
    "name": "Preso ao Voltar",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 76,
    "acc": 90,
@@ -2373,7 +2373,7 @@
   },
   "gen_intervencao": {
    "name": "Interventor no Rio",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -2385,7 +2385,7 @@
   },
   "gen_ordem": {
    "name": "Ordem do Dia",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -2397,7 +2397,7 @@
   },
   "gen_casa": {
    "name": "Casa Civil",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 52,
    "acc": 100,
@@ -2409,7 +2409,7 @@
   },
   "gen_vice": {
    "name": "Candidato a Vice",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 58,
    "acc": 95,
@@ -2421,7 +2421,7 @@
   },
   "gen_reuniao": {
    "name": "Reunião na Casa do General",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 68,
    "acc": 95,
@@ -2433,7 +2433,7 @@
   },
   "gen_preso": {
    "name": "Preso em 2024",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 76,
    "acc": 90,
@@ -2457,7 +2457,7 @@
   },
   "cun_pauta": {
    "name": "Pauta Contra o Governo",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -2469,7 +2469,7 @@
   },
   "cun_rito": {
    "name": "Rito do Impeachment",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 52,
    "acc": 100,
@@ -2481,7 +2481,7 @@
   },
   "cun_aceite": {
    "name": "Aceite do Impeachment",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -2517,7 +2517,7 @@
   },
   "ren_gado": {
    "name": "Venda de Gado",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -2529,7 +2529,7 @@
   },
   "ren_desp": {
    "name": "Despesas Pagas por Lobista",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 42,
    "acc": 100,
@@ -2541,7 +2541,7 @@
   },
   "ren_notas": {
    "name": "Notas do Gado",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 50,
    "acc": 100,
@@ -2553,7 +2553,7 @@
   },
   "ren_renuncia": {
    "name": "Renúncia à Presidência",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 58,
    "acc": 95,
@@ -2565,7 +2565,7 @@
   },
   "ren_inqs": {
    "name": "Dezenas de Inquéritos",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 68,
    "acc": 95,
@@ -2577,7 +2577,7 @@
   },
   "ren_mesa": {
    "name": "Mesa do Senado",
-   "type": "CENTRAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 86,
    "acc": 85,
@@ -2589,7 +2589,7 @@
   },
   "lir_relator": {
    "name": "Emenda de Relator",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -2601,7 +2601,7 @@
   },
   "lir_trator": {
    "name": "Tratoraço",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -2613,7 +2613,7 @@
   },
   "lir_plenario": {
    "name": "Centrão no Plenário",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 50,
    "acc": 100,
@@ -2625,7 +2625,7 @@
   },
   "lir_pauta": {
    "name": "Pauta Travada",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 58,
    "acc": 95,
@@ -2637,7 +2637,7 @@
   },
   "lir_gaveta": {
    "name": "Impeachment na Gaveta",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 66,
    "acc": 95,
@@ -2649,7 +2649,7 @@
   },
   "lir_rp9": {
    "name": "Orçamento Secreto Barrado",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -2661,7 +2661,7 @@
   },
   "juc_conversa": {
    "name": "Conversa Gravada",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -2673,7 +2673,7 @@
   },
   "juc_roraima": {
    "name": "Governo de Roraima",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -2685,7 +2685,7 @@
   },
   "juc_supremo": {
    "name": "Com o Supremo, Com Tudo",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 52,
    "acc": 100,
@@ -2697,7 +2697,7 @@
   },
   "juc_governo": {
    "name": "Mudar o Governo",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -2709,7 +2709,7 @@
   },
   "juc_acordo": {
    "name": "Grande Acordo Nacional",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -2721,7 +2721,7 @@
   },
   "juc_ministro": {
    "name": "Ministro por 11 Dias",
-   "type": "CENTRAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 82,
    "acc": 85,
@@ -2901,7 +2901,7 @@
   },
   "mfu_interpol": {
    "name": "Nota Vermelha da Interpol",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 52,
    "acc": 100,
@@ -2949,7 +2949,7 @@
   },
   "col_elba": {
    "name": "Fiat Elba",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -2961,7 +2961,7 @@
   },
   "col_plano": {
    "name": "Plano Collor",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -2973,7 +2973,7 @@
   },
   "col_pc": {
    "name": "Caso PC Farias",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 52,
    "acc": 100,
@@ -2985,7 +2985,7 @@
   },
   "col_impeach": {
    "name": "Impeachment de 1992",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -2997,7 +2997,7 @@
   },
   "col_carros": {
    "name": "Carros de Luxo",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 76,
    "acc": 90,
@@ -3009,7 +3009,7 @@
   },
   "col_br": {
    "name": "Propina da BR Distribuidora",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 86,
    "acc": 85,
@@ -3021,7 +3021,7 @@
   },
   "col_preso": {
    "name": "Prisão em Maceió",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -3033,7 +3033,7 @@
   },
   "gdl_apto": {
    "name": "Apartamento em Salvador",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -3045,7 +3045,7 @@
   },
   "gdl_digitais": {
    "name": "Digitais na Mala",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -3057,7 +3057,7 @@
   },
   "gdl_caixa": {
    "name": "Caixa Econômica",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -3069,7 +3069,7 @@
   },
   "gdl_caixas": {
    "name": "Caixas e Malas",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -3081,7 +3081,7 @@
   },
   "gdl_laVue": {
    "name": "Prédio La Vue",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 68,
    "acc": 95,
@@ -3093,7 +3093,7 @@
   },
   "gdl_domic": {
    "name": "Prisão Domiciliar",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 76,
    "acc": 90,
@@ -3105,7 +3105,7 @@
   },
   "gol_cercadinho": {
    "name": "Cercadinho do Alvorada",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -3117,7 +3117,7 @@
   },
   "gol_cloroquina": {
    "name": "Cloroquina",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -3129,7 +3129,7 @@
   },
   "gol_embaixadores": {
    "name": "Reunião com Embaixadores",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 66,
    "acc": 95,
@@ -3213,7 +3213,7 @@
   },
   "jor_vereanca": {
    "name": "Vereança em Niterói",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -3225,7 +3225,7 @@
   },
   "jor_locacao": {
    "name": "Nota de Locação",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 50,
    "acc": 100,
@@ -3237,7 +3237,7 @@
   },
   "jor_fantasma": {
    "name": "Veículos Fantasma",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 58,
    "acc": 95,
@@ -3249,7 +3249,7 @@
   },
   "jor_busca": {
    "name": "Busca e Apreensão",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 76,
    "acc": 90,
@@ -3261,7 +3261,7 @@
   },
   "gay_video": {
    "name": "Vídeo do Canal",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -3273,7 +3273,7 @@
   },
   "gay_conta": {
    "name": "Conta que Não Fecha",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -3285,7 +3285,7 @@
   },
   "gay_divulga": {
    "name": "Contrato de Divulgação",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 58,
    "acc": 95,
@@ -3297,7 +3297,7 @@
   },
   "gay_discalculia": {
    "name": "Operação Discalculia",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 68,
    "acc": 95,
@@ -3309,7 +3309,7 @@
   },
   "gay_busca": {
    "name": "Busca na Câmara",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 76,
    "acc": 90,
@@ -3321,7 +3321,7 @@
   },
   "fri_malhacao": {
    "name": "Ator de Malhação",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -3333,7 +3333,7 @@
   },
   "fri_cena": {
    "name": "Cena de Ação",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -3345,7 +3345,7 @@
   },
   "fri_rouanet": {
    "name": "Lei Rouanet",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 52,
    "acc": 100,
@@ -3357,7 +3357,7 @@
   },
   "fri_dark": {
    "name": "Filme Dark Horse",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -3369,7 +3369,7 @@
   },
   "fri_instituto": {
    "name": "Instituto Ligado",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 68,
    "acc": 95,
@@ -3381,7 +3381,7 @@
   },
   "fri_passaporte": {
    "name": "Passaporte Recolhido",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 76,
    "acc": 90,
@@ -3393,7 +3393,7 @@
   },
   "cep_temp": {
    "name": "Cargo Temporário",
-   "type": "RACHADINHA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -3405,7 +3405,7 @@
   },
   "cep_cadastro": {
    "name": "Cadastro da Ceperj",
-   "type": "RACHADINHA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -3417,7 +3417,7 @@
   },
   "cep_fund": {
    "name": "Fundação Ceperj",
-   "type": "RACHADINHA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 52,
    "acc": 100,
@@ -3429,7 +3429,7 @@
   },
   "cep_massa": {
    "name": "Contratação em Massa",
-   "type": "RACHADINHA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -3441,7 +3441,7 @@
   },
   "cep_inelegivel": {
    "name": "Inelegível pelo TSE",
-   "type": "RACHADINHA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 78,
    "acc": 90,
@@ -3453,7 +3453,7 @@
   },
   "cep_abuso": {
    "name": "Abuso de Poder Político",
-   "type": "RACHADINHA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 88,
    "acc": 85,
@@ -3465,7 +3465,7 @@
   },
   "baz_alerj": {
    "name": "Presidência da Alerj",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -3477,7 +3477,7 @@
   },
   "baz_tel": {
    "name": "Telefonema Suspeito",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -3489,7 +3489,7 @@
   },
   "baz_aviso": {
    "name": "Aviso Antecipado",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 52,
    "acc": 100,
@@ -3501,7 +3501,7 @@
   },
   "baz_zargun": {
    "name": "Operação Zargun",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 58,
    "acc": 95,
@@ -3513,7 +3513,7 @@
   },
   "baz_unha": {
    "name": "Operação Unha e Carne",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 68,
    "acc": 95,
@@ -3525,7 +3525,7 @@
   },
   "baz_preso": {
    "name": "Prisão pela PF",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 76,
    "acc": 90,
@@ -3537,7 +3537,7 @@
   },
   "val_curso": {
    "name": "Curso de Tiro",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -3549,7 +3549,7 @@
   },
   "val_video": {
    "name": "Vídeo Mentiroso",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -3561,7 +3561,7 @@
   },
   "val_reuniao": {
    "name": "Reunião com Bolsonaro",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 52,
    "acc": 100,
@@ -3573,7 +3573,7 @@
   },
   "val_relato": {
    "name": "Relato do Golpe",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -3585,7 +3585,7 @@
   },
   "val_calunia": {
    "name": "Denunciação Caluniosa",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 68,
    "acc": 95,
@@ -3597,7 +3597,7 @@
   },
   "val_coacao": {
    "name": "Coação de Testemunha",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 76,
    "acc": 90,
@@ -3609,7 +3609,7 @@
   },
   "lim_emerg": {
    "name": "Compra Emergencial",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -3621,7 +3621,7 @@
   },
   "lim_sobre": {
    "name": "Sobrepreço",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -3633,7 +3633,7 @@
   },
   "lim_adega": {
    "name": "Adega de Vinhos",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 52,
    "acc": 100,
@@ -3645,7 +3645,7 @@
   },
   "lim_sangria": {
    "name": "Operação Sangria",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -3657,7 +3657,7 @@
   },
   "lim_pgr": {
    "name": "Denúncia da PGR",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 68,
    "acc": 95,
@@ -3669,7 +3669,7 @@
   },
   "lim_manaus": {
    "name": "Pandemia em Manaus",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 76,
    "acc": 90,
@@ -3825,7 +3825,7 @@
   },
   "bli_farda": {
    "name": "Farda da PRF",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -3837,7 +3837,7 @@
   },
   "bli_blitz": {
    "name": "Blitz na Estrada",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -3849,7 +3849,7 @@
   },
   "bli_op": {
    "name": "Operação Eleitoral",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 52,
    "acc": 100,
@@ -3861,7 +3861,7 @@
   },
   "bli_nordeste": {
    "name": "Bloqueio no Nordeste",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -3873,7 +3873,7 @@
   },
   "bli_turno": {
    "name": "Segundo Turno",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 68,
    "acc": 95,
@@ -3957,7 +3957,7 @@
   },
   "cid_ajudante": {
    "name": "Ajudante de Ordens",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -3969,7 +3969,7 @@
   },
   "cid_celular": {
    "name": "Celular Apreendido",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 52,
    "acc": 100,
@@ -3981,7 +3981,7 @@
   },
   "cid_rolex": {
    "name": "Venda do Rolex",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 68,
    "acc": 95,
@@ -3993,7 +3993,7 @@
   },
   "cid_contrad": {
    "name": "Depoimentos Contraditórios",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 76,
    "acc": 90,
@@ -4065,7 +4065,7 @@
   },
   "betopedagio_6": {
    "name": "Cartel do Asfalto",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -4089,7 +4089,7 @@
   },
   "deltanpoint_1": {
    "name": "Power Point da Lava Jato",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -4101,7 +4101,7 @@
   },
   "deltanpoint_2": {
    "name": "Diárias Generosas",
-   "type": "FUGA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -4125,7 +4125,7 @@
   },
   "deltanpoint_4": {
    "name": "Saída do MPF",
-   "type": "FUGA",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -4137,7 +4137,7 @@
   },
   "deltanpoint_5": {
    "name": "Live do Moralismo",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -4149,7 +4149,7 @@
   },
   "deltanpoint_6": {
    "name": "Inelegibilidade Driblada",
-   "type": "FUGA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -4161,7 +4161,7 @@
   },
   "deltanpoint_7": {
    "name": "Cassação Unânime",
-   "type": "FUGA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -4185,7 +4185,7 @@
   },
   "francisfake_2": {
    "name": "Urna Suspeita",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -4197,7 +4197,7 @@
   },
   "francisfake_3": {
    "name": "Live da Fraude",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -4209,7 +4209,7 @@
   },
   "francisfake_4": {
    "name": "Inelegível por Oito",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -4221,7 +4221,7 @@
   },
   "francisfake_5": {
    "name": "Abuso de Meios",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -4233,7 +4233,7 @@
   },
   "francisfake_6": {
    "name": "Fake News Eleitoral",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -4245,7 +4245,7 @@
   },
   "francisfake_7": {
    "name": "Cassação do TSE",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -4305,7 +4305,7 @@
   },
   "onyxcaixa_5": {
    "name": "Acordo de Não Persecução",
-   "type": "DELACAO",
+   "type": "NORMAL",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -4329,7 +4329,7 @@
   },
   "onyxcaixa_7": {
    "name": "Ministro Faz-Tudo",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -4593,7 +4593,7 @@
   },
   "reisfuzil_1": {
    "name": "Loteamento Proibido",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -4605,7 +4605,7 @@
   },
   "reisfuzil_2": {
    "name": "Terreno na Reserva",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -4617,7 +4617,7 @@
   },
   "reisfuzil_3": {
    "name": "Zona de Amortecimento",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -4629,7 +4629,7 @@
   },
   "reisfuzil_4": {
    "name": "Crime Ambiental",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -4641,7 +4641,7 @@
   },
   "reisfuzil_5": {
    "name": "Pena Semiaberta",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -4653,7 +4653,7 @@
   },
   "reisfuzil_6": {
    "name": "Baixada Fluminense",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -4665,7 +4665,7 @@
   },
   "reisfuzil_7": {
    "name": "Busca de 2024",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -4761,7 +4761,7 @@
   },
   "marcalaudo_1": {
    "name": "Coach Milionário",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -4785,7 +4785,7 @@
   },
   "marcalaudo_3": {
    "name": "Mentalidade de Ouro",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -4797,7 +4797,7 @@
   },
   "marcalaudo_4": {
    "name": "Cursos de Prosperidade",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -4809,7 +4809,7 @@
   },
   "marcalaudo_5": {
    "name": "Laudo Falso",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -4821,7 +4821,7 @@
   },
   "marcalaudo_6": {
    "name": "Abuso de Poder",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -4833,7 +4833,7 @@
   },
   "marcalaudo_7": {
    "name": "Inelegível até 2032",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -4929,7 +4929,7 @@
   },
   "yedetran_1": {
    "name": "Carteira Falsa",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -4941,7 +4941,7 @@
   },
   "yedetran_2": {
    "name": "Operação Rodin",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -4953,7 +4953,7 @@
   },
   "yedetran_3": {
    "name": "Fila do Detran",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -4965,7 +4965,7 @@
   },
   "yedetran_4": {
    "name": "Improbidade Administrativa",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -4977,7 +4977,7 @@
   },
   "yedetran_5": {
    "name": "Direitos Políticos",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -4989,7 +4989,7 @@
   },
   "yedetran_6": {
    "name": "Ressarcimento",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -5001,7 +5001,7 @@
   },
   "yedetran_7": {
    "name": "Governadora Sob Fogo",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -5265,7 +5265,7 @@
   },
   "salvarotumulo_1": {
    "name": "Serviço Funerário",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -5277,7 +5277,7 @@
   },
   "salvarotumulo_2": {
    "name": "Caixão de Luxo",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -5289,7 +5289,7 @@
   },
   "salvarotumulo_3": {
    "name": "Velório Eleitoral",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -5313,7 +5313,7 @@
   },
   "salvarotumulo_5": {
    "name": "Organização Criminosa",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -5325,7 +5325,7 @@
   },
   "salvarotumulo_6": {
    "name": "Operação Caronte",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -5337,7 +5337,7 @@
   },
   "salvarotumulo_7": {
    "name": "Preso pelo Gaeco",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -5361,7 +5361,7 @@
   },
   "ruyveu_2": {
    "name": "Saúde de Montes Claros",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -5373,7 +5373,7 @@
   },
   "ruyveu_3": {
    "name": "Véu Protetor",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -5385,7 +5385,7 @@
   },
   "ruyveu_4": {
    "name": "Preso em Abril",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -5397,7 +5397,7 @@
   },
   "ruyveu_5": {
    "name": "Desvio de Verbas",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -5409,7 +5409,7 @@
   },
   "ruyveu_6": {
    "name": "Afastado do Cargo",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -5421,7 +5421,7 @@
   },
   "ruyveu_7": {
    "name": "Operação Véu Protetor",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -5433,7 +5433,7 @@
   },
   "raquelveu_1": {
    "name": "Casal Investigado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -5445,7 +5445,7 @@
   },
   "raquelveu_2": {
    "name": "Busca em Casa",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -5457,7 +5457,7 @@
   },
   "raquelveu_3": {
    "name": "Véu da Deputada",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -5481,7 +5481,7 @@
   },
   "raquelveu_5": {
    "name": "Fraude Tributária",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -5505,7 +5505,7 @@
   },
   "raquelveu_7": {
    "name": "Véu Protetor da PF",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -5517,7 +5517,7 @@
   },
   "caumolamacal_1": {
    "name": "Enchente de 2024",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -5529,7 +5529,7 @@
   },
   "caumolamacal_2": {
    "name": "Lama da Licitação",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -5553,7 +5553,7 @@
   },
   "caumolamacal_4": {
    "name": "Verba do FNAS",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -5565,7 +5565,7 @@
   },
   "caumolamacal_5": {
    "name": "Operação Lamaçal",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -5577,7 +5577,7 @@
   },
   "caumolamacal_6": {
    "name": "Prisão Temporária",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -5601,7 +5601,7 @@
   },
   "kleilsonforro_1": {
    "name": "Forró da Tábua Lascada",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -5625,7 +5625,7 @@
   },
   "kleilsonforro_3": {
    "name": "Palco Superfaturado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -5637,7 +5637,7 @@
   },
   "kleilsonforro_4": {
    "name": "Eco da Fraude",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -5661,7 +5661,7 @@
   },
   "kleilsonforro_6": {
    "name": "Cachê Inflado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -5673,7 +5673,7 @@
   },
   "kleilsonforro_7": {
    "name": "Preventiva do Forró",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -5685,7 +5685,7 @@
   },
   "brunoeco_1": {
    "name": "Prefeito do Forró",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -5697,7 +5697,7 @@
   },
   "brunoeco_2": {
    "name": "Licitação de Palco",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -5721,7 +5721,7 @@
   },
   "brunoeco_4": {
    "name": "Eco da Fraude II",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -5745,7 +5745,7 @@
   },
   "brunoeco_6": {
    "name": "Corrupção no Arraiá",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -5757,7 +5757,7 @@
   },
   "brunoeco_7": {
    "name": "Preso em Maio",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -5769,7 +5769,7 @@
   },
   "juliocatraz_1": {
    "name": "Alcatraz Catarinense",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -5817,7 +5817,7 @@
   },
   "juliocatraz_5": {
    "name": "Vara Federal de Floripa",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -5829,7 +5829,7 @@
   },
   "juliocatraz_6": {
    "name": "Lavagem na Alesc",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -5841,7 +5841,7 @@
   },
   "juliocatraz_7": {
    "name": "Réu na Alcatraz",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -5865,7 +5865,7 @@
   },
   "wajnjoias_2": {
    "name": "Live do Governo",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -6105,7 +6105,7 @@
   },
   "bezerrodeouro_1": {
    "name": "Barragem de Emenda",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -6117,7 +6117,7 @@
   },
   "bezerrodeouro_2": {
    "name": "Obra no Sertão",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -6129,7 +6129,7 @@
   },
   "bezerrodeouro_3": {
    "name": "Vassalos do Sertão",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -6153,7 +6153,7 @@
   },
   "bezerrodeouro_5": {
    "name": "Licitação Direcionada",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -6165,7 +6165,7 @@
   },
   "bezerrodeouro_6": {
    "name": "Codevasf e Dnocs",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -6177,7 +6177,7 @@
   },
   "bezerrodeouro_7": {
    "name": "Ouro do Sertão",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -6201,7 +6201,7 @@
   },
   "coelhinhodapascoa_2": {
    "name": "Pai e Filho",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -6225,7 +6225,7 @@
   },
   "coelhinhodapascoa_4": {
    "name": "Pulo de Coelho",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -6237,7 +6237,7 @@
   },
   "coelhinhodapascoa_5": {
    "name": "Emenda Pagando Licitação",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -6249,7 +6249,7 @@
   },
   "coelhinhodapascoa_6": {
    "name": "Operação Vassalos",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -6261,7 +6261,7 @@
   },
   "coelhinhodapascoa_7": {
    "name": "Mandado de Fevereiro",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -6273,7 +6273,7 @@
   },
   "petrolinando_1": {
    "name": "Prefeitura Vasculhada",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -6297,7 +6297,7 @@
   },
   "petrolinando_3": {
    "name": "Licitação com Emenda",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -6309,7 +6309,7 @@
   },
   "petrolinando_4": {
    "name": "Dobradinha Familiar",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -6345,7 +6345,7 @@
   },
   "petrolinando_7": {
    "name": "Vassalos de Petrolina",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -6357,7 +6357,7 @@
   },
   "felixterno_1": {
    "name": "Overclean",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -6381,7 +6381,7 @@
   },
   "felixterno_3": {
    "name": "Bloqueio de R$ 24 Milhões",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -6393,7 +6393,7 @@
   },
   "felixterno_4": {
    "name": "Alvo Repetido",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -6405,7 +6405,7 @@
   },
   "felixterno_5": {
    "name": "Nove Mandados",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -6417,7 +6417,7 @@
   },
   "felixterno_6": {
    "name": "Emenda Desviada",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -6429,7 +6429,7 @@
   },
   "felixterno_7": {
    "name": "9ª Fase da Overclean",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -6441,7 +6441,7 @@
   },
   "dalbarril_1": {
    "name": "Barril de Emendas",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -6465,7 +6465,7 @@
   },
   "dalbarril_3": {
    "name": "Voo de Salvador",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -6477,7 +6477,7 @@
   },
   "dalbarril_4": {
    "name": "Overclean Seis",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -6489,7 +6489,7 @@
   },
   "dalbarril_5": {
    "name": "Oito Mandados",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -6501,7 +6501,7 @@
   },
   "dalbarril_6": {
    "name": "Licitação Suspeita",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -6513,7 +6513,7 @@
   },
   "dalbarril_7": {
    "name": "Barril de Pólvora",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -6525,7 +6525,7 @@
   },
   "underhandinho_1": {
    "name": "Por Baixo do Pano",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -6561,7 +6561,7 @@
   },
   "underhandinho_4": {
    "name": "Quinze Mandados",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -6573,7 +6573,7 @@
   },
   "underhandinho_5": {
    "name": "Bloqueio de R$ 54 Milhões",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -6585,7 +6585,7 @@
   },
   "underhandinho_6": {
    "name": "Underhand",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -6597,7 +6597,7 @@
   },
   "underhandinho_7": {
    "name": "Fraude em Licitação",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -6693,7 +6693,7 @@
   },
   "calvarinho_1": {
    "name": "Fumaça Venenosa",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -6705,7 +6705,7 @@
   },
   "calvarinho_2": {
    "name": "Operação Calvário",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -6717,7 +6717,7 @@
   },
   "calvarinho_3": {
    "name": "Delação Contra Ele",
-   "type": "DELACAO",
+   "type": "NORMAL",
    "cat": "esp",
    "pow": 50,
    "acc": 100,
@@ -6729,7 +6729,7 @@
   },
   "calvarinho_4": {
    "name": "Organização Criminosa",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -6753,7 +6753,7 @@
   },
   "calvarinho_6": {
    "name": "Preso em Dezembro",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -6765,7 +6765,7 @@
   },
   "calvarinho_7": {
    "name": "Perda de R$ 134 Milhões",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -6861,7 +6861,7 @@
   },
   "robinsonfantasma_1": {
    "name": "Servidor Fantasma",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -6873,7 +6873,7 @@
   },
   "robinsonfantasma_2": {
    "name": "Folha Fantasma",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -6885,7 +6885,7 @@
   },
   "robinsonfantasma_3": {
    "name": "Operação Anteros",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -6897,7 +6897,7 @@
   },
   "robinsonfantasma_4": {
    "name": "R$ 100 Mil por Mês",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -6921,7 +6921,7 @@
   },
   "robinsonfantasma_6": {
    "name": "Obstrução de Investigação",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -6933,7 +6933,7 @@
   },
   "robinsonfantasma_7": {
    "name": "Denúncia no STJ",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -6957,7 +6957,7 @@
   },
   "gentilgate_2": {
    "name": "Lei do Retorno",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -6969,7 +6969,7 @@
   },
   "gentilgate_3": {
    "name": "Busca na Residência",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -6981,7 +6981,7 @@
   },
   "gentilgate_4": {
    "name": "Fundeb do Maranhão",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -7005,7 +7005,7 @@
   },
   "gentilgate_6": {
    "name": "Dinheiro da Merenda",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -7017,7 +7017,7 @@
   },
   "gentilgate_7": {
    "name": "Investigada na Lei do Retorno",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -7029,7 +7029,7 @@
   },
   "fundebao_1": {
    "name": "Fundeb Furado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -7041,7 +7041,7 @@
   },
   "fundebao_2": {
    "name": "Busca e Apreensão",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -7065,7 +7065,7 @@
   },
   "fundebao_4": {
    "name": "Lei do Retorno",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -7089,7 +7089,7 @@
   },
   "fundebao_6": {
    "name": "Desvio de Verba Escolar",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -7101,7 +7101,7 @@
   },
   "fundebao_7": {
    "name": "Fundebão Estourado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -7113,7 +7113,7 @@
   },
   "luannabenesse_1": {
    "name": "Benesse da Codevasf",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -7149,7 +7149,7 @@
   },
   "luannabenesse_4": {
    "name": "Operação Benesse",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -7161,7 +7161,7 @@
   },
   "luannabenesse_5": {
    "name": "Emendas Codevasf",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -7173,7 +7173,7 @@
   },
   "luannabenesse_6": {
    "name": "Afastada por Cautelar",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -7185,7 +7185,7 @@
   },
   "luannabenesse_7": {
    "name": "Busca na Prefeitura",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -7281,7 +7281,7 @@
   },
   "mouradopirambu_1": {
    "name": "Prefeito de Pirambu",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -7293,7 +7293,7 @@
   },
   "mouradopirambu_2": {
    "name": "Peculato",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -7305,7 +7305,7 @@
   },
   "mouradopirambu_3": {
    "name": "Voto de 6 a 4",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -7317,7 +7317,7 @@
   },
   "mouradopirambu_4": {
    "name": "Pena de 8 Anos",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -7353,7 +7353,7 @@
   },
   "mouradopirambu_7": {
    "name": "Condenação do STF",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -7365,7 +7365,7 @@
   },
   "binhogalinhadeira_1": {
    "name": "Galinha de Briga",
-   "type": "FUGA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -7377,7 +7377,7 @@
   },
   "binhogalinhadeira_2": {
    "name": "Jogo do Bicho",
-   "type": "FUGA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -7389,7 +7389,7 @@
   },
   "binhogalinhadeira_3": {
    "name": "Foragido na Granja",
-   "type": "FUGA",
+   "type": "LAVAGEM",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -7401,7 +7401,7 @@
   },
   "binhogalinhadeira_4": {
    "name": "Estado Anômico",
-   "type": "FUGA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -7413,7 +7413,7 @@
   },
   "binhogalinhadeira_5": {
    "name": "Extorsão em Feira",
-   "type": "FUGA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -7425,7 +7425,7 @@
   },
   "binhogalinhadeira_6": {
    "name": "Preventiva Decretada",
-   "type": "FUGA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -7437,7 +7437,7 @@
   },
   "binhogalinhadeira_7": {
    "name": "Fuga Fantástica",
-   "type": "FUGA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -7449,7 +7449,7 @@
   },
   "yurydoparedao_1": {
    "name": "Paredão de Som",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -7461,7 +7461,7 @@
   },
   "yurydoparedao_2": {
    "name": "Forró do Voto",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -7473,7 +7473,7 @@
   },
   "yurydoparedao_3": {
    "name": "Graves no Máximo",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -7497,7 +7497,7 @@
   },
   "yurydoparedao_5": {
    "name": "Irregularidade Eleitoral",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -7509,7 +7509,7 @@
   },
   "yurydoparedao_6": {
    "name": "Busca de Outubro",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -7521,7 +7521,7 @@
   },
   "yurydoparedao_7": {
    "name": "Operação Eleitoral",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -7617,7 +7617,7 @@
   },
   "laranjeirao_1": {
    "name": "Laranja Podre",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -7629,7 +7629,7 @@
   },
   "laranjeirao_2": {
    "name": "Suco de Emenda",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -7653,7 +7653,7 @@
   },
   "laranjeirao_4": {
    "name": "Overclean Sete",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -7665,7 +7665,7 @@
   },
   "laranjeirao_5": {
    "name": "Desvio de Emendas",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -7677,7 +7677,7 @@
   },
   "laranjeirao_6": {
    "name": "Prefeito Afastado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -7689,7 +7689,7 @@
   },
   "laranjeirao_7": {
    "name": "Laranjal Desmascarado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -7701,7 +7701,7 @@
   },
   "xequematinho_1": {
    "name": "Xeque-Mate",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -7737,7 +7737,7 @@
   },
   "xequematinho_4": {
    "name": "Doação de Imóvel",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -7749,7 +7749,7 @@
   },
   "xequematinho_5": {
    "name": "Enriquecimento Incompatível",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -7761,7 +7761,7 @@
   },
   "xequematinho_6": {
    "name": "Servidor Fantasma",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -7773,7 +7773,7 @@
   },
   "xequematinho_7": {
    "name": "Preso em 2018",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -7869,7 +7869,7 @@
   },
   "boquirao_1": {
    "name": "Buraco de Boquira",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -7905,7 +7905,7 @@
   },
   "boquirao_4": {
    "name": "Afastado pelo STF",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -7917,7 +7917,7 @@
   },
   "boquirao_5": {
    "name": "Licitação Suspeita",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -7929,7 +7929,7 @@
   },
   "boquirao_6": {
    "name": "Emenda Escavada",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -7941,7 +7941,7 @@
   },
   "boquirao_7": {
    "name": "Overclean Quatro",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -7953,7 +7953,7 @@
   },
   "ptolomeudo_1": {
    "name": "Operação Ptolomeu",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -7965,7 +7965,7 @@
   },
   "ptolomeudo_2": {
    "name": "Faraó do Acre",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -7977,7 +7977,7 @@
   },
   "ptolomeudo_3": {
    "name": "Muralha de Golem",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -7989,7 +7989,7 @@
   },
   "ptolomeudo_4": {
    "name": "Rodovia AC-405",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -8001,7 +8001,7 @@
   },
   "ptolomeudo_5": {
    "name": "Condenação do STJ",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -8013,7 +8013,7 @@
   },
   "ptolomeudo_6": {
    "name": "Regime Fechado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -8025,7 +8025,7 @@
   },
   "ptolomeudo_7": {
    "name": "Corte Especial",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -8037,7 +8037,7 @@
   },
   "cestabasico_1": {
    "name": "Cesta Básica",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -8049,7 +8049,7 @@
   },
   "cestabasico_2": {
    "name": "Votos por Alimento",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -8061,7 +8061,7 @@
   },
   "cestabasico_3": {
    "name": "Abuso de Poder",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -8085,7 +8085,7 @@
   },
   "cestabasico_5": {
    "name": "Entrega em Domicílio",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -8097,7 +8097,7 @@
   },
   "cestabasico_6": {
    "name": "Poder Político e Econômico",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -8109,7 +8109,7 @@
   },
   "cestabasico_7": {
    "name": "Inelegível pelo TSE",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -8121,7 +8121,7 @@
   },
   "cassolicitado_1": {
    "name": "Licitação Fraudada",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -8133,7 +8133,7 @@
   },
   "cassolicitado_2": {
    "name": "Obra Superfaturada",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -8145,7 +8145,7 @@
   },
   "cassolicitado_3": {
    "name": "Condenação Unânime",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -8157,7 +8157,7 @@
   },
   "cassolicitado_4": {
    "name": "Semiaberto",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -8181,7 +8181,7 @@
   },
   "cassolicitado_6": {
    "name": "Rolim de Moura",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -8193,7 +8193,7 @@
   },
   "cassolicitado_7": {
    "name": "Pena do STF",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -8373,7 +8373,7 @@
   },
   "lamapuccinelli_1": {
    "name": "Lama Asfáltica",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -8385,7 +8385,7 @@
   },
   "lamapuccinelli_2": {
    "name": "Avenida Lúdio Coelho",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -8397,7 +8397,7 @@
   },
   "lamapuccinelli_3": {
    "name": "Asfalto Frio",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -8409,7 +8409,7 @@
   },
   "lamapuccinelli_4": {
    "name": "Fraude em Licitação",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -8421,7 +8421,7 @@
   },
   "lamapuccinelli_5": {
    "name": "Denúncia Aceita",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -8433,7 +8433,7 @@
   },
   "lamapuccinelli_6": {
    "name": "Obra Atolada",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -8445,7 +8445,7 @@
   },
   "lamapuccinelli_7": {
    "name": "Réu na Lama",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -8469,7 +8469,7 @@
   },
   "selmadois_2": {
    "name": "Empréstimo do Suplente",
-   "type": "LAVAGEM",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -8493,7 +8493,7 @@
   },
   "selmadois_4": {
    "name": "Abuso de Poder Econômico",
-   "type": "LAVAGEM",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -8505,7 +8505,7 @@
   },
   "selmadois_5": {
    "name": "Cassação 6 a 1",
-   "type": "LAVAGEM",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -8517,7 +8517,7 @@
   },
   "selmadois_6": {
    "name": "Caixa 2 de R$ 1,23 Milhão",
-   "type": "LAVAGEM",
+   "type": "PODER",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -8529,7 +8529,7 @@
   },
   "selmadois_7": {
    "name": "Mandato Cassado",
-   "type": "LAVAGEM",
+   "type": "PODER",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -8625,7 +8625,7 @@
   },
   "pandoruda_1": {
    "name": "Caixa de Pandora",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -8637,7 +8637,7 @@
   },
   "pandoruda_2": {
    "name": "Vídeos de Durval",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -8649,7 +8649,7 @@
   },
   "pandoruda_3": {
    "name": "Governo Derrubado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -8661,7 +8661,7 @@
   },
   "pandoruda_4": {
    "name": "Improbidade no STJ",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -8673,7 +8673,7 @@
   },
   "pandoruda_5": {
    "name": "Recurso Rejeitado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -8685,7 +8685,7 @@
   },
   "pandoruda_6": {
    "name": "Inelegível pelo Esquema",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -8697,7 +8697,7 @@
   },
   "pandoruda_7": {
    "name": "Pandora Aberta",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -8709,7 +8709,7 @@
   },
   "ibaneisolado_1": {
    "name": "Afastado por Moraes",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -8721,7 +8721,7 @@
   },
   "ibaneisolado_2": {
    "name": "Omissão no 8 de Janeiro",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -8757,7 +8757,7 @@
   },
   "ibaneisolado_5": {
    "name": "Inquérito do STF",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -8769,7 +8769,7 @@
   },
   "ibaneisolado_6": {
    "name": "Esplanada Invadida",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -8781,7 +8781,7 @@
   },
   "ibaneisolado_7": {
    "name": "Afastamento Cautelar",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -8793,7 +8793,7 @@
   },
   "silvaldoma_1": {
    "name": "Sodoma",
-   "type": "DELACAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -8817,7 +8817,7 @@
   },
   "silvaldoma_3": {
    "name": "Rato Delator",
-   "type": "DELACAO",
+   "type": "PROPINA",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -8841,7 +8841,7 @@
   },
   "silvaldoma_5": {
    "name": "Catorze Réus",
-   "type": "DELACAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -8853,7 +8853,7 @@
   },
   "silvaldoma_6": {
    "name": "Delação Premiada",
-   "type": "DELACAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -8865,7 +8865,7 @@
   },
   "silvaldoma_7": {
    "name": "Condenado em 2018",
-   "type": "DELACAO",
+   "type": "PROPINA",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -8877,7 +8877,7 @@
   },
   "oigarcia_1": {
    "name": "Acordo com a Oi",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -8889,7 +8889,7 @@
   },
   "oigarcia_2": {
    "name": "Heritage",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -8925,7 +8925,7 @@
   },
   "oigarcia_5": {
    "name": "Busca e Apreensão",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -8937,7 +8937,7 @@
   },
   "oigarcia_6": {
    "name": "Dívida Reduzida",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -8949,7 +8949,7 @@
   },
   "oigarcia_7": {
    "name": "Voltorb Eleitoral",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -8961,7 +8961,7 @@
   },
   "sojamaggi_1": {
    "name": "Rei da Soja",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -8973,7 +8973,7 @@
   },
   "sojamaggi_2": {
    "name": "Chicotada Verde",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -8985,7 +8985,7 @@
   },
   "sojamaggi_3": {
    "name": "Soja Transgênica",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -8997,7 +8997,7 @@
   },
   "sojamaggi_4": {
    "name": "Organização Criminosa",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -9009,7 +9009,7 @@
   },
   "sojamaggi_5": {
    "name": "Inquérito de Fux",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -9021,7 +9021,7 @@
   },
   "sojamaggi_6": {
    "name": "Governo de Mato Grosso",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -9033,7 +9033,7 @@
   },
   "sojamaggi_7": {
    "name": "Safra de Inquéritos",
-   "type": "CENTRAO",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -9129,7 +9129,7 @@
   },
   "baldeado_1": {
    "name": "Pró-Saúde",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -9141,7 +9141,7 @@
   },
   "baldeado_2": {
    "name": "Hospital Hurso",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -9165,7 +9165,7 @@
   },
   "baldeado_4": {
    "name": "Peculato",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -9189,7 +9189,7 @@
   },
   "baldeado_6": {
    "name": "Fraude em Licitações",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -9201,7 +9201,7 @@
   },
   "baldeado_7": {
    "name": "Preso e Solto",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -9213,7 +9213,7 @@
   },
   "reidogado_1": {
    "name": "Reis do Gado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -9225,7 +9225,7 @@
   },
   "reidogado_2": {
    "name": "Boiada de Propina",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -9237,7 +9237,7 @@
   },
   "reidogado_3": {
    "name": "Prejuízo de R$ 458 Milhões",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -9249,7 +9249,7 @@
   },
   "reidogado_4": {
    "name": "Quarta Vara Federal",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -9273,7 +9273,7 @@
   },
   "reidogado_6": {
    "name": "Esquema de Palmas",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -9285,7 +9285,7 @@
   },
   "reidogado_7": {
    "name": "Réu do Gado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -9297,7 +9297,7 @@
   },
   "helderbellum_1": {
    "name": "Operação S.O.S.",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -9309,7 +9309,7 @@
   },
   "helderbellum_2": {
    "name": "Contrato de Organização Social",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -9321,7 +9321,7 @@
   },
   "helderbellum_3": {
    "name": "Busca no Gabinete",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -9333,7 +9333,7 @@
   },
   "helderbellum_4": {
    "name": "Dois Secretários Presos",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -9357,7 +9357,7 @@
   },
   "helderbellum_6": {
    "name": "Pandemia no Pará",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -9369,7 +9369,7 @@
   },
   "helderbellum_7": {
    "name": "Alvo da S.O.S.",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -9465,7 +9465,7 @@
   },
   "wanderfome_1": {
    "name": "Fames-19",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -9477,7 +9477,7 @@
   },
   "wanderfome_2": {
    "name": "Cesta Básica Vazia",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -9513,7 +9513,7 @@
   },
   "wanderfome_5": {
    "name": "Emendas e Cestas",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -9525,7 +9525,7 @@
   },
   "wanderfome_6": {
    "name": "Operação Nêmesis",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -9537,7 +9537,7 @@
   },
   "wanderfome_7": {
    "name": "Afastado pelo STJ",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -9549,7 +9549,7 @@
   },
   "maurodoi_1": {
    "name": "Acordo da Oi",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -9561,7 +9561,7 @@
   },
   "maurodoi_2": {
    "name": "Ímã de Verbas",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -9573,7 +9573,7 @@
   },
   "maurodoi_3": {
    "name": "Magnetismo",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -9597,7 +9597,7 @@
   },
   "maurodoi_5": {
    "name": "Operação Heritage",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -9609,7 +9609,7 @@
   },
   "maurodoi_6": {
    "name": "Bloqueio de R$ 316 Milhões",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -9621,7 +9621,7 @@
   },
   "maurodoi_7": {
    "name": "Dívida com a Oi",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -9633,7 +9633,7 @@
   },
   "helenoalerta_1": {
    "name": "Alerta Vermelho",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -9645,7 +9645,7 @@
   },
   "helenoalerta_2": {
    "name": "Sentinela do Golpe",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -9681,7 +9681,7 @@
   },
   "helenoalerta_5": {
    "name": "Organização Criminosa",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -9693,7 +9693,7 @@
   },
   "helenoalerta_6": {
    "name": "21 Anos",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -9705,7 +9705,7 @@
   },
   "helenoalerta_7": {
    "name": "Trama Golpista",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -9801,7 +9801,7 @@
   },
   "geleria_1": {
    "name": "Safra de Votos",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -9813,7 +9813,7 @@
   },
   "geleria_2": {
    "name": "Cassação do Mandato",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -9825,7 +9825,7 @@
   },
   "geleria_3": {
    "name": "Captação Ilícita",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -9837,7 +9837,7 @@
   },
   "geleria_4": {
    "name": "Abuso de Poder Econômico",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -9849,7 +9849,7 @@
   },
   "geleria_5": {
    "name": "Boi Bravo",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -9861,7 +9861,7 @@
   },
   "geleria_6": {
    "name": "Inelegível por Oito",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -9873,7 +9873,7 @@
   },
   "geleria_7": {
    "name": "Ação no STF",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -9885,7 +9885,7 @@
   },
   "boizebuamorim_1": {
    "name": "Discurso na Alerj",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -9897,7 +9897,7 @@
   },
   "boizebuamorim_2": {
    "name": "Boizebu",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -9921,7 +9921,7 @@
   },
   "boizebuamorim_4": {
    "name": "Benny Briolly",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -9933,7 +9933,7 @@
   },
   "boizebuamorim_5": {
    "name": "Violência Política de Gênero",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -9945,7 +9945,7 @@
   },
   "boizebuamorim_6": {
    "name": "Quatro a Três",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -9957,7 +9957,7 @@
   },
   "boizebuamorim_7": {
    "name": "Multa e Serviço Comunitário",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -9969,7 +9969,7 @@
   },
   "nikolasfaker_1": {
    "name": "Vídeo do Livro",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -9981,7 +9981,7 @@
   },
   "nikolasfaker_2": {
    "name": "Meia-Verdade",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -9993,7 +9993,7 @@
   },
   "nikolasfaker_3": {
    "name": "Cortina de Fumaça",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -10017,7 +10017,7 @@
   },
   "nikolasfaker_5": {
    "name": "Denúncia do MP Eleitoral",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -10029,7 +10029,7 @@
   },
   "nikolasfaker_6": {
    "name": "Segundo Turno de 2024",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -10041,7 +10041,7 @@
   },
   "nikolasfaker_7": {
    "name": "Réu no TRE-MG",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -10053,7 +10053,7 @@
   },
   "englerfake_1": {
    "name": "Campanha de Desinformação",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -10065,7 +10065,7 @@
   },
   "englerfake_2": {
    "name": "Candidato a Prefeito",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -10077,7 +10077,7 @@
   },
   "englerfake_3": {
    "name": "Fantasma da Rede",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 50,
    "acc": 100,
@@ -10101,7 +10101,7 @@
   },
   "englerfake_5": {
    "name": "Material Difamatório",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -10113,7 +10113,7 @@
   },
   "englerfake_6": {
    "name": "TRE-MG Recebe Denúncia",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -10125,7 +10125,7 @@
   },
   "englerfake_7": {
    "name": "Réu Coordenador",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -10149,7 +10149,7 @@
   },
   "sheilafake_2": {
    "name": "Compartilhamento Suspeito",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -10161,7 +10161,7 @@
   },
   "sheilafake_3": {
    "name": "Olhar Misterioso",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -10173,7 +10173,7 @@
   },
   "sheilafake_4": {
    "name": "Ré com Nikolas e Engler",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -10185,7 +10185,7 @@
   },
   "sheilafake_5": {
    "name": "Fuad Noman",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -10197,7 +10197,7 @@
   },
   "sheilafake_6": {
    "name": "Denúncia do MPE",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -10209,7 +10209,7 @@
   },
   "sheilafake_7": {
    "name": "Ré no TRE-MG",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -10305,7 +10305,7 @@
   },
   "estafetalima_1": {
    "name": "Operação Estafeta",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -10317,7 +10317,7 @@
   },
   "estafetalima_2": {
    "name": "Servidor com Mala",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -10377,7 +10377,7 @@
   },
   "estafetalima_7": {
    "name": "Afastado por Um Ano",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -10389,7 +10389,7 @@
   },
   "mangacopiacola_1": {
    "name": "Copia e Cola",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -10401,7 +10401,7 @@
   },
   "mangacopiacola_2": {
    "name": "Contrato de Saúde",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -10413,7 +10413,7 @@
   },
   "mangacopiacola_3": {
    "name": "Ctrl+C Ctrl+V",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 50,
    "acc": 100,
@@ -10425,7 +10425,7 @@
   },
   "mangacopiacola_4": {
    "name": "Fraude em Licitação",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -10461,7 +10461,7 @@
   },
   "mangacopiacola_7": {
    "name": "Afastado por 180 Dias",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -10557,7 +10557,7 @@
   },
   "gregfantasma_1": {
    "name": "Assessor Fantasma",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -10569,7 +10569,7 @@
   },
   "gregfantasma_2": {
    "name": "Susto de Gabinete",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -10593,7 +10593,7 @@
   },
   "gregfantasma_4": {
    "name": "Desaparecimento",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -10605,7 +10605,7 @@
   },
   "gregfantasma_5": {
    "name": "Caça Fantasmas",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -10617,7 +10617,7 @@
   },
   "gregfantasma_6": {
    "name": "Nomeações Suspeitas",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -10629,7 +10629,7 @@
   },
   "gregfantasma_7": {
    "name": "Rachadinha Assombrada",
-   "type": "RACHADINHA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -10641,7 +10641,7 @@
   },
   "copalivre_1": {
    "name": "Copa Livre",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -10653,7 +10653,7 @@
   },
   "copalivre_2": {
    "name": "Contratos de R$ 66 Milhões",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -10689,7 +10689,7 @@
   },
   "copalivre_5": {
    "name": "Afastado pelo TRF4",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -10713,7 +10713,7 @@
   },
   "copalivre_7": {
    "name": "Denunciado com 16",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -10725,7 +10725,7 @@
   },
   "assumcaotornozeleira_1": {
    "name": "Bloqueio de Rodovia",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -10737,7 +10737,7 @@
   },
   "assumcaotornozeleira_2": {
    "name": "Capitão Valente",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -10773,7 +10773,7 @@
   },
   "assumcaotornozeleira_5": {
    "name": "Atos Antidemocráticos",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -10785,7 +10785,7 @@
   },
   "assumcaotornozeleira_6": {
    "name": "Descumprimento de Cautelares",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -10797,7 +10797,7 @@
   },
   "assumcaotornozeleira_7": {
    "name": "Preso e Solto",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -10893,7 +10893,7 @@
   },
   "hipocratesdanilo_1": {
    "name": "Operação Hipócrates",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -10905,7 +10905,7 @@
   },
   "hipocratesdanilo_2": {
    "name": "Transporte Escolar",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -10929,7 +10929,7 @@
   },
   "hipocratesdanilo_4": {
    "name": "Juramento Quebrado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -10953,7 +10953,7 @@
   },
   "hipocratesdanilo_6": {
    "name": "Afastado pelo TJMG",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -10965,7 +10965,7 @@
   },
   "hipocratesdanilo_7": {
    "name": "Alvo do MPMG",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -10977,7 +10977,7 @@
   },
   "gilvanquinto_1": {
    "name": "Gilvan da Federal",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -10989,7 +10989,7 @@
   },
   "gilvanquinto_2": {
    "name": "Soco Policial",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -11013,7 +11013,7 @@
   },
   "gilvanquinto_4": {
    "name": "Comissão de Segurança",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -11025,7 +11025,7 @@
   },
   "gilvanquinto_5": {
    "name": "Injúria contra Lula",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -11037,7 +11037,7 @@
   },
   "gilvanquinto_6": {
    "name": "Cármen Lúcia Rejeita",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -11049,7 +11049,7 @@
   },
   "gilvanquinto_7": {
    "name": "Réu na 1ª Turma",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -11061,7 +11061,7 @@
   },
   "vilmarexoneramais_1": {
    "name": "Exonera Mais",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -11073,7 +11073,7 @@
   },
   "vilmarexoneramais_2": {
    "name": "Chave de Perna",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -11097,7 +11097,7 @@
   },
   "vilmarexoneramais_4": {
    "name": "Abuso de Poder Político",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -11109,7 +11109,7 @@
   },
   "vilmarexoneramais_5": {
    "name": "Multa de R$ 30 Mil",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -11121,7 +11121,7 @@
   },
   "vilmarexoneramais_6": {
    "name": "Inelegível com a Esposa",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -11133,7 +11133,7 @@
   },
   "vilmarexoneramais_7": {
    "name": "Juíza da 119ª Zona",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -11145,7 +11145,7 @@
   },
   "furlanhospital_1": {
    "name": "Hospital Municipal",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -11181,7 +11181,7 @@
   },
   "furlanhospital_4": {
    "name": "Renúncia Estratégica",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -11193,7 +11193,7 @@
   },
   "furlanhospital_5": {
    "name": "Fraude na Licitação",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -11217,7 +11217,7 @@
   },
   "furlanhospital_7": {
    "name": "Afastado pelo STF",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -11229,7 +11229,7 @@
   },
   "velloso2026graco_1": {
    "name": "Operação Graco",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -11241,7 +11241,7 @@
   },
   "velloso2026graco_2": {
    "name": "Emenda Pix",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -11253,7 +11253,7 @@
   },
   "velloso2026graco_3": {
    "name": "Show Superfaturado",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -11265,7 +11265,7 @@
   },
   "velloso2026graco_4": {
    "name": "Apartamento Funcional",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -11289,7 +11289,7 @@
   },
   "velloso2026graco_6": {
    "name": "Cachê Suspeito",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -11301,7 +11301,7 @@
   },
   "velloso2026graco_7": {
    "name": "Alvo de Janeiro",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -11313,7 +11313,7 @@
   },
   "belotabusca_1": {
    "name": "Choque do Pikachu",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -11325,7 +11325,7 @@
   },
   "belotabusca_2": {
    "name": "Voto de Cabresto",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -11349,7 +11349,7 @@
   },
   "belotabusca_4": {
    "name": "Notebook Apreendido",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -11361,7 +11361,7 @@
   },
   "belotabusca_5": {
    "name": "Compra de Votos",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -11373,7 +11373,7 @@
   },
   "belotabusca_6": {
    "name": "Busca de Outubro",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -11385,7 +11385,7 @@
   },
   "belotabusca_7": {
    "name": "Dinheiro de Campanha",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -11433,7 +11433,7 @@
   },
   "pioneiroflagrante_4": {
    "name": "Artigo 299",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -11481,7 +11481,7 @@
   },
   "edesioturiacu_1": {
    "name": "Peixe da Semana Santa",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -11493,7 +11493,7 @@
   },
   "edesioturiacu_2": {
    "name": "Abuso de Poder",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -11517,7 +11517,7 @@
   },
   "edesioturiacu_4": {
    "name": "Peixe de Graça",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -11529,7 +11529,7 @@
   },
   "edesioturiacu_5": {
    "name": "Cassado com o Vice",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -11541,7 +11541,7 @@
   },
   "edesioturiacu_6": {
    "name": "Inelegível por Oito",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -11553,7 +11553,7 @@
   },
   "edesioturiacu_7": {
    "name": "Cassação de Junho",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -11733,7 +11733,7 @@
   },
   "siqueirapalmassisamnes_1": {
    "name": "Sisamnes",
-   "type": "PROPINA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -11745,7 +11745,7 @@
   },
   "siqueirapalmassisamnes_2": {
    "name": "Vazamento do STJ",
-   "type": "PROPINA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -11769,7 +11769,7 @@
   },
   "siqueirapalmassisamnes_4": {
    "name": "Busca de Maio",
-   "type": "PROPINA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -11781,7 +11781,7 @@
   },
   "siqueirapalmassisamnes_5": {
    "name": "Autorização de Zanin",
-   "type": "PROPINA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -11805,7 +11805,7 @@
   },
   "siqueirapalmassisamnes_7": {
    "name": "Prisão Preventiva",
-   "type": "PROPINA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -11817,7 +11817,7 @@
   },
   "goreteindebito_1": {
    "name": "Indébito",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -11829,7 +11829,7 @@
   },
   "goreteindebito_2": {
    "name": "Descontos Não Autorizados",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -11865,7 +11865,7 @@
   },
   "goreteindebito_5": {
    "name": "Desdobramento da Sem Desconto",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -11877,7 +11877,7 @@
   },
   "goreteindebito_6": {
    "name": "Mandado de Busca",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -11889,7 +11889,7 @@
   },
   "goreteindebito_7": {
    "name": "Aposentado Lesado",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -11901,7 +11901,7 @@
   },
   "brunapraianorte_1": {
    "name": "Bonificação Ilegal",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -11913,7 +11913,7 @@
   },
   "brunapraianorte_2": {
    "name": "Material de Construção",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -11925,7 +11925,7 @@
   },
   "brunapraianorte_3": {
    "name": "Pato Confuso",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -11937,7 +11937,7 @@
   },
   "brunapraianorte_4": {
    "name": "Veículos da Prefeitura",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -11949,7 +11949,7 @@
   },
   "brunapraianorte_5": {
    "name": "Abuso de Poder",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -11961,7 +11961,7 @@
   },
   "brunapraianorte_6": {
    "name": "Inelegível por Oito",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -11973,7 +11973,7 @@
   },
   "brunapraianorte_7": {
    "name": "Cassação do Plenário",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -11985,7 +11985,7 @@
   },
   "cletsonequador_1": {
    "name": "Cooperativas no Ano Eleitoral",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -11997,7 +11997,7 @@
   },
   "cletsonequador_2": {
    "name": "Repasse de R$ 3,5 Milhões",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -12021,7 +12021,7 @@
   },
   "cletsonequador_4": {
    "name": "Ação do Solidariedade",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -12045,7 +12045,7 @@
   },
   "cletsonequador_6": {
    "name": "Inelegível por Oito",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -12057,7 +12057,7 @@
   },
   "cletsonequador_7": {
    "name": "Cassação Mantida",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -12081,7 +12081,7 @@
   },
   "carlinhossobralbusca_2": {
    "name": "Saúde e Educação",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -12093,7 +12093,7 @@
   },
   "carlinhossobralbusca_3": {
    "name": "Busca na Bahia e Sergipe",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 50,
    "acc": 100,
@@ -12105,7 +12105,7 @@
   },
   "carlinhossobralbusca_4": {
    "name": "Celulares e Computadores",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -12129,7 +12129,7 @@
   },
   "carlinhossobralbusca_6": {
    "name": "Denúncia da Oposição",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -12141,7 +12141,7 @@
   },
   "carlinhossobralbusca_7": {
    "name": "Investigado Eleito",
-   "type": "LAVAGEM",
+   "type": "DESVIO",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -12153,7 +12153,7 @@
   },
   "antoniodoidoigapo_1": {
    "name": "Doido de Pedra",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -12165,7 +12165,7 @@
   },
   "antoniodoidoigapo_2": {
    "name": "Operação Igapó",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -12177,7 +12177,7 @@
   },
   "antoniodoidoigapo_3": {
    "name": "Dinheiro em Espécie",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -12189,7 +12189,7 @@
   },
   "antoniodoidoigapo_4": {
    "name": "Desvio de Emendas",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -12225,7 +12225,7 @@
   },
   "antoniodoidoigapo_7": {
    "name": "Explosão de Igapó",
-   "type": "PROPINA",
+   "type": "LAVAGEM",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -12237,7 +12237,7 @@
   },
   "chiconazariocaapora_1": {
    "name": "Coleta de Lixo",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -12249,7 +12249,7 @@
   },
   "chiconazariocaapora_2": {
    "name": "Bolsa de Dinheiro",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -12285,7 +12285,7 @@
   },
   "chiconazariocaapora_5": {
    "name": "Purgatório",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -12297,7 +12297,7 @@
   },
   "chiconazariocaapora_6": {
    "name": "Dano de R$ 2 Milhões",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -12309,7 +12309,7 @@
   },
   "chiconazariocaapora_7": {
    "name": "Afastado por 180 Dias",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -12405,7 +12405,7 @@
   },
   "queirozcastratio_1": {
    "name": "Castratio",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -12417,7 +12417,7 @@
   },
   "queirozcastratio_2": {
    "name": "Contrato de Castração",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -12429,7 +12429,7 @@
   },
   "queirozcastratio_3": {
    "name": "Doze Mandados",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -12441,7 +12441,7 @@
   },
   "queirozcastratio_4": {
    "name": "Licitação Direcionada",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -12477,7 +12477,7 @@
   },
   "queirozcastratio_7": {
    "name": "Cão de Guarda",
-   "type": "PROPINA",
+   "type": "DESVIO",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -12489,7 +12489,7 @@
   },
   "garnierfragata_1": {
    "name": "Âncora de Aço",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -12501,7 +12501,7 @@
   },
   "garnierfragata_2": {
    "name": "Tiro de Canhão",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -12525,7 +12525,7 @@
   },
   "garnierfragata_4": {
    "name": "Trama Golpista",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -12549,7 +12549,7 @@
   },
   "garnierfragata_6": {
    "name": "24 Anos",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -12561,7 +12561,7 @@
   },
   "garnierfragata_7": {
    "name": "Pena em Execução",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -12573,7 +12573,7 @@
   },
   "nogueiraescudo_1": {
    "name": "Ministro da Defesa",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -12585,7 +12585,7 @@
   },
   "nogueiraescudo_2": {
    "name": "Chifrada de Rhyhorn",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -12597,7 +12597,7 @@
   },
   "nogueiraescudo_3": {
    "name": "Escudo de Pedra",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -12609,7 +12609,7 @@
   },
   "nogueiraescudo_4": {
    "name": "Golpe de Estado",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -12621,7 +12621,7 @@
   },
   "nogueiraescudo_5": {
    "name": "Organização Armada",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -12633,7 +12633,7 @@
   },
   "nogueiraescudo_6": {
    "name": "19 Anos",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -12645,7 +12645,7 @@
   },
   "nogueiraescudo_7": {
    "name": "Preso em Novembro",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -12657,7 +12657,7 @@
   },
   "martinstwitter_1": {
    "name": "Tuíte Presidencial",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -12669,7 +12669,7 @@
   },
   "martinstwitter_2": {
    "name": "Assessoria Internacional",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -12681,7 +12681,7 @@
   },
   "martinstwitter_3": {
    "name": "Mente Alakazam",
-   "type": "FAKE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -12693,7 +12693,7 @@
   },
   "martinstwitter_4": {
    "name": "Núcleo 2",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -12705,7 +12705,7 @@
   },
   "martinstwitter_5": {
    "name": "21 Anos",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -12717,7 +12717,7 @@
   },
   "martinstwitter_6": {
    "name": "Preso Preventivamente",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -12729,7 +12729,7 @@
   },
   "martinstwitter_7": {
    "name": "Trânsito em Julgado",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -12741,7 +12741,7 @@
   },
   "fernandespunhal_1": {
    "name": "Punhal Verde e Amarelo",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -12753,7 +12753,7 @@
   },
   "fernandespunhal_2": {
    "name": "Lâmina de Scyther",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -12777,7 +12777,7 @@
   },
   "fernandespunhal_4": {
    "name": "Perda do Posto",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -12789,7 +12789,7 @@
   },
   "fernandespunhal_5": {
    "name": "26 Anos e 6 Meses",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -12801,7 +12801,7 @@
   },
   "fernandespunhal_6": {
    "name": "Núcleo 2",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -12813,7 +12813,7 @@
   },
   "fernandespunhal_7": {
    "name": "Plano de Atentado",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -12825,7 +12825,7 @@
   },
   "camaramonitor_1": {
    "name": "Monitoramento de Autoridades",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -12849,7 +12849,7 @@
   },
   "camaramonitor_3": {
    "name": "Olhar de Vigia",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -12861,7 +12861,7 @@
   },
   "camaramonitor_4": {
    "name": "Núcleo 2",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -12873,7 +12873,7 @@
   },
   "camaramonitor_5": {
    "name": "21 Anos",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 70,
    "acc": 95,
@@ -12885,7 +12885,7 @@
   },
   "camaramonitor_6": {
    "name": "Preso desde Junho",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 80,
    "acc": 90,
@@ -12897,7 +12897,7 @@
   },
   "camaramonitor_7": {
    "name": "Perda do Posto",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -13041,7 +13041,7 @@
   },
   "nininhomt_5": {
    "name": "Silval Barbosa",
-   "type": "DELACAO",
+   "type": "NORMAL",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -13161,7 +13161,7 @@
   },
   "audicmota_1": {
    "name": "Abuso de Poder Político",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 40,
    "acc": 100,
@@ -13185,7 +13185,7 @@
   },
   "audicmota_3": {
    "name": "Diploma Cassado",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 50,
    "acc": 100,
@@ -13197,7 +13197,7 @@
   },
   "audicmota_4": {
    "name": "Cinco a Dois",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 60,
    "acc": 95,
@@ -13233,7 +13233,7 @@
   },
   "audicmota_7": {
    "name": "Inelegível por Oito",
-   "type": "GOLPE",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 85,
@@ -13245,7 +13245,7 @@
   },
   "mauromoraespr_1": {
    "name": "Saque na Assembleia",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 40,
    "acc": 100,
@@ -13257,7 +13257,7 @@
   },
   "mauromoraespr_2": {
    "name": "Chama do Charizard",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 45,
    "acc": 100,
@@ -13281,7 +13281,7 @@
   },
   "mauromoraespr_4": {
    "name": "Movimentações Atípicas",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -13293,7 +13293,7 @@
   },
   "mauromoraespr_5": {
    "name": "Busca de Outubro",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 70,
    "acc": 95,
@@ -13305,7 +13305,7 @@
   },
   "mauromoraespr_6": {
    "name": "Assessor Sacador",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -13317,7 +13317,7 @@
   },
   "mauromoraespr_7": {
    "name": "R$ 300 Mil na Mochila",
-   "type": "CENTRAO",
+   "type": "LAVAGEM",
    "cat": "esp",
    "pow": 90,
    "acc": 85,
@@ -13425,7 +13425,7 @@
   },
   "vor_jatinho": {
    "name": "Jatinho no Aeroporto",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 45,
    "acc": 100,
@@ -13509,7 +13509,7 @@
   },
   "vor_voo": {
    "name": "Voo Interrompido",
-   "type": "FUGA",
+   "type": "PODER",
    "cat": "fis",
    "pow": 90,
    "acc": 90,
@@ -13533,7 +13533,7 @@
   },
   "cid_audios": {
    "name": "Áudios Vazados",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 60,
    "acc": 95,
@@ -13545,7 +13545,7 @@
   },
   "cid_acordo": {
    "name": "Acordo Homologado",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "status",
    "pow": 0,
    "acc": 100,
@@ -13557,7 +13557,7 @@
   },
   "cid_sigilo": {
    "name": "Sigilo Derrubado",
-   "type": "DELACAO",
+   "type": "PODER",
    "cat": "esp",
    "pow": 80,
    "acc": 90,
@@ -16078,7 +16078,7 @@
      "delacao"
     ]
    ],
-   "catch": 45,
+   "catch": 110,
    "stageBase": [
     [
      50,
@@ -21775,7 +21775,7 @@
     }
    ],
    "ability": "recurso",
-   "catch": 45,
+   "catch": 110,
    "learn": [
     [
      1,

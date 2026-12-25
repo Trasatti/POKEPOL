@@ -27,7 +27,7 @@ describe('tipos e tabela de tipos', () => {
       assert.ok(TYPES[a], `tipo atacante inexistente: ${a}`);
       for (const [d, m] of Object.entries(row)) {
         assert.ok(TYPES[d], `tipo defensor inexistente: ${a}->${d}`);
-        assert.ok([0, 0.25, 0.5, 2, 4].includes(m), `multiplicador estranho ${a}->${d}: ${m}`);
+        assert.ok(m === ev('STRONG') || m === ev('WEAK'), `multiplicador estranho ${a}->${d}: ${m}`);
       }
     }
   });

@@ -58,7 +58,10 @@ function spriteURL(p, back = false) {
   const img = polImg(p, back);
   return (imgCache[k] = img instanceof HTMLImageElement ? img.src : img.toDataURL());
 }
-function typeChips(types) { return types.map(t => `<span class="chip" style="background:${TYPES[t].color}">${TYPES[t].label}</span>`).join(' '); }
+function typeChips(types) { return types.map(t => `<span class="chip" style="background:${TYPES[t].color}">${TYPES[t].icon} ${TYPES[t].label}</span>`).join(' '); }
+// ▲ vantagem / ▼ desvantagem da classe a contra a classe d
+const edgeMark = mult => mult > 1 ? '<span class="edge up">▲</span>' : mult < 1 ? '<span class="edge down">▼</span>' : '';
+const classLine = t => TYPES[t].beats ? `<b>Vence:</b> ${TYPES[TYPES[t].beats].label} · <b>Perde para:</b> ${TYPES[losesTo(t)].label}` : '';
 
 let audio = null;
 function sfx(freq = 660, dur = 0.05, type = 'square', vol = 0.04) {
@@ -104,15 +107,25 @@ function press(btn) {
 }
 
 const KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right',
-  KeyZ: 'a', Space: 'a', KeyJ: 'a', KeyX: 'b', Escape: 'b', Backspace: 'b', KeyK: 'b', Enter: 'start', NumpadEnter: 'start', KeyM: 'start' };
+  KeyZ: 'b', Space: 'a', KeyJ: 'a', KeyX: 'b', Escape: 'b', Backspace: 'b', KeyK: 'b', Enter: 'start', NumpadEnter: 'start', KeyM: 'start' };
+// A mesma tecla faz o esperado em cada tela: com menu ou fala aberta, Z volta e Enter confirma;
+// andando pelo mapa não há o que voltar, então Z interage e Enter abre o menu.
+function keyButton(code) {
+  const k = KEYS[code];
+  if (code === 'KeyZ') return handlers.length ? 'b' : 'a';
+  if (code === 'Enter' || code === 'NumpadEnter') return handlers.length ? 'a' : 'start';
+  return k;
+}
+const isTouch = () => matchMedia('(pointer: coarse)').matches;
+const keyHint = (ok, back) => `${isTouch() ? 'A' : 'Enter'}: ${ok}${back ? ` · ${isTouch() ? 'B' : 'Z'}: ${back}` : ''}`;
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   if (!$('#boot').classList.contains('hidden')) return;
   if (e.code === 'KeyF') { toggleFullscreen(); return; }
   if (e.code === 'KeyN') { S.minimap = S.minimap === false; return; }
-  const k = KEYS[e.code]; if (!k) return;
+  const k = keyButton(e.code); if (!k) return;
   e.preventDefault();
-  if (k === 'b') held.b = true;
+  if (k === 'b' && e.code !== 'KeyZ') held.b = true;   // correr é no X
   if (k in held && k !== 'b') { held[k] = true; press(k); }
   else if (!e.repeat) press(k);
 });
@@ -213,13 +226,13 @@ function choose(opts, { cls = 'menu-right', cols = 1, cancel = true, start = 0, 
 const yesNo = () => choose(['SIM', 'NÃO'], { cls: 'menu-yesno' }).then(i => i === 0);
 
 // Lista em tela cheia (Polidex, equipe, loja...). render(item, i) -> HTML da linha.
-function listScreen(title, items, render, { right = '', foot = '', start = 0 } = {}) {
+function listScreen(title, items, render, { right = '', foot = '', start = 0, hint = keyHint('escolher', 'voltar') } = {}) {
   return new Promise(res => {
     const p = el('div', 'panel');
     p.appendChild(el('h2', '', `<span>${title}</span><span>${right}</span>`));
     const list = el('div', 'list');
     p.appendChild(list);
-    if (foot) p.appendChild(el('div', 'foot', foot));
+    p.appendChild(el('div', 'foot', (foot ? foot + ' ' : '') + `<b>${hint}</b>`));
     let idx = Math.min(start, items.length - 1);
     const rows = items.map((it, i) => {
       const r = el('div', 'row', render(it, i));
@@ -267,7 +280,7 @@ function showFicha(p) {
   return new Promise(res => {
     const f = el('div', 'box ficha', `<div class="ft">FICHA DA PF · Nº ${String(p.dex).padStart(3, '0')}</div>
       <div class="fb"><img src="${spriteURL(p)}"><div><b>${realName(p)}</b> <span class="dim">“${p.name}”</span><br>${typeChips(p.types)}
-      <p>${p.fact}</p></div></div><div class="fh">Z para continuar</div>`);
+      <p>${p.fact}</p></div></div><div class="fh">${keyHint('continuar')}</div>`);
     const done = () => { pop(); f.remove(); ui.classList.remove('ficha-open'); res(); };
     const pop = pushHandler(b => { if (b === 'a' || b === 'b') done(); });
     f.onclick = done;
@@ -300,7 +313,7 @@ function monDetailHTML(p, m) {
   return `<h2><span class="ell">Nº ${String(p.dex).padStart(3, '0')} ${seen ? '?????' : dexName(p)}</span><span>${m ? 'Nv ' + m.lvl : (G.caught[p.id] ? 'PRESO' : '')}</span></h2>
     <div class="body"><div class="pic"><img src="${img}">${seen ? '' : typeChips(p.types)}</div>
     <div class="txt">${seen ? 'Ainda não visto. Procure no mato alto!' :
-      `<b>${p.real}</b>${p.poke ? ` <span class="dim">· inspirado em ${p.poke}</span>` : ''}<br>${p.fact}` + extra}
+      `<b>${p.real}</b>${p.poke ? ` <span class="dim">· inspirado em ${p.poke}</span>` : ''}<br><span class="cls">${classLine(p.types[0])}</span><br>${p.fact}` + extra}
     </div></div><div class="foot">Paródia. Investigados não condenados são presumidos inocentes.</div>`;
 }
 
@@ -320,14 +333,15 @@ async function openPolidex() {
 }
 
 function partyRow(m) {
-  const st = stats(m), f = m.hp / st.hp;
-  return `<img src="${spriteURL(POL[m.id])}"><span class="grow2"><span class="l1"><span class="nm">${monName(m)}</span><span class="lv">Nv${m.lvl}</span>${statusChip(m)}</span><span class="dim l2">${rankName(m) || ''}</span></span>
+  const st = stats(m), f = m.hp / st.hp, cl = POL[m.id].types[0];
+  const foe = S.mode === 'battle' && B && B.team[B.ei];   // na batalha, mostra quem leva vantagem contra o adversário
+  return `<img src="${spriteURL(POL[m.id])}"><span class="grow2"><span class="l1"><span class="nm">${monName(m)}</span><span class="lv">Nv${m.lvl}</span>${statusChip(m)}${foe ? edgeMark(typeMult(cl, POL[foe.id].types)) : ''}</span><span class="dim l2"><span class="chip" style="background:${TYPES[cl].color}">${TYPES[cl].icon} ${TYPES[cl].label}</span> ${rankName(m) || ''}</span></span>
     <span class="hpc"><div class="hpbar ${hpClass(f)}"><i style="width:${f * 100}%"></i></div><span class="dim">${m.hp}/${st.hp}</span></span>`;
 }
 
 async function openParty() {
   for (;;) {
-    const i = await listScreen('EQUIPE', G.party, partyRow, { foot: 'A: opções · B: voltar' });
+    const i = await listScreen('EQUIPE', G.party, partyRow, { hint: keyHint('opções', 'voltar') });
     if (i < 0) return;
     const m = G.party[i];
     const c = await choose(['RESUMO', 'TORNAR LÍDER', 'VOLTAR'], { cls: 'menu-right' });
@@ -352,10 +366,17 @@ function useHealItem(key, m) {
   return true;
 }
 
+// Chance de prisão com este item agora, pela vida do alvo.
+function catchLabel(ball) {
+  const c = catchChance(B.team[B.ei], ball, B.tries || 0);
+  const [t, col] = c >= 0.75 ? ['alta', '#1f8a3a'] : c >= 0.4 ? ['média', '#b07800'] : ['baixa', '#c03030'];
+  return `<span style="color:${col}">chance ${t}</span>`;
+}
+
 async function openBag(inBattle = false) {
   for (;;) {
     const keys = Object.keys(G.items).filter(k => G.items[k] > 0 && ITEMS[k]);
-    const i = await listScreen('MOCHILA', keys, k => `<span class="grow">${ITEMS[k].name}</span><span>x${G.items[k]}</span>`,
+    const i = await listScreen('MOCHILA', keys, k => `<span class="grow">${ITEMS[k].name}</span>${inBattle && B.wild && ITEMS[k].ball ? catchLabel(ITEMS[k].ball) : ''}<span>x${G.items[k]}</span>`,
       { right: 'Cofre: ' + fmtMoney(G.money), foot: 'Mandados e tornozeleiras só funcionam em batalha contra políticos soltos.' });
     if (i < 0) return null;
     const k = keys[i], it = ITEMS[k];
@@ -378,15 +399,26 @@ async function openAgentCard() {
     <b>Insígnias:</b> ${nBad}/${totBad}<div class="badges">${(G.badges || []).map(x => '<span>🏅 ' + x + '</span>').join('') || 'Nenhuma ainda.'}</div></div></div>`);
 }
 
+// Quadro das classes de crime: quem vence quem (o "pedra, papel e tesoura" do jogo).
+function classesHTML() {
+  const chip = t => `<span class="chip" style="background:${TYPES[t].color}">${TYPES[t].icon} ${TYPES[t].label}</span>`;
+  return `<h2><span class="ell">CLASSES DE CRIME</span><span>quem vence quem</span></h2>
+    <div class="body"><div class="txt classes">${CLASSES.map(t => `<div class="cl">${chip(t)}<span class="ar">vence</span>${chip(TYPES[t].beats)}<span class="wy">${TYPES[t].why}</span></div>`).join('')}
+    <p>${edgeMark(2)} <b>Vantagem:</b> o golpe causa 50% a mais de dano. ${edgeMark(0)} <b>Desvantagem:</b> causa 30% a menos.</p>
+    <p>Vale a classe do <b>golpe</b> contra a do <b>político</b> que o recebe. Monte a equipe com classes variadas e use EQUIPE na batalha para trocar.</p></div></div>
+    <div class="foot">A classe segue o caso descrito na ficha. Investigados não condenados são presumidos inocentes.</div>`;
+}
+
 async function startMenu() {
   for (;;) {
-    const i = await choose(['POLIDEX', 'EQUIPE', 'MOCHILA', 'INSÍGNIAS', G.name.toUpperCase(), 'SALVAR', 'FECHAR']);
+    const i = await choose(['POLIDEX', 'EQUIPE', 'MOCHILA', 'INSÍGNIAS', 'CLASSES', G.name.toUpperCase(), 'SALVAR', 'FECHAR']);
     if (i === 0) await openPolidex();
     else if (i === 1) await openParty();
     else if (i === 2) await openBag();
     else if (i === 3) await openBadges();
-    else if (i === 4) await openAgentCard();
-    else if (i === 5) { await say(saveGame() ? 'Jogo salvo!' : 'Não foi possível salvar neste navegador.'); closeDlg(); }
+    else if (i === 4) await showDetail(classesHTML());
+    else if (i === 5) await openAgentCard();
+    else if (i === 6) { await say(saveGame() ? 'Jogo salvo!' : 'Não foi possível salvar neste navegador.'); closeDlg(); }
     else return;
   }
 }
@@ -771,7 +803,7 @@ function hudHTML(m, side) {
   const st = stats(m), f = Math.max(0, m.hp / st.hp);
   const xpNow = m.xp - m.lvl ** 3, xpNeed = (m.lvl + 1) ** 3 - m.lvl ** 3;
   return `<div class="top"><span>${monName(m)}${G.caught[m.id] && side === 'e' ? ' 🔒' : ''}</span><span>Nv${m.lvl}</span></div>
-    <div class="rank">${rankName(m)} ${statusChip(m)}</div>
+    <div class="rank"><span class="rk">${rankName(m)}</span> ${statusChip(m)} ${typeChips(POL[m.id].types)}</div>
     <div class="hpline"><span>HP</span><div class="hpbar ${hpClass(f)}"><i style="width:${f * 100}%"></i></div></div>
     ${side === 'p' ? `<div class="num">${Math.max(0, m.hp)}/${st.hp}</div><div class="xp"><i style="width:${Math.min(100, xpNow / xpNeed * 100)}%"></i></div>` : ''}`;
 }
@@ -936,7 +968,7 @@ async function endOfTurn() {
     }
   }
   const foe = sideMon('e');
-  if (B.wild && foe.hp > 0 && hasAb(foe, 'fujao') && Math.random() < 0.15) {
+  if (B.wild && foe.hp > stats(foe).hp * 0.5 && hasAb(foe, 'fujao') && Math.random() < 0.08) {   // ferido (amarelo/vermelho), não foge mais
     await say(`${battleName(foe, 'e')} usou o passaporte e fugiu para o exterior!`);
     return true;
   }
@@ -1040,12 +1072,12 @@ async function chooseMove(me) {
   }
   closeDlg();
   const info = el('div', 'box move-info');
-  const opts = me.moves.map(k => ({ label: `<span class="mn">${MOVES[k].name}</span><span class="dim pp">${me.pp[k]}/${movePP(MOVES[k])}</span>`, disabled: !me.pp[k] }));
-  const foe = B.team[B.ei];
+  const foe = B.team[B.ei], multOf = mv => mv.pow ? typeMult(mv.type, POL[foe.id].types) : 1;
+  const opts = me.moves.map(k => ({ label: `<span class="mn">${MOVES[k].name} ${edgeMark(multOf(MOVES[k]))}</span><span class="dim pp">${me.pp[k]}/${movePP(MOVES[k])}</span>`, disabled: !me.pp[k] }));
   const show = i => {
     const mv = MOVES[me.moves[i]];
-    const mult = mv.pow ? typeMult(mv.type, POL[foe.id].types) : 1;
-    const tag = !G.seen[foe.id] || mult === 1 ? '' : mult > 1 ? '<span style="color:#c03030">Super efetivo</span>' : '<span style="color:#888">Pouco efetivo</span>';
+    const mult = multOf(mv);
+    const tag = mult === 1 ? '' : `<span class="edge ${mult > 1 ? 'up' : 'down'}">${mult > 1 ? '▲ Vantagem' : '▼ Desvantagem'} (dano ×${String(mult).replace('.', ',')})</span>`;
     info.style.fontSize = '';
     info.innerHTML = `<span><span class="chip" style="background:${TYPES[mv.type].color}">${TYPES[mv.type].label}</span> ${CAT_LABEL[moveCat(mv)]}</span>
       <span>${mv.pow ? 'Poder ' + mv.pow : '—'} · Precisão ${mv.acc || '—'}</span>${tag}${mv.desc ? `<span class="dim">${mv.desc}</span>` : ''}`;
@@ -1122,8 +1154,8 @@ async function doMove(side, key) {
   let total = 0, n = 0, eff = 1, crits = 0, survived = false;
   for (; n < hits && def.hp > 0; n++) {
     const r = calcDamage(att, def, mv, B.st[side], B.st[o]);
-    // o lado da PF leva menos dano: selvagens 75%, treinadores e chefões 85% (o jogador ganha mais do que perde)
-    let dmg = side === 'e' && r.dmg > 0 ? Math.max(1, Math.floor(r.dmg * (B.wild ? 0.75 : 0.85))) : r.dmg; eff = r.eff; if (r.crit > 1) crits++;
+    // o lado da PF leva menos dano: ver FOE_DMG_* em rules.js (o jogador ganha mais do que perde)
+    let dmg = side === 'e' && r.dmg > 0 ? Math.max(1, Math.floor(r.dmg * (B.wild ? FOE_DMG_WILD : FOE_DMG_TRAINER))) : r.dmg; eff = r.eff; if (r.crit > 1) crits++;
     if (hasAb(def, 'recurso') && def.hp >= stats(def).hp && dmg >= def.hp) { dmg = def.hp - 1; survived = true; }
     if (eff === 0) break;
     await hitAnim(o);
@@ -1132,7 +1164,9 @@ async function doMove(side, key) {
   }
   if (eff === 0) { await say(`Não afetou ${battleName(def, o)}...`); return; }
   if (crits) await say('Acerto crítico!');
-  if (eff > 1) await say('É super efetivo!'); else if (eff < 1) await say('Não foi muito efetivo...');
+  const dc = TYPES[POL[def.id].types[0]];
+  if (eff > 1) await say(`É super efetivo! ${TYPES[mv.type].label} vence ${dc.label}.`);
+  else if (eff < 1) await say(`Não foi muito efetivo... ${dc.label} vence ${TYPES[mv.type].label}.`);
   if (hits > 1) await say(`Acertou ${n} vez${n > 1 ? 'es' : ''}!`);
   if (survived) await say(`${battleName(def, o)} entrou com Recurso Infinito e aguentou!`);
   if (mv.eff === 'drain' && total) {
@@ -1259,7 +1293,7 @@ async function throwBall(key) {
   B.anim.ball = { x: 356, y: 96 };
   B.anim.flash = true; await sleep(80); B.anim.flash = false;
   B.anim.e.vis = false;
-  const shakes = catchShakes(foe, ITEMS[key].ball);
+  const shakes = catchShakes(foe, ITEMS[key].ball, B.tries || 0);
   for (let k = 0; k < Math.min(3, shakes); k++) {
     await sleep(350);
     sfx(300, 0.06, 'square', 0.04);
@@ -1277,7 +1311,9 @@ async function throwBall(key) {
     return 'caught';
   }
   B.anim.ball = null; B.anim.e.vis = true;
-  await say(shakes === 3 ? 'Quase! ' + pick(ESCAPE_LINES) : pick(ESCAPE_LINES));
+  B.tries = (B.tries || 0) + 1;
+  await say(`${shakes === 3 ? 'Quase! ' : ''}${pick(ESCAPE_LINES)} ${monName(foe)} continua na batalha.`);
+  if (B.tries === 1 && foe.hp > stats(foe).hp * 0.5) await say('Dica: com a vida no AMARELO ou no VERMELHO, prender fica muito mais fácil!');
   return 'escaped';
 }
 
@@ -1364,7 +1400,7 @@ function chooseStarter() {
       w.appendChild(c);
       return c;
     });
-    const draw = () => { cards.forEach((c, k) => c.classList.toggle('sel', k === idx)); const p = POL[STARTERS[idx]]; say(`${p.name}, o ${realName(p)}. Tipo ${p.types.map(t => TYPES[t].label).join('/')}. ←/→ escolhe, Z confirma.`, { wait: false }); };
+    const draw = () => { cards.forEach((c, k) => c.classList.toggle('sel', k === idx)); const p = POL[STARTERS[idx]]; say(`${p.name}, o ${realName(p)}. Classe: ${p.types.map(t => TYPES[t].label).join('/')}. ←/→ escolhe, ${isTouch() ? 'A' : 'Enter'} confirma.`, { wait: false }); };
     const pop = pushHandler(b => {
       if (b === 'left') idx = (idx + STARTERS.length - 1) % STARTERS.length;
       else if (b === 'right') idx = (idx + 1) % STARTERS.length;
@@ -1390,6 +1426,8 @@ async function intro() {
   await say('Quem é preso pode fazer delação premiada e lutar ao seu lado!');
   await say('Dois presos aceitaram colaborar com a PF em troca de benefícios.');
   await say('Treine bem o seu colaborador: de PRESO ele evolui para PRISÃO DOMICILIAR e, no fim, para PROTEÇÃO À TESTEMUNHA!');
+  await say('Cada político tem uma CLASSE, como pedra, papel e tesoura: Lavagem vence Propina, que vence Desvio de Verba...');
+  await say('...que vence Abuso de Poder, que vence Lavagem! No menu CLASSES você consulta quem vence quem.');
   await say('Para começar, escolha seu primeiro colaborador.');
   for (;;) {
     const id = await chooseStarter();
@@ -1402,7 +1440,7 @@ async function intro() {
   await say(`${monName(G.party[0])} agora trabalha com você!`);
   await say('Em cada capital, o crime organizado banca políticos a partir do palácio do governo. Desarticule cada ginásio e ganhe a insígnia.');
   await say('Com todas as insígnias, o Congresso e o Planalto, em Brasília, ficam ao seu alcance.');
-  await say('Aperte ENTER para abrir o menu. Z confirma e X volta. Boa sorte, agente!');
+  await say(isTouch() ? 'MENU abre o menu, A confirma e B volta. Boa sorte, agente!' : 'ENTER abre o menu e confirma as opções. Z volta. No mapa, Z ou Espaço interage e X corre. Boa sorte, agente!');
   closeDlg();
   saveGame();
   S.mode = 'world'; S.region = '';

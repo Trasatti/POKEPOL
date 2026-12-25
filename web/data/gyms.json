@@ -45,10 +45,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "PROPINA",
-   "LAVAGEM"
-  ]
+  "typeFocus": ["PROPINA", "LAVAGEM"]
  },
  "florianopolis": {
   "badge": "Insígnia Moeda Verde",
@@ -95,10 +92,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "PROPINA",
-   "GOLPE"
-  ]
+  "typeFocus": ["PROPINA", "PODER"]
  },
  "porto_alegre": {
   "badge": "Insígnia Erga Omnes",
@@ -146,10 +140,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "FAKE",
-   "PROPINA"
-  ]
+  "typeFocus": ["PODER", "PROPINA"]
  },
  "sao_paulo": {
   "badge": "Insígnia Aletheia",
@@ -197,10 +188,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "PROPINA",
-   "LAVAGEM"
-  ]
+  "typeFocus": ["PROPINA", "LAVAGEM"]
  },
  "rio_de_janeiro": {
   "badge": "Insígnia Radioatividade",
@@ -247,10 +235,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "PROPINA",
-   "LAVAGEM"
-  ]
+  "typeFocus": ["PROPINA", "LAVAGEM"]
  },
  "vitoria": {
   "badge": "Insígnia Naufrágio",
@@ -298,10 +283,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "PROPINA",
-   "FAKE"
-  ]
+  "typeFocus": ["PROPINA", "PODER"]
  },
  "belo_horizonte": {
   "badge": "Insígnia Acrônimo",
@@ -349,10 +331,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "LAVAGEM",
-   "CENTRAO"
-  ]
+  "typeFocus": ["LAVAGEM", "DESVIO"]
  },
  "salvador": {
   "badge": "Insígnia Acarajé",
@@ -411,10 +390,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "GOLPE",
-   "PROPINA"
-  ]
+  "typeFocus": ["PODER", "PROPINA"]
  },
  "aracaju": {
   "badge": "Insígnia Serôdio",
@@ -473,10 +449,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "RACHADINHA",
-   "FAKE"
-  ]
+  "typeFocus": ["DESVIO", "PODER"]
  },
  "maceio": {
   "badge": "Insígnia Taturana",
@@ -536,10 +509,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "RACHADINHA",
-   "FAKE"
-  ]
+  "typeFocus": ["DESVIO", "PODER"]
  },
  "recife": {
   "badge": "Insígnia Turbulência",
@@ -598,10 +568,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "LAVAGEM",
-   "FUGA"
-  ]
+  "typeFocus": ["LAVAGEM", "PODER"]
  },
  "joao_pessoa": {
   "badge": "Insígnia Calvário",
@@ -660,10 +627,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "PROPINA",
-   "DELACAO"
-  ]
+  "typeFocus": ["PROPINA", "PODER"]
  },
  "natal": {
   "badge": "Insígnia Anteros",
@@ -723,10 +687,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "GOLPE",
-   "DELACAO"
-  ]
+  "typeFocus": ["PODER"]
  },
  "fortaleza": {
   "badge": "Insígnia Colosseum",
@@ -785,10 +746,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "PROPINA",
-   "CENTRAO"
-  ]
+  "typeFocus": ["PROPINA", "DESVIO"]
  },
  "teresina": {
   "badge": "Insígnia Topique",
@@ -847,10 +805,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "RACHADINHA",
-   "LAVAGEM"
-  ]
+  "typeFocus": ["DESVIO", "LAVAGEM"]
  },
  "sao_luis": {
   "badge": "Insígnia Sermão aos Peixes",
@@ -909,10 +864,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "PROPINA",
-   "RACHADINHA"
-  ]
+  "typeFocus": ["PROPINA", "DESVIO"]
  },
  "belem": {
   "badge": "Insígnia Plenitude",
@@ -972,10 +924,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "LAVAGEM",
-   "FAKE"
-  ]
+  "typeFocus": ["LAVAGEM", "PODER"]
  },
  "macapa": {
   "badge": "Insígnia Mãos Limpas",
@@ -1046,10 +995,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "LAVAGEM",
-   "FUGA"
-  ]
+  "typeFocus": ["LAVAGEM", "PODER"]
  },
  "boa_vista": {
   "badge": "Insígnia Praga do Egito",
@@ -1119,10 +1065,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "LAVAGEM",
-   "FUGA"
-  ]
+  "typeFocus": ["LAVAGEM", "PODER"]
  },
  "manaus": {
   "badge": "Insígnia Maus Caminhos",
@@ -1193,10 +1136,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "PROPINA",
-   "FAKE"
-  ]
+  "typeFocus": ["PROPINA", "PODER"]
  },
  "porto_velho": {
   "badge": "Insígnia Dominó",
@@ -1267,10 +1207,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "GOLPE",
-   "FAKE"
-  ]
+  "typeFocus": ["PODER"]
  },
  "rio_branco": {
   "badge": "Insígnia G7",
@@ -1341,10 +1278,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "GOLPE",
-   "CENTRAO"
-  ]
+  "typeFocus": ["PODER", "DESVIO"]
  },
  "cuiaba": {
   "badge": "Insígnia de Cuiabá",
@@ -1415,10 +1349,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "PROPINA",
-   "GOLPE"
-  ]
+  "typeFocus": ["PROPINA", "PODER"]
  },
  "campo_grande": {
   "badge": "Insígnia Lama Asfáltica",
@@ -1489,10 +1420,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "PROPINA",
-   "FUGA"
-  ]
+  "typeFocus": ["PROPINA", "PODER"]
  },
  "goiania": {
   "badge": "Insígnia Monte Carlo",
@@ -1563,10 +1491,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "GOLPE",
-   "LAVAGEM"
-  ]
+  "typeFocus": ["PODER", "LAVAGEM"]
  },
  "palmas": {
   "badge": "Insígnia Fames-19",
@@ -1636,10 +1561,7 @@
     }
    }
   ],
-  "typeFocus": [
-   "RACHADINHA",
-   "CENTRAO"
-  ]
+  "typeFocus": ["DESVIO"]
  },
  "brasilia": {
   "elite": [

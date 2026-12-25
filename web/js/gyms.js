@@ -47,6 +47,13 @@ function weightedPick(pool) {
   return pool[pool.length - 1][0];
 }
 
+// Classe mais comum entre os políticos das equipes do ginásio (dica dada ao jogador na entrada).
+function gymMainClass(teams) {
+  const n = {};
+  for (const [id] of teams.flat()) if (POL[id]) { const t = POL[id].types[0]; n[t] = (n[t] || 0) + 1; }
+  return Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+}
+
 // Equipe de um capanga (k) ou do chefão: políticos do estado, preferindo o tipo do ginásio.
 function buildGymTeam(city, k, leader) {
   const area = cityArea(city), g = GYMS[city.id] || {}, focus = new Set(g.typeFocus || []);
@@ -99,6 +106,8 @@ async function gymSequence(b) {
     saveGame();
   }
   await say(`${b.label}. Aqui funciona o QG de ${g.boss.name}, ${g.boss.title}.`);
+  const cls = gymMainClass(st.teams);
+  if (cls) await say(`Inteligência da PF: a quadrilha usa mais a classe ${TYPES[cls].label}. Leve políticos com golpes de ${TYPES[losesTo(cls)].label}!`);
   await say(st.beaten ? `Você já desarticulou ${st.beaten} capanga(s). Continuar a operação?` : 'Iniciar a operação neste ginásio?', { wait: false });
   if (!(await yesNo())) { closeDlg(); return; }
   closeDlg();
