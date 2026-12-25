@@ -150,3 +150,139 @@ Gerado por `tools/make_caricatures_novos.py` (mesmo pipeline v4). Registros Câm
 ## Ilustrações genéricas (sem foto)
 
 Ilustração genérica, sem foto (não retrata o rosto real). Gerada por tools/make_generic_caricatures.py para: wajnjoias, caumolamacal, kleilsonforro, brunoeco, luannabenesse, vereadoraarbok, laranjeirao, xequematinho, gavetinha, boquirao, hipocratesdanilo, edesioturiacu, mariovicktorsobral, junimdopovoomerta, brunapraianorte, cletsonequador, carlinhossobralbusca, chiconazariocaapora, marcusamim, silvaldoma, razukbicho, gregfantasma, fernandespunhal, camaramonitor.
+
+## Elenco ampliado (rodada 2)
+
+| id | pessoa | foto (fonte) | licença/crédito |
+|---|---|---|---|
+| genoinildo | José Genoino | https://www.camara.leg.br/internet/deputado/bandep/73540.jpg | Agência Câmara, uso livre com crédito |
+| cunhapaulada | João Paulo Cunha | https://www.camara.leg.br/internet/deputado/bandep/73534.jpg | Agência Câmara, uso livre com crédito |
+| henrypedreira | Pedro Henry | https://www.camara.leg.br/internet/deputado/bandep/74111.jpg | Agência Câmara, uso livre com crédito |
+| correacao | Pedro Corrêa | https://www.camara.leg.br/internet/deputado/bandep/74431.jpg | Agência Câmara, uso livre com crédito |
+| romeuqueijo | Romeu Queiroz | https://www.camara.leg.br/internet/deputado/bandep/74591.jpg | Agência Câmara, uso livre com crédito |
+| bisporodrigo | Bispo Rodrigues | https://www.camara.leg.br/internet/deputado/bandep/74676.jpg | Agência Câmara, uso livre com crédito |
+| cabojulho | Cabo Júlio | https://www.camara.leg.br/internet/deputado/bandep/74577.jpg | Agência Câmara, uso livre com crédito |
+| capixaba | Nilton Capixaba | https://www.camara.leg.br/internet/deputado/bandep/74359.jpg | Agência Câmara, uso livre com crédito |
+| caldasanguessu | João Caldas | https://www.camara.leg.br/internet/deputado/bandep/74559.jpg | Agência Câmara, uso livre com crédito |
+| renildoleal | Renildo Leal | https://www.camara.leg.br/internet/deputado/bandep/74353.jpg | Agência Câmara, uso livre com crédito |
+| germanofrota | Reginaldo Germano | https://www.camara.leg.br/internet/deputado/bandep/73574.jpg | Agência Câmara, uso livre com crédito |
+| gasquescape | Amauri Gasques | https://www.camara.leg.br/internet/deputado/bandep/74260.jpg | Agência Câmara, uso livre com crédito |
+| rommelambu | Rommel Feijó | https://www.camara.leg.br/internet/deputado/bandep/74306.jpg | Agência Câmara, uso livre com crédito |
+| paulofeijo | Paulo Feijó | https://www.camara.leg.br/internet/deputado/bandep/74017.jpg | Agência Câmara, uso livre com crédito |
+| eliaslinhares | José Carlos Elias | https://www.camara.leg.br/internet/deputado/bandep/74671.jpg | Agência Câmara, uso livre com crédito |
+| bengtsongue | Josué Bengtson | https://www.camara.leg.br/internet/deputado/bandep/74351.jpg | Agência Câmara, uso livre com crédito |
+| amarildopast | Pastor Amarildo | https://www.camara.leg.br/internet/deputado/bandep/74444.jpg | Agência Câmara, uso livre com crédito |
+| jaqueroriz | Jaqueline Roriz | https://www.camara.leg.br/internet/deputado/bandep/97822.jpg | Agência Câmara, uso livre com crédito |
+| neymernemer | Rôney Nemer | https://www.camara.leg.br/internet/deputado/bandep/178870.jpg | Agência Câmara, uso livre com crédito |
+| beneditodom | Benedito Domingos | https://www.camara.leg.br/internet/deputado/bandep/73656.jpg | Agência Câmara, uso livre com crédito |
+| pauloafonsino | Paulo Afonso Vieira | https://www.camara.leg.br/internet/deputado/bandep/74390.jpg | Agência Câmara, uso livre com crédito |
+| anibalote | Aníbal Gomes | https://www.camara.leg.br/internet/deputado/bandep/74212.jpg | Agência Câmara, uso livre com crédito |
+| lucioforte | Lúcio Vieira Lima | https://www.camara.leg.br/internet/deputado/bandep/94931.jpg | Agência Câmara, uso livre com crédito |
+| argolino | Luiz Argôlo | https://www.camara.leg.br/internet/deputado/bandep/160547.jpg | Agência Câmara, uso livre com crédito |
+| girotorno | Edson Giroto | https://www.camara.leg.br/internet/deputado/bandep/160562.jpg | Agência Câmara, uso livre com crédito |
+| manegnelo | Agnelo Queiroz | https://www.camara.leg.br/internet/deputado/bandep/73654.jpg | Agência Câmara, uso livre com crédito |
+| melocaminhos | José Melo | https://www.camara.leg.br/internet/deputado/bandep/74093.jpg | Agência Câmara, uso livre com crédito |
+| paulinforca | Paulinho da Força | https://www.camara.leg.br/internet/deputado/bandep/141518.jpg | Agência Câmara, uso livre com crédito |
+| julioloop | Julio Lopes | https://www.camara.leg.br/internet/deputado/bandep/74253.jpg | Agência Câmara, uso livre com crédito |
+| vacaleza | Cândido Vaccarezza | https://www.camara.leg.br/internet/deputado/bandep/141396.jpg | Agência Câmara, uso livre com crédito |
+| gaguimatico | Carlos Gaguim | https://www.camara.leg.br/internet/deputado/bandep/178993.jpg | Agência Câmara, uso livre com crédito |
+| jovairado | Jovair Arantes | https://www.camara.leg.br/internet/deputado/bandep/73666.jpg | Agência Câmara, uso livre com crédito |
+| wilsonfilhote | Wilson Filho | https://www.camara.leg.br/internet/deputado/bandep/160636.jpg | Agência Câmara, uso livre com crédito |
+| cristianebr | Cristiane Brasil | https://www.camara.leg.br/internet/deputado/bandep/93472.jpg | Agência Câmara, uso livre com crédito |
+| rossoneiro | Valdir Rossoni | https://www.camara.leg.br/internet/deputado/bandep/178935.jpg | Agência Câmara, uso livre com crédito |
+| pizzolote | João Pizzolatti | https://www.camara.leg.br/internet/deputado/bandep/73874.jpg | Agência Câmara, uso livre com crédito |
+| zegerardo | Zé Gerardo | https://www.camara.leg.br/internet/deputado/bandep/74309.jpg | Agência Câmara, uso livre com crédito |
+| tatico | José Tatico | https://www.camara.leg.br/internet/deputado/bandep/74289.jpg | Agência Câmara, uso livre com crédito |
+| taniguchi | Cássio Taniguchi | https://www.camara.leg.br/internet/deputado/bandep/141404.jpg | Agência Câmara, uso livre com crédito |
+| camarinha | Abelardo Camarinha | https://www.camara.leg.br/internet/deputado/bandep/141463.jpg | Agência Câmara, uso livre com crédito |
+| protogenes | Protógenes Queiroz | https://www.camara.leg.br/internet/deputado/bandep/160606.jpg | Agência Câmara, uso livre com crédito |
+| donadon | Natan Donadon | https://www.camara.leg.br/internet/deputado/bandep/133372.jpg | Agência Câmara, uso livre com crédito |
+| celsojacob | Celso Jacob | https://www.camara.leg.br/internet/deputado/bandep/73568.jpg | Agência Câmara, uso livre com crédito |
+| gurgacz | Acir Gurgacz | https://commons.wikimedia.org/wiki/File:Senadores_da_56%C2%AA_Legislatura_(40052639293).jpg | CC BY 2.0 - Senado Federal |
+| goesprazo | Roberto Góes | https://www.camara.leg.br/internet/deputado/bandep/178995.jpg | Agência Câmara, uso livre com crédito |
+| demosgrampo | Demóstenes Torres | https://commons.wikimedia.org/wiki/File:Senador_Dem%C3%B3stenes_Torres.jpg | Attribution - Agência Senado |
+| expedito | Expedito Júnior | https://www.camara.leg.br/internet/deputado/bandep/74100.jpg | Agência Câmara, uso livre com crédito |
+| capiberibe | João Capiberibe | https://commons.wikimedia.org/wiki/File:Foto_oficial_de_Jo%C3%A3o_Capiberibe.jpg | Attribution - Senado Federal |
+| janete | Janete Capiberibe | https://www.camara.leg.br/internet/deputado/bandep/73926.jpg | Agência Câmara, uso livre com crédito |
+| cassio | Cássio Cunha Lima | https://www.camara.leg.br/internet/deputado/bandep/74406.jpg | Agência Câmara, uso livre com crédito |
+| flamarion | Flamarion Portela | https://commons.wikimedia.org/wiki/File:Flamarion_Portela.jpg | CC BY-SA 4.0 - VitaoGamer4567 |
+| wladconfete | Wladimir Costa | https://www.camara.leg.br/internet/deputado/bandep/73930.jpg | Agência Câmara, uso livre com crédito |
+| valdevan | Valdevan Noventa | https://www.camara.leg.br/internet/deputado/bandep/204385.jpg | Agência Câmara, uso livre com crédito |
+| waiapi | Silvia Waiãpi | https://www.camara.leg.br/internet/deputado/bandep/220579.jpg | Agência Câmara, uso livre com crédito |
+| andrevargas | André Vargas | https://www.camara.leg.br/internet/deputado/bandep/141378.jpg | Agência Câmara, uso livre com crédito |
+| bocaaberta | Boca Aberta | https://www.camara.leg.br/internet/deputado/bandep/204397.jpg | Agência Câmara, uso livre com crédito |
+| juvenil | Juvenil Alves | https://www.camara.leg.br/internet/deputado/bandep/141477.jpg | Agência Câmara, uso livre com crédito |
+| waguinho13 | Jaques Wagner | https://www.camara.leg.br/internet/deputado/bandep/74548.jpg | Agência Câmara, uso livre com crédito |
+| wevertoculto | Weverton Rocha | https://www.camara.leg.br/internet/deputado/bandep/167493.jpg | Agência Câmara, uso livre com crédito |
+| hugopauta | Hugo Motta | https://www.camara.leg.br/internet/deputado/bandep/160674.jpg | Agência Câmara, uso livre com crédito |
+| abraonilo | Ricardo Abrão | https://www.camara.leg.br/internet/deputado/bandep/221329.jpg | Agência Câmara, uso livre com crédito |
+| freirete | Heitor Freire | https://www.camara.leg.br/internet/deputado/bandep/204548.jpg | Agência Câmara, uso livre com crédito |
+| gurgelasfalto | Vinícius Gurgel | https://www.camara.leg.br/internet/deputado/bandep/160591.jpg | Agência Câmara, uso livre com crédito |
+| ayrescesta | Ricardo Ayres | https://www.camara.leg.br/internet/deputado/bandep/220543.jpg | Agência Câmara, uso livre com crédito |
+| adaillago | Adail Filho | https://www.camara.leg.br/internet/deputado/bandep/220714.jpg | Agência Câmara, uso livre com crédito |
+| helenacaixa | Helena Lima | https://www.camara.leg.br/internet/deputado/bandep/220537.jpg | Agência Câmara, uso livre com crédito |
+| uldurico | Uldurico Júnior | https://www.camara.leg.br/internet/deputado/bandep/178863.jpg | Agência Câmara, uso livre com crédito |
+| zetrovoada | Zé Trovão | https://www.camara.leg.br/internet/deputado/bandep/220558.jpg | Agência Câmara, uso livre com crédito |
+| elienefaxina | Eliene Lima | https://www.camara.leg.br/internet/deputado/bandep/141423.jpg | Agência Câmara, uso livre com crédito |
+| kaeferado | Alfredo Kaefer | https://www.camara.leg.br/internet/deputado/bandep/141454.jpg | Agência Câmara, uso livre com crédito |
+| rangelescola | Thiago Rangel | https://commons.wikimedia.org/wiki/File:2022_THIAGO_RANGEL_CANDIDATO_DEPUTADO_ESTADUAL_RIO_DE_JANEIRO_-_TSE.jpg | CC BY 4.0 - Portal de Dados Abertos do Tribunal Superior Eleitoral do Brasil (TSE) |
+| adauto | Anderson Adauto | https://www.camara.leg.br/internet/deputado/bandep/74146.jpg | Agência Câmara, uso livre com crédito |
+| narcio | Narcio Rodrigues | https://www.camara.leg.br/internet/deputado/bandep/74108.jpg | Agência Câmara, uso livre com crédito |
+| quaqua | Washington Quaquá | https://www.camara.leg.br/internet/deputado/bandep/220601.jpg | Agência Câmara, uso livre com crédito |
+| marcocabral | Marco Antônio Cabral | https://www.camara.leg.br/internet/deputado/bandep/178942.jpg | Agência Câmara, uso livre com crédito |
+| solange | Solange Almeida | https://www.camara.leg.br/internet/deputado/bandep/141547.jpg | Agência Câmara, uso livre com crédito |
+| valdomiro | Valdomiro Lopes | https://commons.wikimedia.org/wiki/File:Valdomiro_Lopes_deputado_eleito_em_2022_(cropped).jpg | CC BY-SA 4.0 - Valdomiro Lopes da Silva Junior |
+| aelton | Aelton Freitas | https://www.camara.leg.br/internet/deputado/bandep/141372.jpg | Agência Câmara, uso livre com crédito |
+| furlan | Rubens Furlan | https://www.camara.leg.br/internet/deputado/bandep/74795.jpg | Agência Câmara, uso livre com crédito |
+| lucinha | Lucinha | https://commons.wikimedia.org/wiki/File:Lucinha_em_2022.jpg | CC BY 4.0 - Unknown authorUnknown author |
+| barbosauro | Homero Barbosa Neto | https://www.camara.leg.br/internet/deputado/bandep/141449.jpg | Agência Câmara, uso livre com crédito |
+| ventobarros | Ricardo Barros | https://www.camara.leg.br/internet/deputado/bandep/73788.jpg | Agência Câmara, uso livre com crédito |
+| chicoprincesa | Chico da Princesa | https://www.camara.leg.br/internet/deputado/bandep/74000.jpg | Agência Câmara, uso livre com crédito |
+| justusnada | Nelson Justus | https://commons.wikimedia.org/wiki/File:NelsonJustus.jpg | Public domain - Assembleia Legislativa do Paraná |
+| traiando | Ademar Traiano | https://commons.wikimedia.org/wiki/File:Ademar_Traiano_in_2011.jpg | Public domain - Nani Gois |
+| ceronte | Antônio Ceron | https://commons.wikimedia.org/wiki/File:2020_ANTONIO_CERON_CANDIDATO_PREFEITO_SC_LAGES_TSE_(240000682394).jpg | CC BY 4.0 - Portal de Dados Abertos do Tribunal Superior Eleitoral do Brasil (TSE) |
+| ponticello | Joares Ponticelli | https://commons.wikimedia.org/wiki/File:Joares_Ponticelli_01_(cropped).jpg | CC BY 3.0 - Câmara dos Deputados do Brasil |
+| luzdeeuropa | Fabiano da Luz | https://commons.wikimedia.org/wiki/File:Deputado_Fabiano_Da_Luz.png | CC BY-SA 4.0 - Luca Gebara |
+| marlonsan | Marlon Santos | https://www.camara.leg.br/internet/deputado/bandep/204403.jpg | Agência Câmara, uso livre com crédito |
+| nogueirao | Ronaldo Nogueira | https://www.camara.leg.br/internet/deputado/bandep/163321.jpg | Agência Câmara, uso livre com crédito |
+| irigaray | Ruy Irigaray | https://commons.wikimedia.org/wiki/File:Ruy_Irigaray.jpg | CC BY-SA 4.0 - Luiz Otávio Prates |
+| quintelanche | Maurício Quintella | https://www.camara.leg.br/internet/deputado/bandep/74050.jpg | Agência Câmara, uso livre com crédito |
+| dantedema | Paulo Dantas | https://commons.wikimedia.org/wiki/File:Paulo_Dantas_Foto_Oficial_(cropped).jpg | CC BY-SA 4.0 - Eleições Brasil |
+| rejaneque | Rejane Dias | https://www.camara.leg.br/internet/deputado/bandep/178925.jpg | Agência Câmara, uso livre com crédito |
+| maosanta | Mão Santa | https://commons.wikimedia.org/wiki/File:M%C3%A3o_Santa_2014.jpg | CC BY 3.0 - TV Antena 10 |
+| helenaco | Heleno Silva | https://www.camara.leg.br/internet/deputado/bandep/74053.jpg | Agência Câmara, uso livre com crédito |
+| rosadunas | Rosalba Ciarlini | https://commons.wikimedia.org/wiki/File:2020_ROSALBA_CIARLINI_CANDIDATO_PREFEITO_RN_MOSSORO_TSE_(200000878907).jpg | CC BY 4.0 - Portal de Dados Abertos do Tribunal Superior Eleitoral do Brasil (TSE) |
+| marinheiro | Rogério Marinho | https://www.camara.leg.br/internet/deputado/bandep/141535.jpg | Agência Câmara, uso livre com crédito |
+| sandrosado | Sandra Rosado | https://www.camara.leg.br/internet/deputado/bandep/74039.jpg | Agência Câmara, uso livre com crédito |
+| micaela | Micarla de Sousa | https://commons.wikimedia.org/wiki/File:Micarla_de_Sousa_(foto_para_o_TSE).png | CC BY 4.0 - Portal de Dados Abertos do Tribunal Superior Eleitoral do Brasil (TSE) |
+| neysua | Ney Suassuna | https://commons.wikimedia.org/wiki/File:Ney_Suassuna_Foto_Oficial_2020.jpg | Attribution - Agência Senado |
+| charlucena | Charles Lucena | https://www.camara.leg.br/internet/deputado/bandep/141336.jpg | Agência Câmara, uso livre com crédito |
+| lulacabral | Lula Cabral | https://commons.wikimedia.org/wiki/File:Lula_Cabral_2016-2020.jpg | CC BY 3.0 - Tribunal Regional Eleitoral |
+| adail | Adail Carneiro | https://www.camara.leg.br/internet/deputado/bandep/178864.jpg | Agência Câmara, uso livre com crédito |
+| vaidon | Vaidon Oliveira | https://www.camara.leg.br/internet/deputado/bandep/195866.jpg | Agência Câmara, uso livre com crédito |
+| genecias | Genecias Noronha | https://www.camara.leg.br/internet/deputado/bandep/160669.jpg | Agência Câmara, uso livre com crédito |
+| jusmari | Jusmari Oliveira | https://www.camara.leg.br/internet/deputado/bandep/141476.jpg | Agência Câmara, uso livre com crédito |
+| edilazio | Edilázio Júnior | https://www.camara.leg.br/internet/deputado/bandep/204562.jpg | Agência Câmara, uso livre com crédito |
+| diasdefaxina | Benedito Dias | https://www.camara.leg.br/internet/deputado/bandep/74343.jpg | Agência Câmara, uso livre com crédito |
+| reateacordo | Marcos Reátegui | https://www.camara.leg.br/internet/deputado/bandep/178852.jpg | Agência Câmara, uso livre com crédito |
+| vicehenrique | Henrique Oliveira | https://www.camara.leg.br/internet/deputado/bandep/68731.jpg | Agência Câmara, uso livre com crédito |
+| glaucireciclo | Glaucione | https://commons.wikimedia.org/wiki/File:Glaucione.jpg | CC BY-SA 3.0 - Amiguissimo |
+| neudogafanhoto | Neudo Campos | https://www.camara.leg.br/internet/deputado/bandep/141512.jpg | Agência Câmara, uso livre com crédito |
+| chicoverdura | Chico das Verduras | https://www.camara.leg.br/internet/deputado/bandep/160634.jpg | Agência Câmara, uso livre com crédito |
+| suelyprevid | Suely Campos | https://www.camara.leg.br/internet/deputado/bandep/73922.jpg | Agência Câmara, uso livre com crédito |
+| antonialucia | Antônia Lúcia | https://www.camara.leg.br/internet/deputado/bandep/123756.jpg | Agência Câmara, uso livre com crédito |
+| manoelgrafica | Manuel Marcos | https://www.camara.leg.br/internet/deputado/bandep/204469.jpg | Agência Câmara, uso livre com crédito |
+| liramerenda | Lira Maia | https://www.camara.leg.br/internet/deputado/bandep/141462.jpg | Agência Câmara, uso livre com crédito |
+| izalcibyte | Izalci Lucas | https://commons.wikimedia.org/wiki/File:Senador_Izalci_Lucas.jpg | Attribution - Senado Federal |
+| lerolereia | Carlos Alberto Leréia | https://www.camara.leg.br/internet/deputado/bandep/74290.jpg | Agência Câmara, uso livre com crédito |
+| magdatermal | Magda Mofatto | https://www.camara.leg.br/internet/deputado/bandep/166402.jpg | Agência Câmara, uso livre com crédito |
+| alcidescaixa | Alcides Rodrigues | https://www.camara.leg.br/internet/deputado/bandep/204413.jpg | Agência Câmara, uso livre com crédito |
+| nelsiburaco | Nelsinho Trad | https://commons.wikimedia.org/wiki/File:Senadores_da_56%C2%AA_Legislatura_-_Nelson_Trad_Filho_(32121443227).jpg | CC BY 2.0 - Senado Federal |
+| waldirpermuta | Waldir Neves | https://www.camara.leg.br/internet/deputado/bandep/141559.jpg | Agência Câmara, uso livre com crédito |
+| dagopanfleto | Dagoberto Nogueira | https://www.camara.leg.br/internet/deputado/bandep/141411.jpg | Agência Câmara, uso livre com crédito |
+| marcalfm | Marçal Filho | https://www.camara.leg.br/internet/deputado/bandep/74124.jpg | Agência Câmara, uso livre com crédito |
+| trutafundao | Loester Trutis | https://www.camara.leg.br/internet/deputado/bandep/204382.jpg | Agência Câmara, uso livre com crédito |
+| wilsonoutdoor | Wilson Santos | https://www.camara.leg.br/internet/deputado/bandep/74801.jpg | Agência Câmara, uso livre com crédito |
+| malufremora | Guilherme Maluf | https://commons.wikimedia.org/wiki/File:2012_GUILHERME_MALUF_CANDIDATO_PREFEITO_MT_CUIABA_TSE_(110000005086).jpg | CC BY 4.0 - Portal de Dados Abertos do Tribunal Superior Eleitoral do Brasil (TSE) |
+
+Ilustração genérica, sem foto (não retrata o rosto real): prudentemeia, brunelliora, ayltongomo, ulissespandora, rivarca, darcyrosa, hudsonbraco, wilsoncofre, olartemanha, estevao, ahmedconafer, pepaemenda, edsonsegurado, gratz, acai, amandaq, lpaiva, wellmaga, leonidio, alberti, deyvisonn, poffo, bordigol, laradrilho, basegio, mikibreier, apacheco, gilbecco, janainnaleao, roncalli, bezerrao, mottinha, cidaramos, isaac, moiseclesia, edinhonota, marcosdomino, carlaofantasma, jalsercassado, duciobra, jatemoradia, aliriocargo, jamilsorteio, fabrisimovel, sergicontas.

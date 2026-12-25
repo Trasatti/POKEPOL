@@ -636,12 +636,19 @@ const customSprites = {};
 function loadCustomSprites() {
   const list = location.protocol === 'file:' && window.SPRITE_LIST ? Promise.resolve(window.SPRITE_LIST)
     : fetch('sprites/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : window.SPRITE_LIST || []).catch(() => window.SPRITE_LIST || []);
-  return list.then(names => Promise.all(names.map(n => new Promise(res => {
+  // São centenas de caricaturas: abre o jogo com as da tela inicial e baixa as demais em segundo plano, 12 por vez.
+  const v = typeof BUILD !== 'undefined' ? BUILD : '';
+  const one = n => new Promise(res => {
     const img = new Image();
-    img.onload = () => { customSprites[n] = img; res(); };
+    img.onload = () => { customSprites[n] = img; delete polCache[n.replace(/_back$/, '') + '0']; delete polCache[n.replace(/_back$/, '') + '1']; res(); };
     img.onerror = res;
-    img.src = `sprites/${n}.png?v=${Date.now()}`;
-  })))).then(() => { for (const k in polCache) delete polCache[k]; });
+    img.src = `sprites/${n}.png?v=${v}`;
+  });
+  return list.then(names => {
+    const first = ['golpenaro', 'dino', ...STARTERS.flatMap(s => [s, s + '_back'])].filter(n => names.includes(n)), rest = names.filter(n => !first.includes(n)).sort((a, b) => a.endsWith('_back') - b.endsWith('_back'));
+    const run = async () => { while (rest.length) await one(rest.shift()); };
+    return Promise.all(first.map(one)).then(() => { window.spritesReady = Promise.all(Array.from({ length: 12 }, run)); });
+  });
 }
 
 function politicoSprite(p, back = false) {

@@ -50,7 +50,9 @@ html = re.sub(r'<link rel="stylesheet" href="style.css[^"]*">', f'<style>\n{css}
 html = re.sub(r'<link rel="manifest"[^>]*>\n?', '', html)
 icon = 'data:image/svg+xml;base64,' + base64.b64encode((WEB / 'icon.svg').read_bytes()).decode()
 html = html.replace('href="icon.svg"', f'href="{icon}"')
-html = html.replace('<head>', '<head>\n' + shim, 1)
+# o charset precisa vir nos primeiros 1024 bytes, antes dos recursos embutidos, senão os acentos se perdem
+html = re.sub(r'<meta charset=[^>]*>\s*', '', html, flags=re.I)
+html = html.replace('<head>', '<head>\n<meta charset="utf-8">\n' + shim, 1)
 # no arquivo único não há dica de "abra pelo Jogar.bat"
 html = html.replace('class="note file-hint" hidden', 'class="note file-hint" hidden data-off="1"')
 

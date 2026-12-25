@@ -1,0 +1,20 @@
+# Sessão: itens de PP, repelente, limite de curas e elenco ampliado (332 políticos)
+
+## Itens
+- `pp` (10 ou 999) e `all`: Cartão Corporativo (um golpe), Fundo Partidário (todos, +10), Fundo Eleitoral (todos, completo). `repel: 250`: Giroflex; contador em `G.repel`, bloqueia mato e obras, não bloqueia capangas nem agentes.
+- `revive` agora é fração: Atestado 0.5, Alta Milagrosa 1.
+- Mochila: descrição em cada linha, etiqueta de utilidade (`bagTag`, `itemFits`) e cursor na cura certa quando o ativo tem estado.
+
+## Recuperação do adversário
+- Causa da "cura infinita": a IA repetia golpes `heal` (até 20 PP) abaixo de 50% da vida. Agora `B.recov` limita cafezinho + golpes de cura: comum 1, chefe 2, chefe maior 3. `verba` do adversário para após 5 turnos por político.
+
+## Elenco (rodada 2)
+- 174 novos. Fluxo: 9 pesquisas por recorte, consolidação sem duplicidade, conferência automática de fontes e **verificação independente** (7 agentes) que derrubou ou corrigiu cerca de um terço dos textos. Lição: nunca publicar só com a pesquisa; a segunda leitura é obrigatória.
+- Fonte única: `docs/politicos-rodada2.json`. Integração: `tools/elenco2_integrar.py` (idempotente); fotos `tools/elenco2_fotos.py`; sprites `tools/elenco2_sprites.py`.
+- 6 fotos livres descartadas (grupo, perfil ou identidade incerta): ilustração genérica.
+- Sprites em paleta de 128/160 cores e carregamento em segundo plano (`spritesReady`).
+- Scripts antigos de busca traziam contato pessoal no User-Agent; removido. Usar sempre cliente genérico.
+
+## Pendências
+- Casos `investigado`, `reu`, `denunciado` mudam rápido: revisar periodicamente.
+- Partida contínua até a torre e toque em aparelho físico não testados.

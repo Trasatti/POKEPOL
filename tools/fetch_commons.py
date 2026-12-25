@@ -1,6 +1,6 @@
 """Baixa retratos da Wikimedia Commons (fallback) e grava metadados de licenca em tools/commons_meta.json"""
 import urllib.request,urllib.parse,json,os,re
-H={'User-Agent':'pokepol-sprites/1.0 (educational satire; emaildotrasatti@gmail.com)'}
+H={'User-Agent':'pokepol-sprites/1.0 (educational satire)'}
 F={'pezao':'Pezão (cropped).jpg','witzel':'Wilson Witzel 01 (cropped).jpg','carluxo':'Carlos Nantes Bolsonaro.jpg',
 'cabralzao':'Sérgio Cabral Senador.jpg','minutorres':'Anderson Torres.jpg',
 'generalzao':'Foto Oficial do Sr Ministro da Defesa Walter Braga Netto.jpg',

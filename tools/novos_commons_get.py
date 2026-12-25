@@ -1,7 +1,7 @@
 """Baixa as fotos escolhidas da Commons (titulo claramente identifica a pessoa). Grava tools/work/commons_meta.json e tools/fotos/{id}.jpg"""
 import json, os, re, urllib.request, urllib.parse, io
 from PIL import Image
-H = {'User-Agent': 'pokepol-sprites/1.0 (educational satire; emaildotrasatti@gmail.com)'}
+H = {'User-Agent': 'pokepol-sprites/1.0 (educational satire)'}
 HERE = os.path.dirname(os.path.abspath(__file__)); FOTOS = os.path.join(HERE, 'fotos')
 PICK = {
  'pimentacronimo': 'Fernando Pimentel 2015 (cropped).jpg',

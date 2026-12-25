@@ -1,5 +1,5 @@
 import json, re, sys, urllib.request, urllib.parse, unicodedata, time
-H = {'User-Agent': 'pokepol-sprites/1.0 (educational satire; emaildotrasatti@gmail.com)'}
+H = {'User-Agent': 'pokepol-sprites/1.0 (educational satire)'}
 def api(**kw):
     kw['format'] = 'json'
     return json.load(urllib.request.urlopen(urllib.request.Request('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(kw), headers=H), timeout=60))

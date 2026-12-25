@@ -1,6 +1,6 @@
 """Busca candidatos de foto na Wikimedia Commons para quem nao tem registro oficial. Saida: tools/work/commons_cands.json"""
 import json, os, re, urllib.request, urllib.parse, unicodedata, time
-H = {'User-Agent': 'pokepol-sprites/1.0 (educational satire; emaildotrasatti@gmail.com)'}
+H = {'User-Agent': 'pokepol-sprites/1.0 (educational satire)'}
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 def api(**kw):
     kw['format'] = 'json'
