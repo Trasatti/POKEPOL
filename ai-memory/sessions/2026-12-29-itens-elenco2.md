@@ -34,4 +34,5 @@
 - Medidas em proporção ao aparelho: `--lh`/`--lw` (tela), `--u` (unidade do corpo) e `--sp` (sobra de altura) em `web/style.css`. Botões conferidos de 320x568 a 673x841, sem sobreposição.
 - Letra mínima `--min`: 13 px no computador, 10,5 px no toque, 10 px abaixo de 340 px de largura. `fitBox` nunca reduz além disso; ficha longa mostra "▲▼ rolar".
 - Sem reticências nem linhas ocultas em nomes, cargos e descrições de golpes. Contraste mínimo de 4,5:1 em textos e etiquetas (cores de `TYPES` e `STATUS_INFO` escurecidas).
+- Ícones PNG do aplicativo (build 20261229f): `tools/icones.py` gera 180 (iPhone, opaco), 192, 512 e 512 maskable; manifesto, `sw.js` (cache v3) e arquivo único atualizados.
 - Conferido por auditoria automática (332 políticos, todos os golpes, falas e menus) em emulação; falta validar em aparelho físico.

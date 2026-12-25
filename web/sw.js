@@ -1,6 +1,6 @@
 // Cache offline do PokéPol: rede primeiro para os arquivos do jogo, cache como reserva.
-const CACHE = 'pokepol-v2';
-const CORE = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'icon.svg',
+const CACHE = 'pokepol-v3';
+const CORE = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'js/data.js', 'js/rules.js', 'js/art.js', 'js/map.js', 'js/game.js'];
 
 self.addEventListener('install', e => {

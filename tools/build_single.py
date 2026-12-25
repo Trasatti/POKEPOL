@@ -50,6 +50,8 @@ html = re.sub(r'<link rel="stylesheet" href="style.css[^"]*">', lambda m: f'<sty
 html = re.sub(r'<link rel="manifest"[^>]*>\n?', '', html)
 icon = 'data:image/svg+xml;base64,' + base64.b64encode((WEB / 'icon.svg').read_bytes()).decode()
 html = html.replace('href="icon.svg"', f'href="{icon}"')
+toque = 'data:image/png;base64,' + base64.b64encode((WEB / 'icon-180.png').read_bytes()).decode()
+html = html.replace('href="icon-180.png"', f'href="{toque}"')
 # o charset precisa vir nos primeiros 1024 bytes, antes dos recursos embutidos, senão os acentos se perdem
 html = re.sub(r'<meta charset=[^>]*>\s*', '', html, flags=re.I)
 html = html.replace('<head>', '<head>\n<meta charset="utf-8">\n' + shim, 1)
