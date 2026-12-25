@@ -95,7 +95,7 @@ function intProp(cls, name) {
 }
 
 function drawInterior() {
-  const tilePx = Math.max(16, Math.round(TILE_CSS * VIEW.dpr / 16) * 16), Z = tilePx / TILE, VW = cv.width / Z, VH = cv.height / Z;
+  const tilePx = Math.max(16, Math.round(tileCss() * VIEW.dpr / 16) * 16), Z = tilePx / TILE, VW = cv.width / Z, VH = cv.height / Z;
   const snap = v => Math.round(v * Z) / Z, r = INT.room, cls = INT.theme || INT.cls;
   ctx.save(); ctx.setTransform(Z, 0, 0, Z, 0, 0);
   ctx.fillStyle = '#14101c'; ctx.fillRect(0, 0, VW, VH);

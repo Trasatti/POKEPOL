@@ -4,11 +4,11 @@
 // As 4 classes de crime (a de cada político segue o caso descrito na ficha dele). Ciclo pedra-papel-tesoura:
 // Lavagem > Propina > Desvio de Verba > Abuso de Poder > Lavagem. NORMAL é só para golpes neutros.
 const TYPES = {
-  LAVAGEM: { label: 'Lavagem',         color: '#2f7fc8', icon: '🧼', beats: 'PROPINA', why: 'some com o rastro do suborno' },
-  PROPINA: { label: 'Propina',         color: '#b98a0c', icon: '💰', beats: 'DESVIO',  why: 'compra quem controla o contrato' },
-  DESVIO:  { label: 'Desvio de Verba', color: '#d2602a', icon: '🏗️', beats: 'PODER',   why: 'esvazia o caixa que sustenta a máquina' },
+  LAVAGEM: { label: 'Lavagem',         color: '#2d78be', icon: '🧼', beats: 'PROPINA', why: 'some com o rastro do suborno' },
+  PROPINA: { label: 'Propina',         color: '#956f0a', icon: '💰', beats: 'DESVIO',  why: 'compra quem controla o contrato' },
+  DESVIO:  { label: 'Desvio de Verba', color: '#bd5626', icon: '🏗️', beats: 'PODER',   why: 'esvazia o caixa que sustenta a máquina' },
   PODER:   { label: 'Abuso de Poder',  color: '#8a4bb0', icon: '👊', beats: 'LAVAGEM', why: 'dá a canetada que congela as contas' },
-  NORMAL:  { label: 'Neutro',          color: '#8a8a70', icon: '▫️' },
+  NORMAL:  { label: 'Neutro',          color: '#767660', icon: '▫️' },
 };
 const CLASSES = ['LAVAGEM', 'PROPINA', 'DESVIO', 'PODER'];
 const losesTo = t => CLASSES.find(c => TYPES[c].beats === t);   // classe que vence t

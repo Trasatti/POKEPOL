@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b0c18">
-<meta name="build" content="20261229d">
+<meta name="build" content="20261229e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261229d">
+<link rel="stylesheet" href="style.css?v=20261229e">
 </head>
 <body>
 <div id="screen">
@@ -25,7 +25,12 @@
   <div id="touch">
     <div id="dpad"><span class="d up"></span><span class="d left"></span><span class="d center"></span><span class="d right"></span><span class="d down"></span></div>
     <div id="ab"><button id="btnB" class="round">B</button><button id="btnA" class="round">A</button></div>
-    <button id="btnStart" class="pill">MENU</button>
+    <button id="btnStart" class="pill" aria-label="Menu">MENU</button>
+    <!-- só no modo retrato (console portátil) -->
+    <button id="btnL" class="shoulder" aria-label="Mochila">L<small>mochila</small></button>
+    <button id="btnR" class="shoulder" aria-label="Mapa">R<small>mapa</small></button>
+    <button id="btnSel" class="knob" aria-label="Equipe"></button>
+    <div id="brand">POKÉPOL</div><i id="led"></i>
   </div>
 </div>
 <div id="boot">
@@ -42,26 +47,26 @@
     <span><kbd>X</kbd> correr</span>
     <span><kbd>F</kbd> tela cheia</span>
   </div>
+  <p class="note how">Em pé, o celular vira um console portátil. Deitado, a imagem ocupa a tela toda.</p>
   <p class="note file-hint" hidden>Abrindo direto do arquivo, parte do visual não carrega. Para o visual completo, abra pelo <b>Jogar.bat</b> na pasta do projeto.</p>
   <p class="note">Paródia sem fins lucrativos. Fatos baseados em notícias públicas. Investigados não condenados são presumidos inocentes.</p>
 </div>
-<div id="rotate">Gire o celular para a horizontal ↻</div>
-<script src="sprites/index.js?v=20261229d"></script>
-<script src="data/empresas.js?v=20261229d"></script>
-<script src="data/gyms.js?v=20261229d"></script>
-<script src="data/balance.js?v=20261229d"></script>
-<script src="js/data.js?v=20261229d"></script>
-<script src="js/rules.js?v=20261229d"></script>
-<script src="js/art.js?v=20261229d"></script>
-<script src="js/travel.js?v=20261229d"></script>
-<script src="js/empresas.js?v=20261229d"></script>
-<script src="js/obras.js?v=20261229d"></script>
-<script src="js/gyms.js?v=20261229d"></script>
-<script src="js/interior.js?v=20261229d"></script>
-<script src="js/torre.js?v=20261229d"></script>
-<script src="js/estrada.js?v=20261229d"></script>
-<script src="js/mapa.js?v=20261229d"></script>
-<script src="js/map.js?v=20261229d"></script>
-<script src="js/game.js?v=20261229d"></script>
+<script src="sprites/index.js?v=20261229e"></script>
+<script src="data/empresas.js?v=20261229e"></script>
+<script src="data/gyms.js?v=20261229e"></script>
+<script src="data/balance.js?v=20261229e"></script>
+<script src="js/data.js?v=20261229e"></script>
+<script src="js/rules.js?v=20261229e"></script>
+<script src="js/art.js?v=20261229e"></script>
+<script src="js/travel.js?v=20261229e"></script>
+<script src="js/empresas.js?v=20261229e"></script>
+<script src="js/obras.js?v=20261229e"></script>
+<script src="js/gyms.js?v=20261229e"></script>
+<script src="js/interior.js?v=20261229e"></script>
+<script src="js/torre.js?v=20261229e"></script>
+<script src="js/estrada.js?v=20261229e"></script>
+<script src="js/mapa.js?v=20261229e"></script>
+<script src="js/map.js?v=20261229e"></script>
+<script src="js/game.js?v=20261229e"></script>
 </body>
 </html>

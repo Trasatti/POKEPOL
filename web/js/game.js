@@ -58,7 +58,7 @@ function spriteURL(p, back = false) {
   const img = polImg(p, back);
   return (imgCache[k] = img instanceof HTMLImageElement ? img.src : img.toDataURL());
 }
-function typeChips(types) { return types.map(t => `<span class="chip" style="background:${TYPES[t].color}">${TYPES[t].icon} ${TYPES[t].label}</span>`).join(' '); }
+function typeChips(types) { return types.map(t => `<span class="chip" style="background:${TYPES[t].color}">${TYPES[t].icon} <span class="lb">${TYPES[t].label}</span></span>`).join(' '); }
 // ▲ vantagem / ▼ desvantagem da classe a contra a classe d
 const edgeMark = mult => mult > 1 ? '<span class="edge up">▲</span>' : mult < 1 ? '<span class="edge down">▼</span>' : '';
 const classLine = t => TYPES[t].beats ? `<b>Vence:</b> ${TYPES[TYPES[t].beats].label} · <b>Perde para:</b> ${TYPES[losesTo(t)].label}` : '';
@@ -155,6 +155,12 @@ window.addEventListener('blur', () => { for (const k in held) held[k] = false; }
     const e = $('#' + id);
     e.addEventListener('pointerdown', ev => { ev.preventDefault(); e.classList.add('on'); if (b === 'b') held.b = true; press(b); if (navigator.vibrate) navigator.vibrate(8); });
     const up = () => { e.classList.remove('on'); if (b === 'b') held.b = false; };
+    e.addEventListener('pointerup', up); e.addEventListener('pointerleave', up); e.addEventListener('pointercancel', up);
+  }
+  // atalhos do console portátil (só andando pelo mapa)
+  for (const [id, open] of [['btnL', () => openBag()], ['btnR', () => openMap()], ['btnSel', () => openParty()]]) {
+    const e = $('#' + id), up = () => e.classList.remove('on');
+    e.addEventListener('pointerdown', ev => { ev.preventDefault(); e.classList.add('on'); if (navigator.vibrate) navigator.vibrate(8); if (S.mode === 'world' && G && !handlers.length && !S.moving && !scriptRunning) runScript(async () => { await open(); }); });
     e.addEventListener('pointerup', up); e.addEventListener('pointerleave', up); e.addEventListener('pointercancel', up);
   }
   document.addEventListener('contextmenu', e => e.preventDefault());
@@ -271,7 +277,11 @@ function showDetail(html) {
     d.onclick = done;
     ui.appendChild(d);
     const t = d.querySelector('.txt');
-    if (t) fitBox(t, 0.6);
+    if (t) {
+      fitBox(t, isTouch() ? 0.8 : 0.6);
+      const ft = d.querySelector('.foot');
+      if (ft && t.scrollHeight > t.clientHeight + 2) ft.prepend(el('span', 'roll', '▲▼ rolar'));
+    }
   });
 }
 
@@ -290,10 +300,11 @@ function showFicha(p) {
   });
 }
 
-// Diminui a letra de uma caixa até o conteúdo caber nela.
+// Diminui a letra de uma caixa até o conteúdo caber nela, sem passar do mínimo legível (--min em style.css).
 function fitBox(box, min = 0.45) {
-  let s = parseFloat(getComputedStyle(box).fontSize), s0 = s;
-  while (box.scrollHeight > box.clientHeight + 1 && s > s0 * min) { s *= 0.93; box.style.fontSize = s + 'px'; }
+  let s = parseFloat(getComputedStyle(box).fontSize);
+  const low = Math.max(s * min, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--min')) || 12);
+  while (box.scrollHeight > box.clientHeight + 1 && s > low) { s = Math.max(low, s * 0.95); box.style.fontSize = s + 'px'; }
 }
 
 function toast(msg) { const t = el('div', 'toast', msg); ui.appendChild(t); setTimeout(() => t.remove(), 1700); }
@@ -692,13 +703,15 @@ function playerPixel() {
 
 // Zoom do mapa: ~20 tiles na largura, sempre com escala inteira de pixel (nítido).
 // Tamanho do tile na tela: fixo (4x a arte de 16 px no PC, 3x em tela de toque), multiplicado pela densidade da tela.
-const TILE_CSS = matchMedia('(pointer: coarse)').matches ? 48 : 64;
+// Em pé (console portátil), 32 px mostram ~12 x 13 tiles, perto do campo de visão do portátil clássico.
+const portraitMQ = matchMedia('(pointer: coarse) and (orientation: portrait)');
+const tileCss = () => !coarseMQ.matches ? 64 : portraitMQ.matches && cv.clientWidth < 520 ? 32 : 48;
 // Contador do giroflex no canto da janela, com a luz girando.
 function drawRepel() {
   if (!G || !(G.repel > 0)) return;
-  const k = Math.max(1, VIEW.dpr) * (innerHeight < 500 ? 0.85 : 1); ctx.save(); ctx.setTransform(k, 0, 0, k, 0, 0);
+  const k = Math.max(1, VIEW.dpr) * (cv.clientHeight < 500 ? 0.85 : 1); ctx.save(); ctx.setTransform(k, 0, 0, k, 0, 0);
   const on = (performance.now() / 260 | 0) % 2, t = `Giroflex: ${G.repel} passos`; ctx.font = '700 14px sans-serif';
-  const w = ctx.measureText(t).width + 40, y = innerHeight / (k / VIEW.dpr) - 38, x = innerWidth / (k / VIEW.dpr) / 2 - w / 2;
+  const w = ctx.measureText(t).width + 40, y = cv.height / k - 38, x = cv.width / k / 2 - w / 2;
   ctx.fillStyle = 'rgba(16,22,44,.82)'; ctx.fillRect(x, y, w, 26);
   ctx.fillStyle = on ? '#ff3b3b' : '#702020'; ctx.fillRect(x + 7, y + 8, 9, 10); ctx.fillStyle = on ? '#20306a' : '#4a7bff'; ctx.fillRect(x + 17, y + 8, 9, 10);
   ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(t, x + 32, y + 14); ctx.restore();
@@ -708,7 +721,7 @@ function drawWorld() {
 }
 function drawField() {
   if (INT) return drawInterior();
-  const tilePx = Math.max(16, Math.round(TILE_CSS * VIEW.dpr / 16) * 16);
+  const tilePx = Math.max(16, Math.round(tileCss() * VIEW.dpr / 16) * 16);
   const Z = tilePx / TILE, VW = cv.width / Z, VH = cv.height / Z, snap = v => Math.round(v * Z) / Z;
   ctx.save(); ctx.setTransform(Z, 0, 0, Z, 0, 0);
   const [px, py] = playerPixel();
@@ -806,10 +819,10 @@ function biomeTile(src, kind, biome) {
 // Minimapa do Brasil no canto (N liga/desliga). Escala com a janela; no toque começa pequeno e um toque nele alterna pequeno/grande.
 const coarseMQ = matchMedia('(pointer: coarse)');
 function miniMetrics() {
-  const frac = coarseMQ.matches ? (S.miniBig ? 0.24 : 0.12) : 0.22;
+  const frac = portraitMQ.matches ? (S.miniBig ? 0.5 : 0.25) : coarseMQ.matches ? (S.miniBig ? 0.24 : 0.12) : 0.22;
   const k = Math.min(VIEW.dpr * 2.4, cv.width * frac / 110);
   const h = Math.round(104 * MAP_H / MAP_W);
-  return { k, ty: coarseMQ.matches ? cv.height * 0.12 : 0, w: 110 * k, h: (h + 12) * k };
+  return { k, ty: coarseMQ.matches && !portraitMQ.matches ? cv.height * 0.12 : 0, w: 110 * k, h: (h + 12) * k };
 }
 cv.addEventListener('pointerdown', e => {
   if (!coarseMQ.matches || S.mode !== 'world' || S.minimap === false || MAP_W <= 60) return;
@@ -948,7 +961,7 @@ function battleName(m, side) {
 
 function statusChip(m) {
   const s = m.status && STATUS_INFO[m.status];
-  return s ? `<span class="chip" style="background:${s.color}">${s.tag}</span>` : '';
+  return s ? `<span class="chip stc" style="background:${s.color}">${s.tag}</span>` : '';
 }
 function hudHTML(m, side) {
   const st = stats(m), f = Math.max(0, m.hp / st.hp);
@@ -1670,7 +1683,7 @@ async function intro() {
   await say(`${monName(G.party[0])} agora trabalha com você!`);
   await say('Em cada capital, o crime organizado banca políticos a partir do palácio do governo. Desarticule cada ginásio e ganhe a insígnia.');
   await say('Com todas as insígnias, o Congresso, em Brasília, fica ao seu alcance. Depois dele, a pista leva à Trump Tower.');
-  await say(isTouch() ? 'MENU abre o menu, A confirma e B volta. Boa sorte, agente!' : 'ENTER abre o menu e confirma as opções. Z volta. No mapa, Z ou Espaço interage e X corre. Boa sorte, agente!');
+  await say(portraitMQ.matches ? 'START abre o menu, SELECT a equipe, L a mochila e R o mapa. A confirma e B volta. No mapa, segure B para correr. Boa sorte, agente!' : isTouch() ? 'MENU abre o menu, A confirma e B volta. Boa sorte, agente!' : 'ENTER abre o menu e confirma as opções. Z volta. No mapa, Z ou Espaço interage e X corre. Boa sorte, agente!');
   closeDlg();
   saveGame();
   S.mode = 'world'; S.region = '';
@@ -1700,7 +1713,7 @@ function fitCanvas() {
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; miniCanvas = null; }
   VIEW.dpr = dpr;
   VIEW.k = Math.min(w / SW, h / SH);
-  VIEW.ox = Math.round((w - SW * VIEW.k) / 2); VIEW.oy = Math.round((h - SH * VIEW.k) / 2);
+  VIEW.ox = Math.round((w - SW * VIEW.k) / 2); VIEW.oy = portraitMQ.matches ? 0 : Math.round((h - SH * VIEW.k) / 2);   // em pé, a cena fica no topo e as falas embaixo
   ctx.setTransform(VIEW.k, 0, 0, VIEW.k, VIEW.ox, VIEW.oy);
   ctx.imageSmoothingEnabled = false; // pixel art nítida, como no Fire Red
 }
@@ -1714,7 +1727,7 @@ function frame(now = 0) {
   if (coarseMQ.matches) { const busy = S.mode !== 'world' || handlers.length > 0 || !!$('#dlg'); if (busy !== S.busy) { S.busy = busy; $('#touch').classList.toggle('busy', busy); } }
   fitCanvas();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = S.mode === 'battle' ? (INT || (B && B.bo && B.bo.cls) ? '#1a1524' : '#b8e0a0') : S.mode === 'versus' ? '#0a0812' : S.mode === 'cutscene' ? '#8cc4f4' : S.mode === 'title' ? '#0e1c48' : S.mode === 'intro' ? '#1e3a78' : '#000';
+  ctx.fillStyle = portraitMQ.matches && S.mode !== 'world' && S.mode !== 'trans' ? '#101a38' : S.mode === 'battle' ? (INT || (B && B.bo && B.bo.cls) ? '#1a1524' : '#b8e0a0') : S.mode === 'versus' ? '#0a0812' : S.mode === 'cutscene' ? '#8cc4f4' : S.mode === 'title' ? '#0e1c48' : S.mode === 'intro' ? '#1e3a78' : '#000';
   ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.setTransform(VIEW.k, 0, 0, VIEW.k, VIEW.ox, VIEW.oy);
   if (S.mode === 'world' || S.mode === 'trans') {
@@ -1742,7 +1755,7 @@ function enterFullscreen() {
   const req = e.requestFullscreen || e.webkitRequestFullscreen;
   if (!req) return Promise.resolve();
   return Promise.resolve(req.call(e, { navigationUI: 'hide' })).then(() => {
-    if (screen.orientation && screen.orientation.lock) return screen.orientation.lock('landscape').catch(() => {});
+    if (!portraitMQ.matches && screen.orientation && screen.orientation.lock) return screen.orientation.lock('landscape').catch(() => {});
   }).catch(() => {});
 }
 

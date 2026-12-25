@@ -20,10 +20,10 @@ const ABILITIES = {
 // Estados: like = equivalente no Pokémon; cure = item do almoxarifado que resolve.
 const STATUS_INFO = {
   investigado: { tag: '🔍 INV', color: '#8a3a9a', name: 'INVESTIGADO',        like: 'envenenado', cure: 'envelope',    does: 'perde vida a cada turno, e cada vez mais. Fora da luta, continua perdendo enquanto anda.' },
-  queimado:    { tag: '🔥 QUE', color: '#d2502a', name: 'QUEIMADO NA MÍDIA',  like: 'queimado',   cure: 'nota',        does: 'perde vida a cada turno e bate com metade da força nos golpes físicos.' },
-  preso:       { tag: '⛓️ PRE', color: '#b0900a', name: 'PRESO PREVENTIVO',   like: 'paralisado', cure: 'habeas',      does: 'fica muito lento e tem 25% de chance de não agir no turno.' },
+  queimado:    { tag: '🔥 QUE', color: '#c74c28', name: 'QUEIMADO NA MÍDIA',  like: 'queimado',   cure: 'nota',        does: 'perde vida a cada turno e bate com metade da força nos golpes físicos.' },
+  preso:       { tag: '⛓️ PRE', color: '#8c7208', name: 'PRESO PREVENTIVO',   like: 'paralisado', cure: 'habeas',      does: 'fica muito lento e tem 25% de chance de não agir no turno.' },
   vista:       { tag: '💤 VIS', color: '#6a7488', name: 'PEDIDO DE VISTA',    like: 'dormindo',   cure: 'despertador', does: 'fica parado por um a três turnos, até devolver o processo.' },
-  congelado:   { tag: '🧊 BLO', color: '#2f8ac0', name: 'BENS BLOQUEADOS',    like: 'congelado',  cure: 'desbloqueio', does: 'não age até a Justiça liberar: 25% de chance por turno.' },
+  congelado:   { tag: '🧊 BLO', color: '#2a7bac', name: 'BENS BLOQUEADOS',    like: 'congelado',  cure: 'desbloqueio', does: 'não age até a Justiça liberar: 25% de chance por turno.' },
 };
 
 // Golpes "especiais" (usam Ataque/Defesa Especial) quando o golpe não declara categoria.

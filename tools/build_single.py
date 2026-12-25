@@ -46,7 +46,7 @@ def inline_script(m):
 
 html = re.sub(r'<script src="([^"]+)"></script>', inline_script, html)
 css = (WEB / 'style.css').read_text(encoding='utf-8')
-html = re.sub(r'<link rel="stylesheet" href="style.css[^"]*">', f'<style>\n{css}\n</style>', html)
+html = re.sub(r'<link rel="stylesheet" href="style.css[^"]*">', lambda m: f'<style>\n{css}\n</style>', html)
 html = re.sub(r'<link rel="manifest"[^>]*>\n?', '', html)
 icon = 'data:image/svg+xml;base64,' + base64.b64encode((WEB / 'icon.svg').read_bytes()).decode()
 html = html.replace('href="icon.svg"', f'href="{icon}"')
