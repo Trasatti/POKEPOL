@@ -370,12 +370,27 @@ async function pickPartyMember(title, filter = () => true) {
 }
 
 const cures = (it, m) => !!m.status && (it.cure === true || it.cure === m.status);
-function useHealItem(key, m) {
+const ppLow = (m, k) => m.pp[k] < movePP(MOVES[k]);
+// O item serve para este aliado agora?
+function itemFits(it, m) {
+  if (it.up) return m.hp > 0 && m.lvl < 100;
+  if (it.train != null) { const tr = m.tr || []; return tr[it.train] < TRAIN_MAX && tr.reduce((a, b) => a + b, 0) < TRAIN_TOTAL; }
+  if (it.cure) return m.hp > 0 && cures(it, m);
+  if (it.revive) return m.hp <= 0;
+  if (it.pp) return m.hp > 0 && m.moves.some(k => ppLow(m, k));
+  return !!it.heal && m.hp > 0 && m.hp < stats(m).hp;
+}
+function useHealItem(key, m, move) {
   const it = ITEMS[key], st = stats(m);
-  if (it.up) return false;
+  if (it.up || it.repel || it.ball) return false;
   if (it.train != null) { if (!train(m, it.train, 10)) return false; }
   else if (it.cure) { if (!cures(it, m) || m.hp <= 0) return false; m.status = null; m.sleep = 0; m.tox = 0; }
-  else if (it.revive) { if (m.hp > 0) return false; m.hp = Math.floor(st.hp / 2); }
+  else if (it.revive) { if (m.hp > 0) return false; m.hp = Math.max(1, Math.floor(st.hp * it.revive)); m.status = null; m.tox = 0; }
+  else if (it.pp) {
+    const ks = (it.all ? m.moves : [move]).filter(k => k && m.moves.includes(k) && ppLow(m, k));
+    if (m.hp <= 0 || !ks.length) return false;
+    for (const k of ks) m.pp[k] = Math.min(movePP(MOVES[k]), m.pp[k] + it.pp);
+  }
   else { if (m.hp <= 0 || m.hp >= st.hp) return false; m.hp = Math.min(st.hp, m.hp + it.heal); }
   G.items[key]--; if (!G.items[key]) delete G.items[key];
   return true;
@@ -388,17 +403,49 @@ function catchLabel(ball) {
   return `<span style="color:${col}">chance ${t}</span>`;
 }
 
+// Giroflex: afasta os políticos soltos do mato e das obras enquanto durar (agentes e capangas seguem lutando).
+function useRepel(key) {
+  G.repel = Math.max(G.repel || 0, ITEMS[key].repel); G.items[key]--; if (!G.items[key]) delete G.items[key];
+  toast(`🚨 ${ITEMS[key].name}: ${G.repel} passos sem políticos à solta`);
+}
+function repelStep() {
+  if (G.repel !== 0 || scriptRunning) return;   // espera o que a casa disparou (item, luta, escada) terminar
+  delete G.repel;
+  runScript(async () => {
+    const n = G.items.giroflex || 0;
+    if (!n) return say('O giroflex apagou. Os políticos voltam a circular.');
+    await say(`O giroflex apagou. Ligar outro? (Você tem ${n}.)`, { wait: false });
+    if (await yesNo()) useRepel('giroflex');
+    closeDlg();
+  });
+}
+
+// Etiqueta da mochila: diz a quem o item serve agora.
+function bagTag(it, inBattle) {
+  if (it.ball) return inBattle && !B.wild ? '<span class="itag off">só em político solto</span>' : '';
+  if (it.repel) return G.repel > 0 ? `<span class="itag">ligado: ${G.repel} passos</span>` : '';
+  if (inBattle && (it.up || it.train != null)) return '<span class="itag off">só fora da luta</span>';
+  const act = inBattle && G.party[B.pi];
+  if (act && itemFits(it, act)) return `<span class="itag ok">✔ serve para ${monName(act)}</span>`;
+  const m = it.up || it.train != null ? null : G.party.find(x => itemFits(it, x));
+  return m ? `<span class="itag ok">✔ serve para ${monName(m)}</span>` : it.up || it.train != null ? '' : '<span class="itag off">sem uso agora</span>';
+}
+
 async function openBag(inBattle = false) {
+  let cur = -1;
   for (;;) {
-    const keys = Object.keys(G.items).filter(k => G.items[k] > 0 && ITEMS[k]);
-    const i = await listScreen('MOCHILA', keys, k => `<span class="grow">${ITEMS[k].name}</span>${inBattle && B.wild && ITEMS[k].ball ? catchLabel(ITEMS[k].ball) : ''}<span>x${G.items[k]}</span>`,
-      { right: 'Cofre: ' + fmtMoney(G.money), foot: 'Mandados e tornozeleiras só funcionam em batalha contra políticos soltos.' });
+    const keys = Object.keys(ITEMS).filter(k => G.items[k] > 0), act = inBattle && G.party[B.pi];
+    if (cur < 0) cur = act && act.status ? Math.max(0, keys.findIndex(k => ITEMS[k].cure && cures(ITEMS[k], act))) : 0;   // com estado ativo, o cursor já cai na cura certa
+    const i = await listScreen('MOCHILA', keys, k => `<span class="grow item"><b>${ITEMS[k].name}</b> ${bagTag(ITEMS[k], inBattle)}<br><span class="dim">${ITEMS[k].desc}</span></span>${inBattle && B.wild && ITEMS[k].ball ? catchLabel(ITEMS[k].ball) : ''}<span>x${G.items[k]}</span>`,
+      { start: cur, right: act ? `${monName(act)} ${act.status ? statusChip(act) : 'sem estado'}` : 'Cofre: ' + fmtMoney(G.money) });
     if (i < 0) return null;
+    cur = i;
     const k = keys[i], it = ITEMS[k];
     if (it.ball) { if (inBattle) return { ball: k }; toast('Use em batalha!'); continue; }
+    if (it.repel) { if (inBattle) toast('Use fora da batalha!'); else if (G.repel > 0) toast(`Já está ligado: ${G.repel} passos`); else useRepel(k); continue; }
     if (it.up && inBattle) { toast('Emenda só fora da batalha!'); continue; }
     if (it.train != null && inBattle) { toast('Treino só fora da batalha!'); continue; }
-    const m = await pickPartyMember('Usar em quem?', mm => it.up ? mm.hp > 0 && mm.lvl < 100 : it.train != null ? (mm.tr || [])[it.train] < TRAIN_MAX && mm.tr.reduce((a, b) => a + b, 0) < TRAIN_TOTAL : it.cure ? mm.hp > 0 && cures(it, mm) : it.revive ? mm.hp <= 0 : mm.hp > 0 && mm.hp < stats(mm).hp);
+    const m = await pickPartyMember('Usar em quem?', mm => itemFits(it, mm));
     if (!m) continue;
     if (it.up) {
       G.items[k]--; if (!G.items[k]) delete G.items[k];
@@ -406,10 +453,16 @@ async function openBag(inBattle = false) {
       await say(`A emenda caiu na conta de ${monName(m)}. Ninguém pediu prestação de contas.`);
       await levelUps(m, false); closeDlg(); continue;
     }
+    let mv = null;
+    if (it.pp && !it.all) {
+      const j = await listScreen('Recuperar qual golpe?', m.moves, q => `<span class="grow">${MOVES[q].name}</span><span${ppLow(m, q) ? '' : ' class="dim"'}>PP ${m.pp[q]}/${movePP(MOVES[q])}</span>`, { start: Math.max(0, m.moves.findIndex(q => ppLow(m, q))) });
+      if (j < 0) continue;
+      mv = m.moves[j]; if (!ppLow(m, mv)) { toast('O PP desse golpe já está cheio!'); continue; }
+    }
     const before = m.hp;
-    if (useHealItem(k, m)) {
+    if (useHealItem(k, m, mv)) {
       if (inBattle) return { used: k, mon: m, healed: m.hp - before };
-      toast(it.train != null ? `${monName(m)}: ${STATS[it.train].name} em treino (${m.tr[it.train]}/${TRAIN_MAX})` : it.cure ? `${monName(m)} está livre!` : `${monName(m)} recuperou ${m.hp - before} de vida`);
+      toast(it.train != null ? `${monName(m)}: ${STATS[it.train].name} em treino (${m.tr[it.train]}/${TRAIN_MAX})` : it.pp ? `${monName(m)}: PP recuperado${mv ? ' em ' + MOVES[mv].name : ' em todos os golpes'}` : it.cure ? `${monName(m)} está livre!` : `${monName(m)} recuperou ${m.hp - before} de vida`);
     }
   }
 }
@@ -615,13 +668,17 @@ function walkSick() {
   return true;
 }
 function onStep() {
+  if (G.repel > 0) G.repel--;
+  stepEvents(); repelStep();
+}
+function stepEvents() {
   if (walkSick()) return;
   if (INT) return interiorStep();
   showRegion();
   const it = itemAt(G.x, G.y); if (it) { runScript(() => pickItem(it)); return; }
   const foe = foeSeeing(G.x, G.y); if (foe) { runScript(() => fieldFight(foe, true)); return; }
   const zone = tileAt(G.x, G.y) === 'tall' && zoneAt(G.x, G.y);
-  if (zone && Math.random() < 0.12) {
+  if (zone && !(G.repel > 0) && Math.random() < 0.12) {
     runScript(() => wildEncounter(zone));
   }
 }
@@ -636,7 +693,20 @@ function playerPixel() {
 // Zoom do mapa: ~20 tiles na largura, sempre com escala inteira de pixel (nítido).
 // Tamanho do tile na tela: fixo (4x a arte de 16 px no PC, 3x em tela de toque), multiplicado pela densidade da tela.
 const TILE_CSS = matchMedia('(pointer: coarse)').matches ? 48 : 64;
+// Contador do giroflex no canto da janela, com a luz girando.
+function drawRepel() {
+  if (!G || !(G.repel > 0)) return;
+  const k = Math.max(1, VIEW.dpr) * (innerHeight < 500 ? 0.85 : 1); ctx.save(); ctx.setTransform(k, 0, 0, k, 0, 0);
+  const on = (performance.now() / 260 | 0) % 2, t = `Giroflex: ${G.repel} passos`; ctx.font = '700 14px sans-serif';
+  const w = ctx.measureText(t).width + 40, y = innerHeight / (k / VIEW.dpr) - 38, x = innerWidth / (k / VIEW.dpr) / 2 - w / 2;
+  ctx.fillStyle = 'rgba(16,22,44,.82)'; ctx.fillRect(x, y, w, 26);
+  ctx.fillStyle = on ? '#ff3b3b' : '#702020'; ctx.fillRect(x + 7, y + 8, 9, 10); ctx.fillStyle = on ? '#20306a' : '#4a7bff'; ctx.fillRect(x + 17, y + 8, 9, 10);
+  ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(t, x + 32, y + 14); ctx.restore();
+}
 function drawWorld() {
+  drawField(); drawRepel();
+}
+function drawField() {
   if (INT) return drawInterior();
   const tilePx = Math.max(16, Math.round(TILE_CSS * VIEW.dpr / 16) * 16);
   const Z = tilePx / TILE, VW = cv.width / Z, VH = cv.height / Z, snap = v => Math.round(v * Z) / Z;
@@ -962,7 +1032,7 @@ async function battle({ team, wild = false, boss = null, spoke = false }) {
   if (!G.party.some(m => m.hp > 0)) { await say('Sua equipe está sem condições de lutar. Procure a Superintendência!'); closeDlg(); return 'lose'; }
   S.mode = 'battle';
   B = { team, wild, boss, bo: typeof boss === 'string' ? BOSSES[boss] : boss, ei: 0, pi: G.party.findIndex(m => m.hp > 0), st: { p: freshStages(), e: freshStages() }, vol: { p: {}, e: {} },
-    runs: 0, heals: (boss && boss.heals) || (typeof boss === 'string' ? 2 : 0), anim: { e: { vis: true, alpha: 1, dx: 240, dy: 0 }, p: { vis: false, alpha: 1, dx: 0, dy: 0 } },
+    runs: 0, heals: (boss && boss.heals) || (typeof boss === 'string' ? 2 : 0), recov: 1 + ((boss && boss.heals) || (typeof boss === 'string' ? 2 : 0)), anim: { e: { vis: true, alpha: 1, dx: 240, dy: 0 }, p: { vis: false, alpha: 1, dx: 0, dy: 0 } },
     showE: false, showP: false, used: new Set(), fichas: new Set([team[0].id]) };
   G.seen[team[0].id] = true;
   if (B.bo && B.bo.look) {   // o adversário aparece primeiro e só depois manda o político
@@ -1019,12 +1089,12 @@ async function battle({ team, wild = false, boss = null, spoke = false }) {
     } else myMove = act.move;
 
     // chefões guardam café para a hora do aperto: gastam o turno e recuperam metade da vida
-    const order = [], fm = B.team[B.ei], cure = B.heals > 0 && fm.hp > 0 && fm.hp < stats(fm).hp * 0.3 && Math.random() < 0.85;
+    const order = [], fm = B.team[B.ei], cure = B.heals > 0 && B.recov > 0 && fm.hp > 0 && fm.hp < stats(fm).hp * 0.3 && Math.random() < 0.85;
     const foeMove = cure ? null : enemyChooseMove(fm, G.party[B.pi]);
     if (cure) {
-      B.heals--; sfx(523, 0.1, 'triangle', 0.08); await sleep(90); sfx(784, 0.14, 'triangle', 0.08);
+      B.heals--; B.recov--; sfx(523, 0.1, 'triangle', 0.08); await sleep(90); sfx(784, 0.14, 'triangle', 0.08);
       fm.hp = Math.min(stats(fm).hp, fm.hp + Math.floor(stats(fm).hp / 2)); updateHud();
-      await say(`${B.bo.name} serviu um cafezinho. ${battleName(fm, 'e')} recuperou vida!`);
+      await say(`${B.bo.name} serviu um cafezinho. ${battleName(fm, 'e')} recuperou vida!`); await recovNote();
       if (myMove) order.push(['p', myMove]);
     } else if (myMove) {
       const pr = k => (MOVES[k].prio || 0);
@@ -1047,6 +1117,10 @@ async function battle({ team, wild = false, boss = null, spoke = false }) {
   }
 }
 
+// O adversário tem um número fixo de recuperações por luta, somando cafezinho e golpes de cura: comum 1, chefe 2, chefe maior 3.
+const VERBA_MAX = 5;
+const recovNote = () => B.wild ? null : say(B.recov > 0 ? `Resta${B.recov > 1 ? 'm' : ''} ao adversário ${B.recov} recuperaç${B.recov > 1 ? 'ões' : 'ão'}.` : 'O adversário esgotou as recuperações desta luta!');
+
 // Efeitos de fim de turno: investigação, verba de gabinete, fuga rápida, fuga do selvagem.
 async function endOfTurn() {
   for (const side of ['p', 'e']) {
@@ -1058,7 +1132,7 @@ async function endOfTurn() {
       m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(max * (inv ? m.tox : 1) / 16))); updateHud();
       await say(inv ? `${nm} sofre com a investigação!` : `${nm} apanha nas manchetes!`);
     }
-    if (m.hp > 0 && hasAb(m, 'verba') && m.hp < max) {
+    if (m.hp > 0 && hasAb(m, 'verba') && m.hp < max && (side === 'p' || (m.vb = (m.vb || 0) + 1) <= VERBA_MAX)) {
       m.hp = Math.min(max, m.hp + Math.max(1, Math.floor(max / 16))); updateHud();
       await say(`${nm} recuperou vida com a Verba de Gabinete.`);
     }
@@ -1159,7 +1233,7 @@ function battleStatusHTML() {
   };
   const sp = s => stats(sideMon(s)).spe * stageMul(B.st[s].spe) * (sideMon(s).status === 'preso' ? 0.25 : 1);
   return `<h2><span class="ell">STATUS DA LUTA</span><span>${sp('p') >= sp('e') ? '⚡ Você age primeiro' : '⚡ Ele age primeiro'}</span></h2>
-    <div class="body"><div class="txt bstat">${side('p')}${side('e')}</div></div><div class="foot">▲▼ mudanças válidas só nesta luta. ${B.team.length > 1 ? `Aliados do adversário de pé: ${B.team.filter(m => m.hp > 0).length} de ${B.team.length}.` : ''}</div>`;
+    <div class="body"><div class="txt bstat">${side('p')}${side('e')}</div></div><div class="foot">▲▼ mudanças válidas só nesta luta. ${B.team.length > 1 ? `Aliados do adversário de pé: ${B.team.filter(m => m.hp > 0).length} de ${B.team.length}. Recuperações dele: ${B.recov}.` : ''}</div>`;
 }
 
 async function chooseAction() {
@@ -1240,7 +1314,8 @@ async function choosePartyInBattle(cancel) {
 }
 
 function enemyChooseMove(foe, me) {
-  const ms = foe.moves.filter(k => foe.pp[k] > 0);
+  let ms = foe.moves.filter(k => foe.pp[k] > 0);
+  const atk = ms.filter(k => MOVES[k].eff !== 'heal' || MOVES[k].pow); if (B.recov <= 0 && atk.length) ms = atk;   // esgotadas as recuperações, só resta lutar
   if (!ms.length) return 'desespero';
   if (B.wild) return pick(ms);   // selvagem ataca no improviso (como no Pokémon); treinadores escolhem o melhor golpe
   const max = stats(foe).hp;
@@ -1362,8 +1437,9 @@ async function applyEffect(eff, side, primary) {
     case 'heal': {
       const max = stats(att).hp;
       if (att.hp >= max) { await say('Mas a vida já estava cheia!'); return; }
+      if (side === 'e') { if (B.recov <= 0) { await say('Mas não há mais como se recuperar!'); return; } B.recov--; }
       att.hp = Math.min(max, att.hp + Math.floor(max / 2)); updateHud();
-      await say(`${nm} se recuperou!`); return;
+      await say(`${nm} se recuperou!`); if (side === 'e') await recovNote(); return;
     }
     case 'nada': await say('Não deu em nada.'); return;
     default: if (primary) await say('Nada aconteceu!');

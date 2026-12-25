@@ -103,7 +103,7 @@ function obraStep() {
   const n = INT.npcs.find(n => !n.gone && n.role === 'vigia' && Math.abs(n.x - G.x) + Math.abs(n.y - G.y) === 1);
   if (n) { runScript(() => fightGuard(n)); return; }
   INT.steps++;
-  if (!r.boss && INT.steps > 4 && Math.random() < 0.085) { INT.steps = 0; runScript(obraEncounter); }
+  if (!r.boss && INT.steps > 4 && !(G.repel > 0) && Math.random() < 0.085) { INT.steps = 0; runScript(obraEncounter); }
 }
 function obraPress() {
   const [dx, dy] = DIRS[G.dir], x = G.x + dx, y = G.y + dy, n = intNpc(x, y), t = intTile(x, y);

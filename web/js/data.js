@@ -781,7 +781,12 @@ const ITEMS = {
   despertador: { name: 'Despertador de Gabinete', price: 250, tier: 3, cure: 'vista', desc: 'Cura PEDIDO DE VISTA. Toca o hino às cinco da manhã.' },
   desbloqueio: { name: 'Desbloqueio Judicial',   price: 300,  tier: 3, cure: 'congelado', desc: 'Cura BENS BLOQUEADOS. A liminar chega de moto.' },
   anistia:     { name: 'Anistia Ampla',          price: 1200, tier: 7, cure: true, desc: 'Cura qualquer estado. Ampla, geral e irrestrita.' },
-  atestado:    { name: 'Atestado Médico',        price: 800, tier: 6,  revive: true, desc: 'Reanima um aliado com metade da vida.' },
+  giroflex:    { name: 'Giroflex Ligado',        price: 350, tier: 2,  repel: 250, desc: 'Repelente: por 250 passos nenhum político aparece no mato nem nas obras. Capangas e agentes continuam lutando.' },
+  cartao:      { name: 'Cartão Corporativo',     price: 450, tier: 3,  pp: 10, desc: 'Recupera 10 PP de um golpe à sua escolha. Fatura sob sigilo.' },
+  fundo:       { name: 'Fundo Partidário',       price: 1600, tier: 9, pp: 10, all: true, desc: 'Recupera 10 PP de todos os golpes de um aliado.' },
+  fundao:      { name: 'Fundo Eleitoral',        price: 4000, tier: 16, pp: 999, all: true, desc: 'Recupera todo o PP de todos os golpes de um aliado.' },
+  atestado:    { name: 'Atestado Médico',        price: 800, tier: 6,  revive: 0.5, desc: 'Reanima um aliado nocauteado com 50% da vida.' },
+  alta:        { name: 'Alta Milagrosa',         price: 3500, tier: 14, revive: 1, desc: 'Reanima um aliado nocauteado com 100% da vida. Saiu da UTI direto para o palanque.' },
   plano:       { name: 'Plano de Saúde',         price: 3000, tier: 8, train: 0, desc: 'Treino: +10 em Vida.' },
   academia:    { name: 'Aula de Boxe',           price: 3000, tier: 8, train: 1, desc: 'Treino: +10 em Truculência (golpes físicos).' },
   colete:      { name: 'Curso de Couraça',       price: 3000, tier: 8, train: 2, desc: 'Treino: +10 em Couraça (resiste a golpes físicos).' },
@@ -793,7 +798,7 @@ const ITEMS = {
   emenda:      { name: 'Emenda Pix',             price: 0, up: true, desc: 'Cai na conta sem explicação: sobe um nível na hora.' },
 };
 // Ordem de chegada ao almoxarifado: "tier" é a posição da capital que libera o item (ver estrada.js).
-const SHOP = ['mandado', 'cafe', 'envelope', 'nota', 'habeas', 'despertador', 'desbloqueio', 'tornozeleira', 'cafeforte', 'atestado', 'anistia', 'plano', 'academia', 'colete', 'oratoria', 'consulta', 'corrida', 'preventiva', 'cafepalacio', 'supremo'];
+const SHOP = ['mandado', 'cafe', 'envelope', 'nota', 'habeas', 'giroflex', 'despertador', 'desbloqueio', 'cartao', 'tornozeleira', 'cafeforte', 'atestado', 'anistia', 'plano', 'academia', 'colete', 'oratoria', 'consulta', 'corrida', 'fundo', 'preventiva', 'alta', 'cafepalacio', 'fundao', 'supremo'];
 
 const BOSSES = {
   cabral: {

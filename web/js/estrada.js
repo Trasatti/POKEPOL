@@ -146,9 +146,9 @@ async function fieldFight(n, spotted) {
 // Cada jogo novo espalha os itens de um jeito: um por rota, mais algumas Emendas Pix (o item que sobe um nível).
 const EMENDAS = 6;
 const LOOT_TIERS = [
-  ['mandado', 'mandado', 'cafe', 'envelope', 'habeas'],
-  ['tornozeleira', 'tornozeleira', 'cafeforte', 'atestado', 'anistia', 'academia', 'oratoria', 'corrida'],
-  ['preventiva', 'preventiva', 'atestado', 'cafepalacio', 'plano', 'colete', 'consulta'],
+  ['mandado', 'mandado', 'cafe', 'envelope', 'habeas', 'giroflex', 'cartao'],
+  ['tornozeleira', 'tornozeleira', 'cafeforte', 'atestado', 'anistia', 'cartao', 'giroflex', 'fundo', 'academia', 'oratoria', 'corrida'],
+  ['preventiva', 'preventiva', 'atestado', 'alta', 'cafepalacio', 'fundo', 'fundao', 'plano', 'colete', 'consulta'],
 ];
 let hiddenItems = null, hiddenSeed = null;
 function reachableMap() {

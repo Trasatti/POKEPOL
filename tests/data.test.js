@@ -176,7 +176,7 @@ describe('iniciais, chefoes, itens', () => {
     for (const [k, it] of Object.entries(ITEMS)) {
       assert.ok(nonEmpty(it.name) && nonEmpty(it.desc), k);
       assert.ok(it.price > 0 || !SHOP.includes(k), `${k}: price`);
-      assert.ok(it.up || Number.isInteger(it.train) || it.ball || it.heal || it.cure || it.revive, `${k}: sem efeito`);
+      assert.ok(it.up || Number.isInteger(it.train) || it.ball || it.heal || it.cure || it.revive || it.pp || it.repel, `${k}: sem efeito`);
     }
   });
 });

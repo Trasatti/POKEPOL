@@ -152,6 +152,11 @@ kbd { display: inline-block; min-width: 1.6em; padding: .05em .35em; margin: 0 .
 .panel .row .grow2 .l2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .panel .row .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .panel .row .dim { color: #888; font-size: .8em; }
+.panel .row .item { white-space: normal; line-height: 1.2; }
+.panel .row .item .dim { color: #5a5a5a; }
+.itag { font-size: .72em; font-weight: 700; padding: 0 .4em; border-radius: .3em; background: #dfe6f4; color: #2c4a80; white-space: nowrap; }
+.itag.ok { background: #d5efd8; color: #17682b; }
+.itag.off { background: #e6e4de; color: #77736a; font-weight: 400; }
 .panel .foot { padding: .2em .6em; font-size: .72em; color: #555; border-top: 1px solid #ccc; background: #e4e4dc; }
 .detail { position: absolute; inset: 0; background: #f0f0e8; z-index: 6; display: flex; flex-direction: column; }
 .detail .body { flex: 1; display: flex; gap: .5em; padding: .4em .6em; overflow: hidden; }
