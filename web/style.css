@@ -114,9 +114,9 @@ kbd { display: inline-block; min-width: 1.6em; padding: .05em .35em; margin: 0 .
 .menu .dim, .move-info .dim { color: #5c5c5c; }
 .menu-yesno { right: 1.5%; bottom: 35%; min-width: 22%; }
 .menu-battle { right: 1.5%; bottom: 2%; width: 52%; font-size: max(.74em, var(--min)); height: 31%; grid-template-columns: 1fr 1fr; align-content: center; }
-.menu-moves { left: 1.5%; width: 55.5%; bottom: 2%; height: 31%; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; font-size: max(.82em, var(--min)); overflow: hidden; }
-.menu-moves .opt { white-space: normal; line-height: 1.05; overflow-wrap: anywhere; min-width: 0; }
-.menu-moves .opt .pp { display: block; font-size: max(.78em, var(--min)); line-height: 1.1; }
+.menu-moves { left: 1.5%; width: 55.5%; bottom: 2%; height: 31%; grid-template-columns: minmax(0, 1fr); gap: 0; align-content: center; font-size: max(.82em, var(--min)); overflow: hidden; }
+.menu-moves .opt { display: flex; align-items: baseline; justify-content: space-between; gap: .5em; white-space: normal; line-height: 1.1; min-width: 0; }
+.menu-moves .opt .pp { flex: none; font-size: max(.84em, var(--min)); }
 .move-info {
   position: absolute; right: 1.5%; bottom: 2%; width: 41%; height: 31%; font-size: max(.66em, var(--min)); padding: .4em .5em; z-index: 2;
   display: flex; flex-direction: column; justify-content: flex-start; gap: .06em; pointer-events: none; overflow: hidden; line-height: 1.17;
@@ -182,10 +182,9 @@ kbd { display: inline-block; min-width: 1.6em; padding: .05em .35em; margin: 0 .
 
 /* ---------- Batalha ---------- */
 .hud { position: absolute; padding: .2em .5em .3em; font-size: max(.78em, var(--min)); min-width: 44%; background: #f8f8e8; border-color: #4a4a3a; box-shadow: inset 0 0 0 .14em #c8c8a8; }
-.hud .top { display: flex; justify-content: space-between; gap: .5em; }
-.hud .rank { font-size: max(.72em, var(--min)); color: #556; min-height: 1em; display: flex; align-items: center; gap: .3em; }
-.hud .rank .rk { flex: 1; min-width: 0; line-height: 1.1; }
-.hud .rank .chip { flex: none; }
+.hud .top { display: flex; align-items: center; gap: .4em; line-height: 1.15; }
+.hud .top .hn { flex: 1; min-width: 0; font-weight: 800; }
+.hud .top .chip, .hud .top > span:last-child { flex: none; }
 /* status na luta e mapa */
 .bstat { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2em; }
 .bstat .bh { font-size: 1.12em; }
@@ -207,6 +206,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: .05em .35em; margin: 0 .
 .move-info .ef { font-size: max(.92em, var(--min)); }
 .move-info .ef .chip { font-size: max(.82em, var(--min)); }
 .move-info > * { flex: none; }
+.move-info .sel-tip { display: none; }
 .move-info .dim.ds { display: block; -webkit-line-clamp: none; overflow: visible; font-size: max(.8em, var(--min)); line-height: 1.15; }
 /* atributos */
 .bars { display: grid; grid-template-columns: 6.6em 1fr 4em; align-items: center; gap: .08em .5em; margin: .35em 0; }
@@ -243,7 +243,8 @@ kbd { display: inline-block; min-width: 1.6em; padding: .05em .35em; margin: 0 .
 .detail .classes .cl .wy { color: #555; }
 .detail .classes p { margin: .5em 0 0; }
 .hud .hpline { display: flex; align-items: center; gap: .3em; margin-top: .1em; }
-.hud .hpline span { font-size: max(.75em, var(--min)); color: #9a5a08; font-weight: 700; text-shadow: none; }
+.hud .hpline .chip { padding: 0 .25em; }
+.hud .hpline span:not(.chip) { font-size: max(.75em, var(--min)); color: #9a5a08; font-weight: 700; text-shadow: none; }
 .hud .num { text-align: right; font-size: max(.9em, var(--min)); }
 .hud .xp { height: .18em; background: #485048; margin-top: .15em; }
 .hud .xp > i { display: block; height: 100%; background: #48a8f8; transition: width .5s; }
@@ -301,8 +302,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: .05em .35em; margin: 0 .
   .menu-yesno { right: 19%; }
   .move-info .edge { display: none; }   /* a vantagem já aparece ao lado do nome do golpe */
   #hudP { top: 31.5%; }
-  .hud .rank:has(.stc) .lb { display: none; }
-  .detail .classes .cl { grid-template-columns: auto auto auto; justify-content: start; }
+    .detail .classes .cl { grid-template-columns: auto auto auto; justify-content: start; }
   .detail .classes .cl .wy { grid-column: 1 / -1; }
   .menu-right { right: 19%; }
   .panel .list { padding-left: 19%; padding-right: 19%; }
@@ -381,18 +381,23 @@ kbd { display: inline-block; min-width: 1.6em; padding: .05em .35em; margin: 0 .
   #dlg { height: 34cqw; padding: .5em .8em; }
   .menu-yesno { bottom: calc(34cqw + 4%); }
   .menu-right { max-width: 80%; }
-  #hudE { top: 1.6cqw; left: 1.6cqw; } #hudP { top: 30cqw; right: 1.6cqw; }
-  .hud, #hudP { font-size: max(.72em, var(--min)); min-width: 47%; max-width: 62%; }
-  #ui:has(.hud) #dlg, .menu-battle { top: 57.5cqw; bottom: 1.5cqw; height: auto; }
-  #ui:has(.menu-battle) #dlg { right: 58%; }
-  .menu-battle { width: 56%; font-size: max(.92em, var(--min)); }
-  .menu-moves { left: 1.5%; right: 1.5%; width: auto; top: 57.5cqw; bottom: auto; height: calc((var(--lh) - 59cqw) * .48); font-size: max(.88em, var(--min)); }
-  .menu-moves .opt .pp { display: inline-block; margin-left: .3em; }
-  .hud .rank:has(.stc) .lb { display: none; }
-  .move-info { left: 1.5%; right: 1.5%; width: auto; bottom: 1.5cqw; height: calc((var(--lh) - 59cqw) * .5); font-size: max(.72em, var(--min)); display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: .1em .8em; }
+  #hudE { top: 1.6cqw; left: 1.6cqw; } #hudP { top: auto; bottom: calc(var(--bx) + 5cqw); right: 1.6cqw; }
+  .hud, #hudP { font-size: max(.72em, var(--min)); width: 48%; min-width: 0; }
+  #ui { --bx: 30cqw; }   /* altura das caixas na luta; a cena ocupa o restante (battleLayout em game.js) */
+  #ui:has(.hud) #dlg, .menu-battle { top: auto; bottom: 1.2cqw; height: var(--bx); }
+  #ui:has(.menu-battle) #dlg { padding-right: 59%; }   /* o menu de ações sobrepõe a metade direita da fala */
+  .menu-battle { width: 57%; font-size: max(1.06em, var(--min)); gap: .35em .2em; }
+  /* golpes: lista vertical na faixa; classe e poder numa caixinha sobreposta à cena */
+  .menu-moves { left: 1.5%; right: 1.5%; width: auto; top: auto; bottom: 1.2cqw; height: var(--bx); font-size: max(1em, var(--min)); }
+  .menu-moves .opt { padding-top: .16em; padding-bottom: .16em; }
+    .move-info { left: 1.5%; right: auto; width: 48%; bottom: calc(var(--bx) + .6cqw); height: auto; min-height: 15cqw; font-size: max(.74em, var(--min)); }
+  .move-info:not(.full) .ds, .move-info:not(.full) .edge { display: none; }
+  .move-info .sel-tip { display: block; margin-top: auto; color: #1e3a78; font-weight: 800; }
+  .move-info.full { right: 1.5%; width: auto; max-height: 42cqw; padding: .5em .7em; font-size: max(.8em, var(--min)); z-index: 4; }
   .move-info .ds { grid-column: 1 / -1; }
   .lvcard { bottom: calc(34cqw + 4%); }
   .panel .row { padding-top: .3em; padding-bottom: .3em; }
+  .panel .row:has(.hpc) { min-height: 13cqw; } .panel .row:has(.hpc) img { width: 11cqw; height: 11cqw; }
   .detail .body { padding: .5em .6em; }
   .detail .pic .chip { font-size: max(.8em, var(--min)); }
   .detail .body:has(.states) { padding: .4em; }

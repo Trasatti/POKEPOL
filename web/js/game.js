@@ -160,7 +160,7 @@ window.addEventListener('blur', () => { for (const k in held) held[k] = false; }
   // atalhos do console portátil (só andando pelo mapa)
   for (const [id, open] of [['btnL', () => openBag()], ['btnR', () => openMap()], ['btnSel', () => openParty()]]) {
     const e = $('#' + id), up = () => e.classList.remove('on');
-    e.addEventListener('pointerdown', ev => { ev.preventDefault(); e.classList.add('on'); if (navigator.vibrate) navigator.vibrate(8); if (S.mode === 'world' && G && !handlers.length && !S.moving && !scriptRunning) runScript(async () => { await open(); }); });
+    e.addEventListener('pointerdown', ev => { ev.preventDefault(); e.classList.add('on'); if (navigator.vibrate) navigator.vibrate(8); const mi = id === 'btnSel' && $('.move-info'); if (mi) { mi.style.fontSize = ''; mi.classList.toggle('full'); $('.sel-tip', mi).textContent = mi.classList.contains('full') ? 'SELECT: fechar' : 'SELECT: detalhes'; fitBox(mi, 0.4); return; } if (S.mode === 'world' && G && !handlers.length && !S.moving && !scriptRunning) runScript(async () => { await open(); }); });
     e.addEventListener('pointerup', up); e.addEventListener('pointerleave', up); e.addEventListener('pointercancel', up);
   }
   document.addEventListener('contextmenu', e => e.preventDefault());
@@ -367,7 +367,7 @@ async function openParty() {
     const i = await listScreen('EQUIPE', G.party, partyRow, { hint: keyHint('opções', 'voltar') });
     if (i < 0) return;
     const m = G.party[i];
-    const c = await choose(['RESUMO', 'TORNAR LÍDER', 'VOLTAR'], { cls: 'menu-right' });
+    const c = await choose(['STATUS', 'TORNAR LÍDER', 'VOLTAR'], { cls: 'menu-right' });
     if (c === 0) await showDetail(monDetailHTML(POL[m.id], m));
     if (c === 1 && i > 0) { G.party.splice(i, 1); G.party.unshift(m); toast(`${monName(m)} agora lidera a equipe`); }
   }
@@ -502,7 +502,7 @@ function statsHTML() {
     <div class="body"><div class="txt attrs">${STATS.map((s, i) => `<div class="at"><b class="c${i}">${s.name}</b><span class="dim">${s.like}</span><span>${s.does}</span></div>`).join('')}
     <p>👊 <b>Físico:</b> Truculência de quem bate contra Couraça de quem leva. 📡 <b>À distância:</b> Influência contra Assessoria.</p>
     <p><b>Como melhorar:</b> subir de nível, evoluir, vencer lutas (treina o ponto forte do adversário) e usar os cursos do ALMOXARIFADO. Limite: ${TRAIN_MAX} por atributo e ${TRAIN_TOTAL} no total.</p>
-    <p><b>Temperamento:</b> cada exemplar capturado é diferente: ▲ 10% a mais e ▼ 10% a menos.</p></div></div><div class="foot">Veja os números em EQUIPE › RESUMO.</div>`;
+    <p><b>Temperamento:</b> cada exemplar capturado é diferente: ▲ 10% a mais e ▼ 10% a menos.</p></div></div><div class="foot">Veja os números em EQUIPE › STATUS.</div>`;
 }
 // Quadro dos estados: o que fazem, o equivalente no Pokémon e o item que cura.
 function statusHTML() {
@@ -966,9 +966,9 @@ function statusChip(m) {
 function hudHTML(m, side) {
   const st = stats(m), f = Math.max(0, m.hp / st.hp);
   const xpNow = m.xp - m.lvl ** 3, xpNeed = (m.lvl + 1) ** 3 - m.lvl ** 3;
-  return `<div class="top"><span>${monName(m)}${G.caught[m.id] && side === 'e' ? ' 🔒' : ''}</span><span>Nv${lvTxt(m.lvl)}</span></div>
-    <div class="rank"><span class="rk">${rankName(m)}</span> ${statusChip(m)} ${typeChips(POL[m.id].types)}</div>
-    <div class="hpline"><span>HP</span><div class="hpbar ${hpClass(f)}"><i style="width:${f * 100}%"></i></div></div>
+  const t = TYPES[POL[m.id].types[0]];   // painel enxuto: nome, nível, classe e vida; o restante fica em EQUIPE › STATUS
+  return `<div class="top"><span class="hn">${monName(m)}${G.caught[m.id] && side === 'e' ? ' 🔒' : ''}</span>${statusChip(m)}<span>Nv${lvTxt(m.lvl)}</span></div>
+    <div class="hpline"><span class="chip" style="background:${t.color}">${t.icon}</span><span>HP</span><div class="hpbar ${hpClass(f)}"><i style="width:${f * 100}%"></i></div></div>
     ${side === 'p' ? `<div class="num">${Math.max(0, m.hp)}/${st.hp}</div><div class="xp"><i style="width:${Math.min(100, xpNow / xpNeed * 100)}%"></i></div>` : ''}`;
 }
 function updateHud() {
@@ -1003,32 +1003,39 @@ function anim(ms, fn) {
   });
 }
 
+// Medidas da cena de luta. Em pé, ela ocupa toda a altura acima da faixa de menus (30% da largura; ver --bx em style.css).
+function battleLayout() {
+  if (!portraitMQ.matches) return { H: SH, e: { x: 320, y: 4, s: 96, by: 102 }, p: { x: 44, y: 40, s: 144, by: 180 }, k: 1, by: y => y };
+  const H = Math.max(SH, cv.height / VIEW.k - SW * 0.33), es = Math.min(150, H * 0.42), ps = Math.min(216, H * 0.6), eb = 20 + es, pb = H - 16;
+  return { H, e: { x: 368 - es / 2, y: eb - es * 1.02, s: es, by: eb }, p: { x: 124 - ps / 2, y: pb - ps * 0.97, s: ps, by: pb }, k: es / 96, by: y => pb - 12 - (190 - y) * (pb - 12 - eb + es * 0.1) / 94 };
+}
 function drawBattle() {
+  const L = battleLayout(), SH = L.H;
   const g = ctx.createLinearGradient(0, 0, 0, SH), th = B && (INT && INT.theme ? INT_THEME[INT.theme] : B.bo && B.bo.cls ? INT_THEME[B.bo.cls] : INT && INT.obra ? INT_THEME.OBRA : INT && INT.tower ? INT_THEME.TORRE : null);   // luta em ginásio: salão com as cores da classe
   if (th) { g.addColorStop(0, th.wall); g.addColorStop(0.3, th.wall); g.addColorStop(0.31, th.trim); g.addColorStop(0.35, th.trim); g.addColorStop(0.36, th.floor[0]); g.addColorStop(1, th.floor[1]); }
   else { g.addColorStop(0, '#f8f8e0'); g.addColorStop(0.55, '#d8f0c0'); g.addColorStop(1, '#a8d890'); }
   ctx.fillStyle = g; ctx.fillRect(0, 0, SW, SH);
   ctx.fillStyle = th ? th.carpet : '#c8e0a0';
-  ctx.beginPath(); ctx.ellipse(368, 102, 76, 15, 0, 0, 7); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(116, 180, 96, 18, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(368, L.e.by, 76 * L.k, 15 * L.k, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(116, L.p.by, 96 * L.p.s / 144, 18, 0, 0, 7); ctx.fill();
   ctx.fillStyle = th ? 'rgba(0,0,0,.22)' : '#98c078';
-  ctx.beginPath(); ctx.ellipse(368, 104, 66, 9, 0, 0, Math.PI); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(116, 182, 84, 12, 0, 0, Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(368, L.e.by + 2, 66 * L.k, 9 * L.k, 0, 0, Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(116, L.p.by + 2, 84 * L.p.s / 144, 12, 0, 0, Math.PI); ctx.fill();
   if (!B) return;
   const e = B.team[B.ei], p = G.party[B.pi];
   const A = B.anim;
-  if (B.trainer) { const im = personSprite(B.trainer.look, 'down', 0), h = 100; ctx.drawImage(im, 368 - h * im.width / im.height / 2 + B.trainer.dx, 106 - h, h * im.width / im.height, h); }
+  if (B.trainer) { const im = personSprite(B.trainer.look, 'down', 0), h = 100 * L.k; ctx.drawImage(im, 368 - h * im.width / im.height / 2 + B.trainer.dx, L.e.by + 4 - h, h * im.width / im.height, h); }
   if (A.e.vis) {
     ctx.globalAlpha = A.e.alpha;
-    drawPol(POL[e.id], false, 320 + A.e.dx, 4 + A.e.dy, 96);
+    drawPol(POL[e.id], false, L.e.x + A.e.dx, L.e.y + A.e.dy, L.e.s);
     ctx.globalAlpha = 1;
   }
   if (A.p.vis) {
     ctx.globalAlpha = A.p.alpha;
-    drawPol(POL[p.id], true, 44 + A.p.dx, 40 + A.p.dy, 144);
+    drawPol(POL[p.id], true, L.p.x + A.p.dx, L.p.y + A.p.dy, L.p.s);
     ctx.globalAlpha = 1;
   }
-  if (A.ball) ctx.drawImage(MANDADO(), A.ball.x, A.ball.y, 24, 24);
+  if (A.ball) ctx.drawImage(MANDADO(), A.ball.x, L.by(A.ball.y), 24 * L.k, 24 * L.k);
   if (A.flash) { ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(0, 0, SW, SH); }
 }
 
@@ -1254,22 +1261,20 @@ async function chooseAction() {
     const me = G.party[B.pi];
     if (me.hp <= stats(me).hp * 0.2) { sfx(150, 0.09, 'sine', 0.12); setTimeout(() => sfx(120, 0.12, 'sine', 0.12), 150); }   // coração acelerado
     say(`O que ${monName(me)} vai fazer?`, { wait: false });
-    const pr = choose(['LUTAR', 'MOCHILA', 'EQUIPE', 'STATUS', 'FUGIR'], { cls: 'menu-battle', cols: 2, cancel: false, start: B.lastAct || 0 });
+    const pr = choose(['LUTAR', 'EQUIPE', 'MOCHILA', 'FUGIR'], { cls: 'menu-battle', cols: 2, cancel: false, start: B.lastAct || 0 });
     const dd = $('#dlg'); if (dd) fitBox(dd, 0.5);
     const i = await pr;
     B.lastAct = i;
     if (i === 0) {
       const mv = await chooseMove(me);
       if (mv) return { type: 'move', move: mv };
-    } else if (i === 1) {
+    } else if (i === 2) {
       const r = await openBag(true);
       if (r && r.ball) return { type: 'item', ball: r.ball };
       if (r && r.used) return { type: 'item', used: r.used, mon: r.mon };
-    } else if (i === 2) {
+    } else if (i === 1) {
       const idx = await choosePartyInBattle(true);
       if (idx != null && idx >= 0 && idx !== B.pi) return { type: 'switch', index: idx };
-    } else if (i === 3) {
-      closeDlg(); await showDetail(battleStatusHTML());
     } else return { type: 'run' };
   }
 }
@@ -1299,10 +1304,10 @@ async function chooseMove(me) {
     const tag = mult === 1 ? '' : `<span class="edge ${mult > 1 ? 'up' : 'down'}">${mult > 1 ? '▲ Vantagem' : '▼ Desvantagem'} (dano ×${String(mult).replace('.', ',')})</span>`;
     info.style.fontSize = '';
     info.innerHTML = `<span><span class="chip" style="background:${TYPES[mv.type].color}">${TYPES[mv.type].label}</span> ${CAT_LABEL[moveCat(mv)]}</span>
-      <span>${mv.pow ? 'Poder ' + mv.pow : '—'} · Precisão ${mv.acc || '—'}</span>${tag}${effLabel(mv) ? `<span class="ef">${effLabel(mv)}</span>` : ''}${mv.desc ? `<span class="dim ds">${effLabel(mv) ? mv.desc.split(/[;:] ?(?=pode|sobe|baixa|reduz|deixa|aumenta|faz)/)[0].replace(/[.;]*$/, '.') : mv.desc}</span>` : ''}`;
+      <span>${mv.pow ? 'Poder ' + mv.pow : '—'} · Precisão ${mv.acc || '—'}</span>${tag}${effLabel(mv) ? `<span class="ef">${effLabel(mv)}</span>` : ''}${mv.desc ? `<span class="dim ds">${effLabel(mv) ? mv.desc.split(/[;:] ?(?=pode|sobe|baixa|reduz|deixa|aumenta|faz)/)[0].replace(/[.;]*$/, '.') : mv.desc}</span>` : ''}<span class="sel-tip">SELECT: ${info.classList.contains('full') ? 'fechar' : 'detalhes'}</span>`;
     fitBox(info, 0.4);
   };
-  const pr = choose(opts, { cls: 'menu-moves', cols: 2, onMove: show, start: 0 });
+  const pr = choose(opts, { cls: 'menu-moves', onMove: show, start: 0 });
   ui.appendChild(info);   // depois do menu, para ficar por cima
   fitBox(info, 0.4);       // o primeiro show() roda antes de a caixa estar na tela
   const mm = ui.querySelector('.menu-moves');
@@ -1317,9 +1322,12 @@ async function choosePartyInBattle(cancel) {
   for (;;) {
     const i = await listScreen(cancel ? 'EQUIPE' : 'Escolha o próximo aliado', G.party, partyRow, { start: Math.max(0, G.party.findIndex((m, k) => m.hp > 0 && k !== B.pi)) });
     if (i < 0) { if (cancel) return null; continue; }
-    const c = await choose(['COLOCAR EM CAMPO', 'RESUMO', 'VOLTAR'], { cls: 'menu-right' });
-    if (c === 1) { await showDetail(monDetailHTML(POL[G.party[i].id], G.party[i])); continue; }
-    if (c !== 0) continue;
+    // quem está em campo mostra o status da luta (com ▲▼ e o adversário); os demais, a própria ficha
+    const on = i === B.pi, op = on ? ['STATUS', 'VOLTAR'] : ['COLOCAR EM CAMPO', 'STATUS', 'VOLTAR'];
+    say(`${monName(G.party[i])}: o que fazer?`, { wait: false });
+    const c = op[await choose(op, { cls: 'menu-right' })];
+    if (c === 'STATUS') { await showDetail(on && G.party[i].hp > 0 ? battleStatusHTML() : monDetailHTML(POL[G.party[i].id], G.party[i])); continue; }
+    if (c !== 'COLOCAR EM CAMPO') continue;
     if (G.party[i].hp <= 0) { toast('Esse está fora de combate!'); continue; }
     if (i === B.pi) { toast('Já está em campo!'); continue; }
     return i;
@@ -1739,7 +1747,7 @@ function frame(now = 0) {
   else if (S.mode === 'cutscene') drawCutscene();
   else if (S.mode === 'elevador') drawElevator();
   else if (S.mode === 'title') drawTitle();
-  else if (S.mode === 'intro') { ctx.fillStyle = '#1e3a78'; ctx.fillRect(0, 0, SW, SH); ctx.fillStyle = '#2c4e9a'; ctx.beginPath(); ctx.ellipse(SW / 2, 172, 110, 18, 0, 0, 7); ctx.fill(); drawPol(MENTOR, false, SW / 2 - 80, 10, 160); }
+  else if (S.mode === 'intro') { if (portraitMQ.matches) ctx.setTransform(VIEW.k * 1.5, 0, 0, VIEW.k * 1.5, -SW * VIEW.k * 0.25, 0); ctx.fillStyle = '#1e3a78'; ctx.fillRect(0, 0, SW, SH * 2); ctx.fillStyle = '#2c4e9a'; ctx.beginPath(); ctx.ellipse(SW / 2, 172, 110, 18, 0, 0, 7); ctx.fill(); drawPol(MENTOR, false, SW / 2 - 80, 10, 160); }
   if (S.sick && performance.now() - S.sick < 160) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(138,58,154,.22)'; ctx.fillRect(0, 0, cv.width, cv.height); }
   if (S.iris != null) drawIris();
   requestAnimationFrame(frame);

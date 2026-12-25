@@ -36,3 +36,5 @@
 - Sem reticências nem linhas ocultas em nomes, cargos e descrições de golpes. Contraste mínimo de 4,5:1 em textos e etiquetas (cores de `TYPES` e `STATUS_INFO` escurecidas).
 - Ícones PNG do aplicativo (build 20261229f): `tools/icones.py` gera 180 (iPhone, opaco), 192, 512 e 512 maskable; manifesto, `sw.js` (cache v3) e arquivo único atualizados.
 - Conferido por auditoria automática (332 políticos, todos os golpes, falas e menus) em emulação; falta validar em aparelho físico.
+- Luta redesenhada a pedido do usuário, com referência nos jogos clássicos (build 20261229g): cena estendida (`battleLayout()` em `game.js`) e uma única faixa fixa de menus (`--bx`, 30% da largura). Ações em 2x2 (LUTAR, EQUIPE, MOCHILA, FUGIR); golpes em lista vertical; classe e poder em caixinha sobreposta, com a descrição completa em SELECT; painéis só com nome, nível, classe e vida.
+- STATUS saiu do menu de luta e foi para EQUIPE: quem está em campo abre o status da luta; os demais, a própria ficha.
