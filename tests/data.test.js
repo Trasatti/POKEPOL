@@ -176,7 +176,7 @@ describe('iniciais, chefoes, itens', () => {
     for (const [k, it] of Object.entries(ITEMS)) {
       assert.ok(nonEmpty(it.name) && nonEmpty(it.desc), k);
       assert.ok(it.price > 0, `${k}: price`);
-      assert.ok(it.ball || it.heal || it.cure || it.revive, `${k}: sem efeito`);
+      assert.ok(Number.isInteger(it.train) || it.ball || it.heal || it.cure || it.revive, `${k}: sem efeito`);
     }
   });
 });
@@ -193,7 +193,7 @@ describe('gyms.json', () => {
       assert.ok(g.boss && nonEmpty(g.boss.name), `${id}: boss`);
       assert.ok(Array.isArray(g.trainers) && g.trainers.length >= 1, `${id}: trainers`);
       for (const t of g.trainers) assert.ok(nonEmpty(t.name), `${id}: trainer sem nome`);
-      for (const t of g.typeFocus || []) assert.ok(TYPES[t], `${id}: typeFocus ${t}`);
+      assert.ok(TYPES[g.classe] && TYPES[g.classe].beats, `${id}: classe ${g.classe}`);
     }
   });
 });

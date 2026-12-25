@@ -777,8 +777,14 @@ const ITEMS = {
   cafeforte:   { name: 'Café Extraforte',        price: 500,  heal: 80,  desc: 'Recupera 80 de vida.' },
   habeas:      { name: 'Habeas Corpus',          price: 300,  cure: true, desc: 'Livra um aliado de INVESTIGADO, PRESO ou PEDIDO DE VISTA.' },
   atestado:    { name: 'Atestado Médico',        price: 800,  revive: true, desc: 'Reanima um aliado com metade da vida.' },
+  plano:       { name: 'Plano de Saúde',         price: 3000, train: 0, desc: 'Treino: +10 em Vida.' },
+  academia:    { name: 'Aula de Boxe',           price: 3000, train: 1, desc: 'Treino: +10 em Truculência (golpes físicos).' },
+  colete:      { name: 'Curso de Couraça',       price: 3000, train: 2, desc: 'Treino: +10 em Couraça (resiste a golpes físicos).' },
+  oratoria:    { name: 'Curso de Oratória',      price: 3000, train: 3, desc: 'Treino: +10 em Influência (golpes à distância).' },
+  consulta:    { name: 'Consulta Jurídica',      price: 3000, train: 4, desc: 'Treino: +10 em Assessoria (resiste à distância).' },
+  corrida:     { name: 'Treino de Fuga',         price: 3000, train: 5, desc: 'Treino: +10 em Agilidade (age primeiro).' },
 };
-const SHOP = ['mandado', 'tornozeleira', 'preventiva', 'cafe', 'cafeforte', 'habeas', 'atestado'];
+const SHOP = ['mandado', 'tornozeleira', 'preventiva', 'cafe', 'cafeforte', 'habeas', 'atestado', 'plano', 'academia', 'colete', 'oratoria', 'consulta', 'corrida'];
 
 const BOSSES = {
   cabral: {

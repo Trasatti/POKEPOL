@@ -53,7 +53,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Muda de instância e ganha tempo: sobe a Defesa."
+   "desc": "Muda de instância e ganha tempo: sobe a Couraça."
   },
   "recurso": {
    "name": "Recurso Protelatório",
@@ -65,7 +65,7 @@
    "eff": "atkdown",
    "chance": 100,
    "prio": 0,
-   "desc": "Atrasa o processo e reduz o Ataque do alvo."
+   "desc": "Atrasa o processo e reduz a Truculência do alvo."
   },
   "cortina": {
    "name": "Cortina de Fumaça",
@@ -77,7 +77,7 @@
    "eff": "defdown",
    "chance": 100,
    "prio": 0,
-   "desc": "Confunde a investigação e reduz a Defesa do alvo."
+   "desc": "Confunde a investigação e reduz a Couraça do alvo."
   },
   "saidinha": {
    "name": "Saidinha",
@@ -161,7 +161,7 @@
    "eff": "atkdown",
    "chance": 30,
    "prio": 0,
-   "desc": "Frase gravada por Joesley Batista no caso Temer; pode reduzir o Ataque do alvo."
+   "desc": "Frase gravada por Joesley Batista no caso Temer; pode reduzir a Truculência do alvo."
   },
   "guardanapo": {
    "name": "Farra dos Guardanapos",
@@ -173,12 +173,12 @@
    "eff": "atkup",
    "chance": 30,
    "prio": 0,
-   "desc": "Festa em Paris com guardanapos na cabeça; pode subir o Ataque de quem usa."
+   "desc": "Festa em Paris com guardanapos na cabeça; pode subir a Truculência de quem usa."
   },
   "joias": {
    "name": "Joias Sauditas",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 62,
    "acc": 95,
    "pp": 20,
@@ -221,7 +221,7 @@
    "eff": "speup",
    "chance": 30,
    "prio": 0,
-   "desc": "Corre com a mala pela rua; pode subir a Velocidade."
+   "desc": "Corre com a mala pela rua; pode subir a Agilidade."
   },
   "sig_witzel": {
    "name": "Hospital de Campanha",
@@ -274,7 +274,7 @@
   "sig_maranhaozito": {
    "name": "Pedágio da Emenda",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 88,
    "acc": 85,
    "pp": 10,
@@ -329,7 +329,7 @@
    "eff": "defdown",
    "chance": 30,
    "prio": 0,
-   "desc": "Atrasa repasses para maquiar as contas; pode reduzir a Defesa."
+   "desc": "Atrasa repasses para maquiar as contas; pode reduzir a Couraça."
   },
   "chocolate": {
    "name": "Chocolate Lavado",
@@ -382,7 +382,7 @@
   "sig_sacostenes": {
    "name": "Saco Preto de R$ 430 mil",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 88,
    "acc": 85,
    "pp": 10,
@@ -437,7 +437,7 @@
    "eff": "atkdown",
    "chance": 30,
    "prio": 0,
-   "desc": "Grava a conversa escondido; pode reduzir o Ataque."
+   "desc": "Grava a conversa escondido; pode reduzir a Truculência."
   },
   "grampo": {
    "name": "Grampo",
@@ -478,7 +478,7 @@
   "sig_vazacellar": {
    "name": "Vazamento Unha e Carne",
    "type": "PODER",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 88,
    "acc": 85,
    "pp": 10,
@@ -497,7 +497,7 @@
    "eff": "defdown",
    "chance": 30,
    "prio": 0,
-   "desc": "PF indiciou Mauro Cid por falsificação de cartão de vacina; pode reduzir a Defesa."
+   "desc": "PF indiciou Mauro Cid por falsificação de cartão de vacina; pode reduzir a Couraça."
   },
   "acampamento": {
    "name": "Acampamento no QG",
@@ -509,7 +509,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Fica na frente do quartel até a Defesa subir."
+   "desc": "Fica na frente do quartel até a defesa subir."
   },
   "motociata": {
    "name": "Motociata",
@@ -617,7 +617,7 @@
    "eff": "defdown",
    "chance": 30,
    "prio": 0,
-   "desc": "Transmissão que não acaba nunca; pode reduzir a Defesa."
+   "desc": "Transmissão que não acaba nunca; pode reduzir a Couraça."
   },
   "disparo": {
    "name": "Disparo em Massa",
@@ -713,7 +713,7 @@
    "eff": "atkdown",
    "chance": 100,
    "prio": 0,
-   "desc": "Usa o regimento para travar o adversário e baixar o Ataque."
+   "desc": "Usa o regimento para travar o adversário e baixar a Truculência."
   },
   "sangria": {
    "name": "Estancar a Sangria",
@@ -953,7 +953,7 @@
    "eff": "speup",
    "chance": 30,
    "prio": 0,
-   "desc": "Rompe a tornozeleira e corre; pode subir a Velocidade."
+   "desc": "Rompe a tornozeleira e corre; pode subir a Agilidade."
   },
   "tarifaco": {
    "name": "Tarifaço",
@@ -982,7 +982,7 @@
   "del_fuga": {
    "name": "Plano de Fuga do Cerveró",
    "type": "PROPINA",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 50,
    "acc": 100,
    "pp": 25,
@@ -1006,7 +1006,7 @@
   "del_preso": {
    "name": "Prisão no Mandato",
    "type": "PROPINA",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 68,
    "acc": 95,
    "pp": 15,
@@ -1126,7 +1126,7 @@
   "gar_radio": {
    "name": "Programa de Rádio",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -1186,7 +1186,7 @@
   "gar_votos": {
    "name": "Condenação por Compra de Votos",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 86,
    "acc": 85,
    "pp": 10,
@@ -1306,7 +1306,7 @@
   "pez_miranda": {
    "name": "Delação do Carlos Miranda",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 78,
    "acc": 90,
    "pp": 10,
@@ -1354,7 +1354,7 @@
   "wit_os": {
    "name": "Organização Social",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 52,
    "acc": 100,
    "pp": 25,
@@ -1366,7 +1366,7 @@
   "wit_edmar": {
    "name": "Delação de Edmar Santos",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 68,
    "acc": 95,
    "pp": 15,
@@ -1546,7 +1546,7 @@
   "aze_sociedade": {
    "name": "Empréstimos Fictícios",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -1570,7 +1570,7 @@
   "aze_stf": {
    "name": "Condenação no STF",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 76,
    "acc": 90,
    "pp": 10,
@@ -1594,7 +1594,7 @@
   "mal_joesley": {
    "name": "Conversa com Joesley",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -1654,7 +1654,7 @@
   "mal_jbs": {
    "name": "Delação da JBS",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 84,
    "acc": 85,
    "pp": 10,
@@ -1762,7 +1762,7 @@
   "boi_akuanduba": {
    "name": "Operação Akuanduba",
    "type": "PODER",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -1930,7 +1930,7 @@
   "gra_condena": {
    "name": "Condenação do Mensalão",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 68,
    "acc": 95,
    "pp": 15,
@@ -1954,7 +1954,7 @@
   "val_dinheiro": {
    "name": "Dinheiro do Mensalão",
    "type": "PROPINA",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 45,
    "acc": 100,
    "pp": 30,
@@ -1990,7 +1990,7 @@
   "val_papuda": {
    "name": "Cadeia da Papuda",
    "type": "PROPINA",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 68,
    "acc": 95,
    "pp": 15,
@@ -2062,7 +2062,7 @@
   "men_condena": {
    "name": "Condenação a 10 Anos",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 68,
    "acc": 95,
    "pp": 15,
@@ -2158,7 +2158,7 @@
   "cab_400": {
    "name": "Condenado a 400 Anos",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 88,
    "acc": 85,
    "pp": 10,
@@ -2194,7 +2194,7 @@
   "tar_lobby": {
    "name": "Lobby na Casa Branca",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 58,
    "acc": 95,
    "pp": 20,
@@ -2218,7 +2218,7 @@
   "tar_coacao": {
    "name": "Denúncia por Coação",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 76,
    "acc": 90,
    "pp": 10,
@@ -2422,7 +2422,7 @@
   "gen_reuniao": {
    "name": "Reunião na Casa do General",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 68,
    "acc": 95,
    "pp": 15,
@@ -2542,7 +2542,7 @@
   "ren_notas": {
    "name": "Notas do Gado",
    "type": "PROPINA",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 50,
    "acc": 100,
    "pp": 25,
@@ -2602,7 +2602,7 @@
   "lir_trator": {
    "name": "Tratoraço",
    "type": "DESVIO",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 45,
    "acc": 100,
    "pp": 30,
@@ -2770,7 +2770,7 @@
   "tem_gravacao": {
    "name": "Gravação de Joesley",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -2782,7 +2782,7 @@
   "tem_denuncias": {
    "name": "Denúncias Barradas",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 78,
    "acc": 90,
    "pp": 10,
@@ -2830,7 +2830,7 @@
   "gre_conversa": {
    "name": "Conversa com Joesley",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 52,
    "acc": 100,
    "pp": 25,
@@ -2866,7 +2866,7 @@
   "gre_denuncia": {
    "name": "Denúncia por Corrupção",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 86,
    "acc": 85,
    "pp": 10,
@@ -2926,7 +2926,7 @@
   "mfu_domic": {
    "name": "Prisão Domiciliar",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 76,
    "acc": 90,
    "pp": 10,
@@ -2950,7 +2950,7 @@
   "col_elba": {
    "name": "Fiat Elba",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -3022,7 +3022,7 @@
   "col_preso": {
    "name": "Prisão em Maceió",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -3130,7 +3130,7 @@
   "gol_embaixadores": {
    "name": "Reunião com Embaixadores",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 66,
    "acc": 95,
    "pp": 15,
@@ -3154,7 +3154,7 @@
   "sac_carro": {
    "name": "Aluguel de Carro",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 45,
    "acc": 100,
    "pp": 30,
@@ -3238,7 +3238,7 @@
   "jor_fantasma": {
    "name": "Veículos Fantasma",
    "type": "DESVIO",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 58,
    "acc": 95,
    "pp": 20,
@@ -3250,7 +3250,7 @@
   "jor_busca": {
    "name": "Busca e Apreensão",
    "type": "DESVIO",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 76,
    "acc": 90,
    "pp": 10,
@@ -3430,7 +3430,7 @@
   "cep_massa": {
    "name": "Contratação em Massa",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -3454,7 +3454,7 @@
   "cep_abuso": {
    "name": "Abuso de Poder Político",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 88,
    "acc": 85,
    "pp": 10,
@@ -3502,7 +3502,7 @@
   "baz_zargun": {
    "name": "Operação Zargun",
    "type": "PODER",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 58,
    "acc": 95,
    "pp": 20,
@@ -3538,7 +3538,7 @@
   "val_curso": {
    "name": "Curso de Tiro",
    "type": "PODER",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -3658,7 +3658,7 @@
   "lim_pgr": {
    "name": "Denúncia da PGR",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 68,
    "acc": 95,
    "pp": 15,
@@ -3706,7 +3706,7 @@
   "cir_acoes": {
    "name": "Ações com Desconto",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 52,
    "acc": 100,
    "pp": 25,
@@ -3730,7 +3730,7 @@
   "cir_zero": {
    "name": "Compliance Zero",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 68,
    "acc": 95,
    "pp": 15,
@@ -3766,7 +3766,7 @@
   "mar_ribamar": {
    "name": "Emenda para Ribamar",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 45,
    "acc": 100,
    "pp": 30,
@@ -3946,7 +3946,7 @@
   "jrn_lavagem": {
    "name": "Lavagem de Dinheiro",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 76,
    "acc": 90,
    "pp": 10,
@@ -3982,7 +3982,7 @@
   "cid_rolex": {
    "name": "Venda do Rolex",
    "type": "PODER",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 68,
    "acc": 95,
    "pp": 15,
@@ -4049,7 +4049,7 @@
    "eff": "atkdown",
    "chance": 100,
    "prio": 0,
-   "desc": "Tarifa de pedágio abusiva; pode baixar o Ataque do alvo."
+   "desc": "Tarifa de pedágio abusiva; pode baixar a Truculência do alvo."
   },
   "betopedagio_5": {
    "name": "Denúncia dos Dez",
@@ -4133,7 +4133,7 @@
    "eff": "speup",
    "chance": 100,
    "prio": 0,
-   "desc": "Larga a toga e corre para a política: sobe a Velocidade."
+   "desc": "Larga a toga e corre para a política: sobe a Agilidade."
   },
   "deltanpoint_5": {
    "name": "Live do Moralismo",
@@ -4289,7 +4289,7 @@
    "eff": "spddown",
    "chance": 100,
    "prio": 0,
-   "desc": "Admite o erro e o alvo baixa a guarda: reduz a Defesa Especial."
+   "desc": "Admite o erro e o alvo baixa a guarda: reduz a Assessoria."
   },
   "onyxcaixa_4": {
    "name": "Inquérito Arquivado",
@@ -4301,7 +4301,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Fux arquivou o caso da Odebrecht em 2018: sobe a Defesa."
+   "desc": "Fux arquivou o caso da Odebrecht em 2018: sobe a Couraça."
   },
   "onyxcaixa_5": {
    "name": "Acordo de Não Persecução",
@@ -4397,7 +4397,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "A pasta protege o titular: sobe a Defesa."
+   "desc": "A pasta protege o titular: sobe a Couraça."
   },
   "laranjalvaro_6": {
    "name": "Indiciado pela PF",
@@ -4450,7 +4450,7 @@
   "pimentacronimo_3": {
    "name": "Operação Acrônimo",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 50,
    "acc": 100,
    "pp": 25,
@@ -4481,7 +4481,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "A Justiça rejeitou denúncia baseada na delação da JBS: sobe a Defesa."
+   "desc": "A Justiça rejeitou denúncia baseada na delação da JBS: sobe a Couraça."
   },
   "pimentacronimo_6": {
    "name": "Denúncia da PGR",
@@ -4541,7 +4541,7 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Foi solta com tornozeleira: baixa a Velocidade do alvo."
+   "desc": "Foi solta com tornozeleira: baixa a Agilidade do alvo."
   },
   "rosinhadagua_4": {
    "name": "Concussão Suspeita",
@@ -4558,7 +4558,7 @@
   "rosinhadagua_5": {
    "name": "Cassada em Campos",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -4606,7 +4606,7 @@
   "reisfuzil_2": {
    "name": "Terreno na Reserva",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 45,
    "acc": 100,
    "pp": 25,
@@ -4625,7 +4625,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Amortece o golpe do adversário: sobe a Defesa."
+   "desc": "Amortece o golpe do adversário: sobe a Couraça."
   },
   "reisfuzil_4": {
    "name": "Crime Ambiental",
@@ -4666,7 +4666,7 @@
   "reisfuzil_7": {
    "name": "Busca de 2024",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -4714,7 +4714,7 @@
   "thjoiascv_4": {
    "name": "Operação Zargun",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -4750,7 +4750,7 @@
   "thjoiascv_7": {
    "name": "Preso na Zargun",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -4793,7 +4793,7 @@
    "eff": "spaup",
    "chance": 100,
    "prio": 0,
-   "desc": "Discurso motivacional: sobe o Ataque Especial."
+   "desc": "Discurso motivacional: sobe a Influência."
   },
   "marcalaudo_4": {
    "name": "Cursos de Prosperidade",
@@ -4906,7 +4906,7 @@
   "gabinetino_6": {
    "name": "Tráfico de Influência",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -4961,12 +4961,12 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Fila que não anda: baixa a Velocidade do alvo."
+   "desc": "Fila que não anda: baixa a Agilidade do alvo."
   },
   "yedetran_4": {
    "name": "Improbidade Administrativa",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -4978,7 +4978,7 @@
   "yedetran_5": {
    "name": "Direitos Políticos",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -5069,7 +5069,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "O STF anulou por incompetência do juízo: sobe a Defesa."
+   "desc": "O STF anulou por incompetência do juízo: sobe a Couraça."
   },
   "angorafranco_6": {
    "name": "Absolvição em 2025",
@@ -5134,7 +5134,7 @@
   "canellafuzil_4": {
    "name": "Unha e Carne",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -5158,7 +5158,7 @@
   "canellafuzil_6": {
    "name": "Preso em Flagrante",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -5213,7 +5213,7 @@
    "eff": "spddown",
    "chance": 100,
    "prio": 0,
-   "desc": "Julgamento do STF em 29/05/2018: reduz a Defesa Especial."
+   "desc": "Julgamento do STF em 29/05/2018: reduz a Assessoria."
   },
   "meurelava_4": {
    "name": "Propina do Petrolão",
@@ -5254,7 +5254,7 @@
   "meurelava_7": {
    "name": "Preso em 2019",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -5297,7 +5297,7 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Cerimônia lenta e pesada: baixa a Velocidade do alvo."
+   "desc": "Cerimônia lenta e pesada: baixa a Agilidade do alvo."
   },
   "salvarotumulo_4": {
    "name": "Motivação Política",
@@ -5309,12 +5309,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Alega perseguição política: sobe a Defesa."
+   "desc": "Alega perseguição política: sobe a Couraça."
   },
   "salvarotumulo_5": {
    "name": "Organização Criminosa",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -5381,7 +5381,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Operação cujo nome vira escudo: sobe a Defesa."
+   "desc": "Operação cujo nome vira escudo: sobe a Couraça."
   },
   "ruyveu_4": {
    "name": "Preso em Abril",
@@ -5398,7 +5398,7 @@
   "ruyveu_5": {
    "name": "Desvio de Verbas",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -5465,12 +5465,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Se esconde atrás do véu: sobe a Defesa."
+   "desc": "Se esconde atrás do véu: sobe a Couraça."
   },
   "raquelveu_4": {
    "name": "Assessoria Fala Depois",
    "type": "NORMAL",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -5549,12 +5549,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Boia que segura o dano: sobe a Defesa."
+   "desc": "Boia que segura o dano: sobe a Couraça."
   },
   "caumolamacal_4": {
    "name": "Verba do FNAS",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -5638,7 +5638,7 @@
   "kleilsonforro_4": {
    "name": "Eco da Fraude",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -5657,7 +5657,7 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Rodopio que baixa a Velocidade do alvo."
+   "desc": "Rodopio que baixa a Agilidade do alvo."
   },
   "kleilsonforro_6": {
    "name": "Cachê Inflado",
@@ -5717,12 +5717,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "STJ negou sem analisar o mérito: sobe a Defesa."
+   "desc": "STJ negou sem analisar o mérito: sobe a Couraça."
   },
   "brunoeco_4": {
    "name": "Eco da Fraude II",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -5801,7 +5801,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Outras denúncias foram rejeitadas por falta de justa causa: sobe a Defesa."
+   "desc": "Outras denúncias foram rejeitadas por falta de justa causa: sobe a Couraça."
   },
   "juliocatraz_4": {
    "name": "Justa Causa Ausente",
@@ -5885,7 +5885,7 @@
    "eff": "spddown",
    "chance": 100,
    "prio": 0,
-   "desc": "CPI pediu seu indiciamento em 2021: baixa a Defesa Especial do alvo."
+   "desc": "CPI pediu seu indiciamento em 2021: baixa a Assessoria do alvo."
   },
   "wajnjoias_4": {
    "name": "Associação Criminosa",
@@ -5938,7 +5938,7 @@
   "pastorgilpina_1": {
    "name": "Culto de Emenda",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -5969,7 +5969,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Pede proteção do alto: sobe a Defesa."
+   "desc": "Pede proteção do alto: sobe a Couraça."
   },
   "pastorgilpina_4": {
    "name": "São José de Ribamar",
@@ -6010,7 +6010,7 @@
   "pastorgilpina_7": {
    "name": "Sentença da 1ª Turma",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -6053,12 +6053,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "A defesa nega direcionamento ilícito: sobe a Defesa."
+   "desc": "A defesa nega direcionamento ilícito: sobe a Couraça."
   },
   "boscopropina_4": {
    "name": "Emendas do Maranhão",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -6082,7 +6082,7 @@
   "boscopropina_6": {
    "name": "Pena de 5 Anos e 6 Meses",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -6106,7 +6106,7 @@
   "bezerrodeouro_1": {
    "name": "Barragem de Emenda",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -6154,7 +6154,7 @@
   "bezerrodeouro_5": {
    "name": "Licitação Direcionada",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -6221,7 +6221,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Se esconde na toca: sobe a Defesa."
+   "desc": "Se esconde na toca: sobe a Couraça."
   },
   "coelhinhodapascoa_4": {
    "name": "Pulo de Coelho",
@@ -6233,12 +6233,12 @@
    "eff": "speup",
    "chance": 100,
    "prio": 0,
-   "desc": "Salto ágil que sobe a Velocidade."
+   "desc": "Salto ágil que sobe a Agilidade."
   },
   "coelhinhodapascoa_5": {
    "name": "Emenda Pagando Licitação",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -6298,7 +6298,7 @@
   "petrolinando_3": {
    "name": "Licitação com Emenda",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 50,
    "acc": 100,
    "pp": 25,
@@ -6329,7 +6329,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Parede de rocha: sobe a Defesa."
+   "desc": "Parede de rocha: sobe a Couraça."
   },
   "petrolinando_6": {
    "name": "Lavagem do Sertão",
@@ -6389,7 +6389,7 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Bloqueio de bens: baixa a Velocidade do alvo."
+   "desc": "Bloqueio de bens: baixa a Agilidade do alvo."
   },
   "felixterno_4": {
    "name": "Alvo Repetido",
@@ -6406,7 +6406,7 @@
   "felixterno_5": {
    "name": "Nove Mandados",
    "type": "DESVIO",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -6473,7 +6473,7 @@
    "eff": "speup",
    "chance": 100,
    "prio": 0,
-   "desc": "Corrida no embarque: sobe a Velocidade."
+   "desc": "Corrida no embarque: sobe a Agilidade."
   },
   "dalbarril_4": {
    "name": "Overclean Seis",
@@ -6490,7 +6490,7 @@
   "dalbarril_5": {
    "name": "Oito Mandados",
    "type": "DESVIO",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -6557,7 +6557,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "A assessoria diz que ele não participa de licitações: sobe a Defesa."
+   "desc": "A assessoria diz que ele não participa de licitações: sobe a Couraça."
   },
   "underhandinho_4": {
    "name": "Quinze Mandados",
@@ -6581,7 +6581,7 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Bens bloqueados: baixa a Velocidade do alvo."
+   "desc": "Bens bloqueados: baixa a Agilidade do alvo."
   },
   "underhandinho_6": {
    "name": "Underhand",
@@ -6598,7 +6598,7 @@
   "underhandinho_7": {
    "name": "Fraude em Licitação",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -6641,7 +6641,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "A Câmara rejeitou o afastamento em 2020: sobe a Defesa."
+   "desc": "A Câmara rejeitou o afastamento em 2020: sobe a Couraça."
   },
   "adutorao_4": {
    "name": "Propina da Coenco",
@@ -6682,7 +6682,7 @@
   "adutorao_7": {
    "name": "Denúncia da PGR",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -6814,7 +6814,7 @@
   "sepsisalves_4": {
    "name": "Condenado em 2018",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -6833,7 +6833,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "TRF-1 anulou por incompetência em 2021: sobe a Defesa."
+   "desc": "TRF-1 anulou por incompetência em 2021: sobe a Couraça."
   },
   "sepsisalves_6": {
    "name": "Caso Enviado ao RN",
@@ -6917,7 +6917,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "A defesa fala em conduta ilibada: sobe a Defesa."
+   "desc": "A defesa fala em conduta ilibada: sobe a Couraça."
   },
   "robinsonfantasma_6": {
    "name": "Obstrução de Investigação",
@@ -6934,7 +6934,7 @@
   "robinsonfantasma_7": {
    "name": "Denúncia no STJ",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -6982,7 +6982,7 @@
   "gentilgate_4": {
    "name": "Fundeb do Maranhão",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -7001,7 +7001,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Usa a educação como escudo: sobe a Defesa."
+   "desc": "Usa a educação como escudo: sobe a Couraça."
   },
   "gentilgate_6": {
    "name": "Dinheiro da Merenda",
@@ -7030,7 +7030,7 @@
   "fundebao_1": {
    "name": "Fundeb Furado",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -7102,7 +7102,7 @@
   "fundebao_7": {
    "name": "Fundebão Estourado",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -7126,7 +7126,7 @@
   "luannabenesse_2": {
    "name": "Irmão Ministro",
    "type": "NORMAL",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 45,
    "acc": 100,
    "pp": 25,
@@ -7145,7 +7145,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "A defesa do irmão nega irregularidades: sobe a Defesa."
+   "desc": "A defesa do irmão nega irregularidades: sobe a Couraça."
   },
   "luannabenesse_4": {
    "name": "Operação Benesse",
@@ -7162,7 +7162,7 @@
   "luannabenesse_5": {
    "name": "Emendas Codevasf",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -7234,7 +7234,7 @@
   "dudufontana_4": {
    "name": "Segunda Turma 3 a 2",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -7253,7 +7253,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Defesa afirma que as doações eram legais: sobe a Defesa."
+   "desc": "Defesa afirma que as doações eram legais: sobe a Couraça."
   },
   "dudufontana_6": {
    "name": "Corrupção Passiva",
@@ -7318,7 +7318,7 @@
   "mouradopirambu_4": {
    "name": "Pena de 8 Anos",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -7337,7 +7337,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Recorreu da decisão: sobe a Defesa."
+   "desc": "Recorreu da decisão: sobe a Couraça."
   },
   "mouradopirambu_6": {
    "name": "Acordo Não Confirmado",
@@ -7354,7 +7354,7 @@
   "mouradopirambu_7": {
    "name": "Condenação do STF",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -7397,7 +7397,7 @@
    "eff": "speup",
    "chance": 100,
    "prio": 0,
-   "desc": "Some pelo galinheiro: sobe a Velocidade."
+   "desc": "Some pelo galinheiro: sobe a Agilidade."
   },
   "binhogalinhadeira_4": {
    "name": "Estado Anômico",
@@ -7450,7 +7450,7 @@
   "yurydoparedao_1": {
    "name": "Paredão de Som",
    "type": "PODER",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -7481,7 +7481,7 @@
    "eff": "spddown",
    "chance": 100,
    "prio": 0,
-   "desc": "Graves que estouram: reduz a Defesa Especial do alvo."
+   "desc": "Graves que estouram: reduz a Assessoria do alvo."
   },
   "yurydoparedao_4": {
    "name": "Nada Apreendido",
@@ -7493,7 +7493,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "A assessoria diz que nada foi apreendido: sobe a Defesa."
+   "desc": "A assessoria diz que nada foi apreendido: sobe a Couraça."
   },
   "yurydoparedao_5": {
    "name": "Irregularidade Eleitoral",
@@ -7534,7 +7534,7 @@
   "vereadoraarbok_1": {
    "name": "Mordida de Cobra",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -7565,7 +7565,7 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Olhar da cobra que paralisa: baixa a Velocidade."
+   "desc": "Olhar da cobra que paralisa: baixa a Agilidade."
   },
   "vereadoraarbok_4": {
    "name": "Escudo Eleitoral",
@@ -7606,7 +7606,7 @@
   "vereadoraarbok_7": {
    "name": "Presa em Abril",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -7630,7 +7630,7 @@
   "laranjeirao_2": {
    "name": "Suco de Emenda",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 45,
    "acc": 100,
    "pp": 25,
@@ -7649,7 +7649,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Casca grossa: sobe a Defesa."
+   "desc": "Casca grossa: sobe a Couraça."
   },
   "laranjeirao_4": {
    "name": "Overclean Sete",
@@ -7666,7 +7666,7 @@
   "laranjeirao_5": {
    "name": "Desvio de Emendas",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -7733,12 +7733,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Peças que protegem o rei: sobe a Defesa."
+   "desc": "Peças que protegem o rei: sobe a Couraça."
   },
   "xequematinho_4": {
    "name": "Doação de Imóvel",
    "type": "LAVAGEM",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -7817,7 +7817,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Tranca tudo: sobe a Defesa."
+   "desc": "Tranca tudo: sobe a Couraça."
   },
   "gavetinha_4": {
    "name": "Overclean Quatro",
@@ -7846,7 +7846,7 @@
   "gavetinha_6": {
    "name": "Pilha de Notas",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -7901,7 +7901,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Cava um buraco para se proteger: sobe a Defesa."
+   "desc": "Cava um buraco para se proteger: sobe a Couraça."
   },
   "boquirao_4": {
    "name": "Afastado pelo STF",
@@ -7930,7 +7930,7 @@
   "boquirao_6": {
    "name": "Emenda Escavada",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -7985,7 +7985,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Corpo de pedra: sobe a Defesa."
+   "desc": "Corpo de pedra: sobe a Couraça."
   },
   "ptolomeudo_4": {
    "name": "Rodovia AC-405",
@@ -8002,7 +8002,7 @@
   "ptolomeudo_5": {
    "name": "Condenação do STJ",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -8062,7 +8062,7 @@
   "cestabasico_3": {
    "name": "Abuso de Poder",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 50,
    "acc": 100,
    "pp": 25,
@@ -8093,7 +8093,7 @@
    "eff": "speup",
    "chance": 100,
    "prio": 0,
-   "desc": "Entrega rápida: sobe a Velocidade."
+   "desc": "Entrega rápida: sobe a Agilidade."
   },
   "cestabasico_6": {
    "name": "Poder Político e Econômico",
@@ -8146,7 +8146,7 @@
   "cassolicitado_3": {
    "name": "Condenação Unânime",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 50,
    "acc": 100,
    "pp": 25,
@@ -8177,7 +8177,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Na época a decisão ainda admitia recurso: sobe a Defesa."
+   "desc": "Na época a decisão ainda admitia recurso: sobe a Couraça."
   },
   "cassolicitado_6": {
    "name": "Rolim de Moura",
@@ -8194,7 +8194,7 @@
   "cassolicitado_7": {
    "name": "Pena do STF",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -8237,7 +8237,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Segue investigado e se defende: sobe a Defesa."
+   "desc": "Segue investigado e se defende: sobe a Couraça."
   },
   "carlessado_4": {
    "name": "Operação Hygea",
@@ -8333,7 +8333,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Diz receber a denúncia com indignação: sobe a Defesa."
+   "desc": "Diz receber a denúncia com indignação: sobe a Couraça."
   },
   "azamboiada_5": {
    "name": "Denúncia do MPF",
@@ -8350,7 +8350,7 @@
   "azamboiada_6": {
    "name": "Organização Criminosa",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -8386,7 +8386,7 @@
   "lamapuccinelli_2": {
    "name": "Avenida Lúdio Coelho",
    "type": "DESVIO",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 45,
    "acc": 100,
    "pp": 25,
@@ -8405,7 +8405,7 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Asfalto que gruda: baixa a Velocidade."
+   "desc": "Asfalto que gruda: baixa a Agilidade."
   },
   "lamapuccinelli_4": {
    "name": "Fraude em Licitação",
@@ -8446,7 +8446,7 @@
   "lamapuccinelli_7": {
    "name": "Réu na Lama",
    "type": "DESVIO",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -8489,7 +8489,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Diz que o valor foi usado na pré-campanha: sobe a Defesa."
+   "desc": "Diz que o valor foi usado na pré-campanha: sobe a Couraça."
   },
   "selmadois_4": {
    "name": "Abuso de Poder Econômico",
@@ -8578,7 +8578,7 @@
   "perildeliver_4": {
    "name": "Denúncia de 2019",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -8597,7 +8597,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "A defesa fala em perseguição: sobe a Defesa."
+   "desc": "A defesa fala em perseguição: sobe a Couraça."
   },
   "perildeliver_6": {
    "name": "Competência Contestada",
@@ -8662,7 +8662,7 @@
   "pandoruda_4": {
    "name": "Improbidade no STJ",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -8681,12 +8681,12 @@
    "eff": "spddown",
    "chance": 100,
    "prio": 0,
-   "desc": "Recurso rejeitado por unanimidade: reduz a Defesa Especial do alvo."
+   "desc": "Recurso rejeitado por unanimidade: reduz a Assessoria do alvo."
   },
   "pandoruda_6": {
    "name": "Inelegível pelo Esquema",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -8741,7 +8741,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Isolado no palácio: sobe a Defesa."
+   "desc": "Isolado no palácio: sobe a Couraça."
   },
   "ibaneisolado_4": {
    "name": "Arquivamento em 2025",
@@ -8758,7 +8758,7 @@
   "ibaneisolado_5": {
    "name": "Inquérito do STF",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -8825,7 +8825,7 @@
    "eff": "speup",
    "chance": 100,
    "prio": 0,
-   "desc": "Foge dos aliados: sobe a Velocidade."
+   "desc": "Foge dos aliados: sobe a Agilidade."
   },
   "silvaldoma_4": {
    "name": "Propina de R$ 2,5 Milhões",
@@ -8921,12 +8921,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Linha cruzada protege o alvo: sobe a Defesa."
+   "desc": "Linha cruzada protege o alvo: sobe a Couraça."
   },
   "oigarcia_5": {
    "name": "Busca e Apreensão",
    "type": "DESVIO",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -8974,7 +8974,7 @@
   "sojamaggi_2": {
    "name": "Chicotada Verde",
    "type": "DESVIO",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 45,
    "acc": 100,
    "pp": 25,
@@ -8993,7 +8993,7 @@
    "eff": "spaup",
    "chance": 100,
    "prio": 0,
-   "desc": "Planta mais forte: sobe o Ataque Especial."
+   "desc": "Planta mais forte: sobe a Influência."
   },
   "sojamaggi_4": {
    "name": "Organização Criminosa",
@@ -9034,7 +9034,7 @@
   "sojamaggi_7": {
    "name": "Safra de Inquéritos",
    "type": "DESVIO",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -9077,7 +9077,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Ele nega e recorreu: sobe a Defesa."
+   "desc": "Ele nega e recorreu: sobe a Couraça."
   },
   "fragalhado_4": {
    "name": "R$ 350 Mil",
@@ -9094,7 +9094,7 @@
   "fragalhado_5": {
    "name": "Condenação em Primeira Instância",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -9161,7 +9161,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Cargo que protege o titular: sobe a Defesa."
+   "desc": "Cargo que protege o titular: sobe a Couraça."
   },
   "baldeado_4": {
    "name": "Peculato",
@@ -9190,7 +9190,7 @@
   "baldeado_6": {
    "name": "Fraude em Licitações",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -9269,7 +9269,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "A defesa pediu rejeição da denúncia: sobe a Defesa."
+   "desc": "A defesa pediu rejeição da denúncia: sobe a Couraça."
   },
   "reidogado_6": {
    "name": "Esquema de Palmas",
@@ -9310,7 +9310,7 @@
   "helderbellum_2": {
    "name": "Contrato de Organização Social",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 45,
    "acc": 100,
    "pp": 25,
@@ -9353,7 +9353,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "O governo diz apoiar a apuração: sobe a Defesa."
+   "desc": "O governo diz apoiar a apuração: sobe a Couraça."
   },
   "helderbellum_6": {
    "name": "Pandemia no Pará",
@@ -9406,7 +9406,7 @@
   "draculeao_3": {
    "name": "Emendas da Saúde",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 50,
    "acc": 100,
    "pp": 25,
@@ -9437,7 +9437,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Ela nega as acusações: sobe a Defesa."
+   "desc": "Ela nega as acusações: sobe a Couraça."
   },
   "draculeao_6": {
    "name": "Corrupção Passiva",
@@ -9509,12 +9509,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Nunes Marques suspendeu o afastamento: sobe a Defesa."
+   "desc": "Nunes Marques suspendeu o afastamento: sobe a Couraça."
   },
   "wanderfome_5": {
    "name": "Emendas e Cestas",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -9562,7 +9562,7 @@
   "maurodoi_2": {
    "name": "Ímã de Verbas",
    "type": "DESVIO",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 45,
    "acc": 100,
    "pp": 25,
@@ -9581,7 +9581,7 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Campo magnético: baixa a Velocidade do alvo."
+   "desc": "Campo magnético: baixa a Agilidade do alvo."
   },
   "maurodoi_4": {
    "name": "Confio na Investigação",
@@ -9593,7 +9593,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Diz confiar na investigação: sobe a Defesa."
+   "desc": "Diz confiar na investigação: sobe a Couraça."
   },
   "maurodoi_5": {
    "name": "Operação Heritage",
@@ -9677,12 +9677,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Posição de defesa: sobe a Defesa."
+   "desc": "Posição de defesa: sobe a Couraça."
   },
   "helenoalerta_5": {
    "name": "Organização Criminosa",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -9749,7 +9749,7 @@
    "eff": "spaup",
    "chance": 100,
    "prio": 0,
-   "desc": "Sermão que levanta o astral: sobe o Ataque Especial."
+   "desc": "Sermão que levanta o astral: sobe a Influência."
   },
   "quadrocrivela_4": {
    "name": "Suspensão do TSE",
@@ -9761,7 +9761,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Mendonça suspendeu a inelegibilidade: sobe a Defesa."
+   "desc": "Mendonça suspendeu a inelegibilidade: sobe a Couraça."
   },
   "quadrocrivela_5": {
    "name": "Inelegível por Oito",
@@ -9778,7 +9778,7 @@
   "quadrocrivela_6": {
    "name": "Denúncia de 2021",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -9838,7 +9838,7 @@
   "geleria_4": {
    "name": "Abuso de Poder Econômico",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -9857,12 +9857,12 @@
    "eff": "speup",
    "chance": 100,
    "prio": 0,
-   "desc": "Investida de touro: sobe a Velocidade."
+   "desc": "Investida de touro: sobe a Agilidade."
   },
   "geleria_6": {
    "name": "Inelegível por Oito",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -9886,7 +9886,7 @@
   "boizebuamorim_1": {
    "name": "Discurso na Alerj",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -9917,7 +9917,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "A defesa admite que a fala foi inadequada: sobe a Defesa."
+   "desc": "A defesa admite que a fala foi inadequada: sobe a Couraça."
   },
   "boizebuamorim_4": {
    "name": "Benny Briolly",
@@ -9958,7 +9958,7 @@
   "boizebuamorim_7": {
    "name": "Multa e Serviço Comunitário",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -10013,7 +10013,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Ele chama o caso de perseguição: sobe a Defesa."
+   "desc": "Ele chama o caso de perseguição: sobe a Couraça."
   },
   "nikolasfaker_5": {
    "name": "Denúncia do MP Eleitoral",
@@ -10078,7 +10078,7 @@
   "englerfake_3": {
    "name": "Fantasma da Rede",
    "type": "PODER",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 50,
    "acc": 100,
    "pp": 25,
@@ -10097,12 +10097,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "A defesa diz que não houve crime: sobe a Defesa."
+   "desc": "A defesa diz que não houve crime: sobe a Couraça."
   },
   "englerfake_5": {
    "name": "Material Difamatório",
    "type": "PODER",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -10169,7 +10169,7 @@
    "eff": "spddown",
    "chance": 100,
    "prio": 0,
-   "desc": "Olhar sombrio: reduz a Defesa Especial do alvo."
+   "desc": "Olhar sombrio: reduz a Assessoria do alvo."
   },
   "sheilafake_4": {
    "name": "Ré com Nikolas e Engler",
@@ -10253,12 +10253,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Ele afirma sofrer perseguição: sobe a Defesa."
+   "desc": "Ele afirma sofrer perseguição: sobe a Couraça."
   },
   "arrudabigode_4": {
    "name": "Tráfico de Influência",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -10337,7 +10337,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Campo magnético de cargo: sobe a Defesa."
+   "desc": "Campo magnético de cargo: sobe a Couraça."
   },
   "estafetalima_4": {
    "name": "Tornozeleira do Prefeito",
@@ -10349,7 +10349,7 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Afastado e com tornozeleira: baixa a Velocidade do alvo."
+   "desc": "Afastado e com tornozeleira: baixa a Agilidade do alvo."
   },
   "estafetalima_5": {
    "name": "Corrupção e Lavagem",
@@ -10445,7 +10445,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Ele alega motivação política: sobe a Defesa."
+   "desc": "Ele alega motivação política: sobe a Couraça."
   },
   "mangacopiacola_6": {
    "name": "Peculato e Lavagem",
@@ -10474,7 +10474,7 @@
   "razukbicho_1": {
    "name": "Jogo do Bicho",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -10529,7 +10529,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Diz ser vítima de uma armação: sobe a Defesa."
+   "desc": "Diz ser vítima de uma armação: sobe a Couraça."
   },
   "razukbicho_6": {
    "name": "Denúncia Aceita",
@@ -10546,7 +10546,7 @@
   "razukbicho_7": {
    "name": "Bicho Solto",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -10558,7 +10558,7 @@
   "gregfantasma_1": {
    "name": "Assessor Fantasma",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -10589,7 +10589,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Ele nega e fala em motivação pessoal: sobe a Defesa."
+   "desc": "Ele nega e fala em motivação pessoal: sobe a Couraça."
   },
   "gregfantasma_4": {
    "name": "Desaparecimento",
@@ -10601,7 +10601,7 @@
    "eff": "speup",
    "chance": 100,
    "prio": 0,
-   "desc": "Some de vista: sobe a Velocidade."
+   "desc": "Some de vista: sobe a Agilidade."
   },
   "gregfantasma_5": {
    "name": "Caça Fantasmas",
@@ -10714,7 +10714,7 @@
   "copalivre_7": {
    "name": "Denunciado com 16",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -10757,7 +10757,7 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Usada desde dezembro de 2022: baixa a Velocidade do alvo."
+   "desc": "Usada desde dezembro de 2022: baixa a Agilidade do alvo."
   },
   "assumcaotornozeleira_4": {
    "name": "Assembleia Revoga",
@@ -10769,7 +10769,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Revogou a prisão por 24 a 4: sobe a Defesa."
+   "desc": "Revogou a prisão por 24 a 4: sobe a Couraça."
   },
   "assumcaotornozeleira_5": {
    "name": "Atos Antidemocráticos",
@@ -10841,7 +10841,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Ele nega envolvimento: sobe a Defesa."
+   "desc": "Ele nega envolvimento: sobe a Couraça."
   },
   "heroiepettersen_4": {
    "name": "Buscas de Novembro",
@@ -10949,7 +10949,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Ele diz não ser ordenador de despesas da Educação: sobe a Defesa."
+   "desc": "Ele diz não ser ordenador de despesas da Educação: sobe a Couraça."
   },
   "hipocratesdanilo_6": {
    "name": "Afastado pelo TJMG",
@@ -11009,12 +11009,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Alega imunidade parlamentar: sobe a Defesa."
+   "desc": "Alega imunidade parlamentar: sobe a Couraça."
   },
   "gilvanquinto_4": {
    "name": "Comissão de Segurança",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -11050,7 +11050,7 @@
   "gilvanquinto_7": {
    "name": "Réu na 1ª Turma",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -11093,12 +11093,12 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Troca de cor e some: baixa a Velocidade do alvo."
+   "desc": "Troca de cor e some: baixa a Agilidade do alvo."
   },
   "vilmarexoneramais_4": {
    "name": "Abuso de Poder Político",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -11122,7 +11122,7 @@
   "vilmarexoneramais_6": {
    "name": "Inelegível com a Esposa",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -11189,7 +11189,7 @@
    "eff": "speup",
    "chance": 100,
    "prio": 0,
-   "desc": "Renunciou em 05/03/2026 para disputar o governo: sobe a Velocidade."
+   "desc": "Renunciou em 05/03/2026 para disputar o governo: sobe a Agilidade."
   },
   "furlanhospital_5": {
    "name": "Fraude na Licitação",
@@ -11242,7 +11242,7 @@
   "velloso2026graco_2": {
    "name": "Emenda Pix",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 45,
    "acc": 100,
    "pp": 25,
@@ -11285,7 +11285,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Plataforma que protege o alvo: sobe a Defesa."
+   "desc": "Plataforma que protege o alvo: sobe a Couraça."
   },
   "velloso2026graco_6": {
    "name": "Cachê Suspeito",
@@ -11345,12 +11345,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Contesta a forma da busca: sobe a Defesa."
+   "desc": "Contesta a forma da busca: sobe a Couraça."
   },
   "belotabusca_4": {
    "name": "Notebook Apreendido",
    "type": "PODER",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -11386,7 +11386,7 @@
   "belotabusca_7": {
    "name": "Dinheiro de Campanha",
    "type": "PODER",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -11410,7 +11410,7 @@
   "pioneiroflagrante_2": {
    "name": "Saque de R$ 300 Mil",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 45,
    "acc": 100,
    "pp": 25,
@@ -11429,7 +11429,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "O gabinete nega relação com a campanha: sobe a Defesa."
+   "desc": "O gabinete nega relação com a campanha: sobe a Couraça."
   },
   "pioneiroflagrante_4": {
    "name": "Artigo 299",
@@ -11525,7 +11525,7 @@
    "eff": "spaup",
    "chance": 100,
    "prio": 0,
-   "desc": "Mimo que levanta o clima: sobe o Ataque Especial."
+   "desc": "Mimo que levanta o clima: sobe a Influência."
   },
   "edesioturiacu_5": {
    "name": "Cassado com o Vice",
@@ -11597,7 +11597,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Omerta: sobe a Defesa."
+   "desc": "Omerta: sobe a Couraça."
   },
   "mariovicktorsobral_4": {
    "name": "Área de Facção",
@@ -11705,7 +11705,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Corpo de pedra: sobe a Defesa."
+   "desc": "Corpo de pedra: sobe a Couraça."
   },
   "junimdopovoomerta_6": {
    "name": "Facção Eleitoral",
@@ -11746,7 +11746,7 @@
   "siqueirapalmassisamnes_2": {
    "name": "Vazamento do STJ",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 45,
    "acc": 100,
    "pp": 25,
@@ -11782,7 +11782,7 @@
   "siqueirapalmassisamnes_5": {
    "name": "Autorização de Zanin",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -11861,7 +11861,7 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Passou a usar tornozeleira: baixa a Velocidade do alvo."
+   "desc": "Passou a usar tornozeleira: baixa a Agilidade do alvo."
   },
   "goreteindebito_5": {
    "name": "Desdobramento da Sem Desconto",
@@ -11878,7 +11878,7 @@
   "goreteindebito_6": {
    "name": "Mandado de Busca",
    "type": "DESVIO",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -11938,7 +11938,7 @@
   "brunapraianorte_4": {
    "name": "Veículos da Prefeitura",
    "type": "PODER",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -12041,7 +12041,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Segura firme no chão: sobe a Defesa."
+   "desc": "Segura firme no chão: sobe a Couraça."
   },
   "cletsonequador_6": {
    "name": "Inelegível por Oito",
@@ -12125,7 +12125,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Diz estar tranquilo: sobe a Defesa."
+   "desc": "Diz estar tranquilo: sobe a Couraça."
   },
   "carlinhossobralbusca_6": {
    "name": "Denúncia da Oposição",
@@ -12190,7 +12190,7 @@
   "antoniodoidoigapo_4": {
    "name": "Desvio de Emendas",
    "type": "LAVAGEM",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -12346,7 +12346,7 @@
   "cezinhatransparencia_3": {
    "name": "Tráfico de Influência",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 50,
    "acc": 100,
    "pp": 25,
@@ -12437,12 +12437,12 @@
    "eff": "spedown",
    "chance": 100,
    "prio": 0,
-   "desc": "Doze buscas autorizadas por Dino: baixa a Velocidade do alvo."
+   "desc": "Doze buscas autorizadas por Dino: baixa a Agilidade do alvo."
   },
   "queirozcastratio_4": {
    "name": "Licitação Direcionada",
    "type": "DESVIO",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 60,
    "acc": 95,
    "pp": 20,
@@ -12521,7 +12521,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Casco resistente: sobe a Defesa."
+   "desc": "Casco resistente: sobe a Couraça."
   },
   "garnierfragata_4": {
    "name": "Trama Golpista",
@@ -12562,7 +12562,7 @@
   "garnierfragata_7": {
    "name": "Pena em Execução",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -12574,7 +12574,7 @@
   "nogueiraescudo_1": {
    "name": "Ministro da Defesa",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -12605,7 +12605,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Escudo que sobe a Defesa."
+   "desc": "Escudo que sobe a Couraça."
   },
   "nogueiraescudo_4": {
    "name": "Golpe de Estado",
@@ -12622,7 +12622,7 @@
   "nogueiraescudo_5": {
    "name": "Organização Armada",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -12689,7 +12689,7 @@
    "eff": "spaup",
    "chance": 100,
    "prio": 0,
-   "desc": "Concentração psíquica: sobe o Ataque Especial."
+   "desc": "Concentração psíquica: sobe a Influência."
   },
   "martinstwitter_4": {
    "name": "Núcleo 2",
@@ -12773,7 +12773,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Casca resistente: sobe a Defesa."
+   "desc": "Casca resistente: sobe a Couraça."
   },
   "fernandespunhal_4": {
    "name": "Perda do Posto",
@@ -12965,12 +12965,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Diz que provará sua inocência: sobe a Defesa."
+   "desc": "Diz que provará sua inocência: sobe a Couraça."
   },
   "cuiabamensalinho_6": {
    "name": "Organização Criminosa na Saúde",
    "type": "PROPINA",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -13078,7 +13078,7 @@
   "neysantosxibalba_1": {
    "name": "Lixo Tóxico",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -13133,7 +13133,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Eleito com 118.566 votos: sobe a Defesa."
+   "desc": "Eleito com 118.566 votos: sobe a Couraça."
   },
   "neysantosxibalba_6": {
    "name": "Registro no TSE",
@@ -13186,7 +13186,7 @@
   "audicmota_3": {
    "name": "Diploma Cassado",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 50,
    "acc": 100,
    "pp": 25,
@@ -13217,7 +13217,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "O TRE-CE tinha rejeitado o caso por unanimidade: sobe a Defesa."
+   "desc": "O TRE-CE tinha rejeitado o caso por unanimidade: sobe a Couraça."
   },
   "audicmota_6": {
    "name": "Vou Recorrer",
@@ -13234,7 +13234,7 @@
   "audicmota_7": {
    "name": "Inelegível por Oito",
    "type": "PODER",
-   "cat": "fis",
+   "cat": "esp",
    "pow": 90,
    "acc": 85,
    "pp": 10,
@@ -13246,7 +13246,7 @@
   "mauromoraespr_1": {
    "name": "Saque na Assembleia",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 40,
    "acc": 100,
    "pp": 30,
@@ -13277,7 +13277,7 @@
    "eff": "speup",
    "chance": 100,
    "prio": 0,
-   "desc": "Voa alto: sobe a Velocidade."
+   "desc": "Voa alto: sobe a Agilidade."
   },
   "mauromoraespr_4": {
    "name": "Movimentações Atípicas",
@@ -13294,7 +13294,7 @@
   "mauromoraespr_5": {
    "name": "Busca de Outubro",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 70,
    "acc": 95,
    "pp": 15,
@@ -13385,12 +13385,12 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Casca resistente: sobe a Defesa."
+   "desc": "Casca resistente: sobe a Couraça."
   },
   "marcusamim_6": {
    "name": "Ex-Secretário Preso",
    "type": "LAVAGEM",
-   "cat": "esp",
+   "cat": "fis",
    "pow": 80,
    "acc": 90,
    "pp": 15,
@@ -13433,7 +13433,7 @@
    "eff": "speup",
    "chance": 30,
    "prio": 0,
-   "desc": "Chegou de helicóptero ao terminal de jatos em Guarulhos; pode subir a Velocidade de quem usa."
+   "desc": "Chegou de helicóptero ao terminal de jatos em Guarulhos; pode subir a Agilidade de quem usa."
   },
   "vor_carteira": {
    "name": "Carteira Sem Lastro",
@@ -13445,7 +13445,7 @@
    "eff": "defdown",
    "chance": 30,
    "prio": 0,
-   "desc": "A PF aponta R$ 12,2 bi em carteiras de crédito sem lastro vendidas ao BRB; ele nega. Pode baixar a Defesa."
+   "desc": "A PF aponta R$ 12,2 bi em carteiras de crédito sem lastro vendidas ao BRB; ele nega. Pode baixar a Couraça."
   },
   "vor_liquidacao": {
    "name": "Liquidação Extrajudicial",
@@ -13493,7 +13493,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Solto em nov/2025 com tornozeleira e passaporte retido: sobe a Defesa."
+   "desc": "Solto em nov/2025 com tornozeleira e passaporte retido: sobe a Couraça."
   },
   "vor_delacao_recusada": {
    "name": "Delação Recusada",
@@ -13553,7 +13553,7 @@
    "eff": "defup",
    "chance": 100,
    "prio": 0,
-   "desc": "Acordo de delação homologado em set/2023: sobe a Defesa."
+   "desc": "Acordo de delação homologado em set/2023: sobe a Couraça."
   },
   "cid_sigilo": {
    "name": "Sigilo Derrubado",
@@ -13565,7 +13565,7 @@
    "eff": "spddown",
    "chance": 30,
    "prio": 0,
-   "desc": "Moraes tornou públicos os depoimentos da delação em fev/2025; pode baixar a Def. Especial."
+   "desc": "Moraes tornou públicos os depoimentos da delação em fev/2025; pode baixar a Assessoria."
   },
   "cid_regime": {
    "name": "Regime Aberto",
@@ -21853,7 +21853,7 @@
   },
   "carteirada": {
    "name": "Carteirada",
-   "desc": "Ao entrar em campo, diz \"Você sabe com quem está falando?\" e baixa o Ataque do rival."
+   "desc": "Ao entrar em campo, diz \"Você sabe com quem está falando?\" e baixa a Truculência do rival."
   },
   "imunidade": {
    "name": "Imunidade Parlamentar",
@@ -21889,11 +21889,11 @@
   },
   "acelera": {
    "name": "Fuga Rápida",
-   "desc": "Sua Velocidade sobe 1 estágio a cada turno."
+   "desc": "Sua Agilidade sobe 1 estágio a cada turno."
   },
   "delator": {
    "name": "Delação",
-   "desc": "Ao ser nocauteado, derruba a Defesa de quem o venceu em 1 estágio."
+   "desc": "Ao ser nocauteado, derruba a Couraça de quem o venceu em 1 estágio."
   }
  },
  "zoneLevels": {

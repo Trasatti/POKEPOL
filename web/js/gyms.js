@@ -47,35 +47,33 @@ function weightedPick(pool) {
   return pool[pool.length - 1][0];
 }
 
-// Classe mais comum entre os políticos das equipes do ginásio (dica dada ao jogador na entrada).
-function gymMainClass(teams) {
-  const n = {};
-  for (const [id] of teams.flat()) if (POL[id]) { const t = POL[id].types[0]; n[t] = (n[t] || 0) + 1; }
-  return Object.keys(n).sort((a, b) => n[b] - n[a])[0];
-}
+// Classe do ginásio: definida em data/gyms.json pelo esquema do chefão e pelos casos dos políticos da região.
+const gymClass = city => (GYMS[city.id] || {}).classe || CLASSES[(city.order || 0) % CLASSES.length];
 
-// Equipe de um capanga (k) ou do chefão: políticos do estado, preferindo o tipo do ginásio.
-function buildGymTeam(city, k, leader) {
-  const area = cityArea(city), g = GYMS[city.id] || {}, focus = new Set(g.typeFocus || []);
-  const prog = areaProgress(area);
-  let pool = (area.pool || []).filter(([id]) => POL[id] && id !== 'golpenaro' && !STARTERS.includes(id))
-    .map(([id, w]) => [id, w * tierWeight(POL[id], prog) * (POL[id].types.some(t => focus.has(t)) ? 3 : 1)]);
-  if (pool.length < 2) pool = POLITICOS.filter(p => p.id !== 'golpenaro' && !STARTERS.includes(p.id)).map(p => [p.id, 1]);
+// Equipe de um capanga (k) ou do chefão. A maioria é da classe do ginásio (políticos da região primeiro;
+// se faltarem, "contratados" de fora); equipes com 3 ou mais levam um reforço de outra classe.
+function buildGymTeam(city, k, leader, cls = gymClass(city)) {
+  const area = cityArea(city), prog = areaProgress(area);
+  const ok = id => POL[id] && id !== 'golpenaro' && !STARTERS.includes(id), isCls = ([id]) => POL[id].types[0] === cls;
+  const local = (area.pool || []).filter(([id]) => ok(id)).map(([id, w]) => [id, w * tierWeight(POL[id], prog)]);
   const [lo, hi] = area.levels;
   const order = city.order || 1;
   const size = leader ? Math.min(6, 2 + Math.ceil(order / 6)) : 1 + Math.min(3, Math.ceil(order / 8)) + (k % 2);
-  const team = [];
-  let left = pool.slice();
+  const guests = size >= 3 ? 1 : 0;
+  let home = local.filter(isCls), other = local.filter(e => !isCls(e));
+  const outside = POLITICOS.filter(p => ok(p.id) && p.types[0] === cls && !home.some(([id]) => id === p.id)).map(p => [p.id, tierWeight(p, prog)]);
+  const team = [], take = list => { const id = weightedPick(list); team.push([id, rand(lo, hi)]); return e => e[0] !== id; };
   for (let i = 0; i < size; i++) {
-    if (!left.length) left = pool.slice(); // estado com poucos políticos: só repete depois de usar todos
-    const id = weightedPick(left);
-    left = left.filter(([x]) => x !== id);
-    const lvl = leader ? hi + 1 + Math.round(3 * i / Math.max(1, size - 1)) : rand(lo, hi);
-    team.push([id, Math.max(2, lvl)]);
+    if (i >= size - guests && other.length) { const keep = take(other); other = other.filter(keep); }
+    else if (home.length) { const keep = take(home); home = home.filter(keep); }
+    else { const keep = take(outside); outside.splice(0, outside.length, ...outside.filter(keep)); }
   }
-  if (leader) { // o mais forte por último, como os líderes de ginásio
-    team.sort((a, b) => base6(POL[a[0]]).reduce((s, v) => s + v, 0) - base6(POL[b[0]]).reduce((s, v) => s + v, 0));
-    team.forEach((t, i) => { t[1] = hi + 1 + Math.round(3 * i / Math.max(1, team.length - 1)); });
+  for (const t of team) t[1] = Math.max(2, t[1]);
+  if (leader) { // o mais forte da classe por último, como os líderes de ginásio
+    const sum = t => base6(POL[t[0]]).reduce((s, v) => s + v, 0);
+    team.sort((a, b) => isCls(a) - isCls(b) || sum(a) - sum(b));
+    const [from, up] = order <= 3 ? [hi, 1] : [hi + 1, 3];   // os três primeiros chefões são de aprendizado
+    team.forEach((t, i) => { t[1] = Math.max(2, from + Math.round(up * i / Math.max(1, team.length - 1))); });
   }
   return team;
 }
@@ -93,58 +91,20 @@ function gymData(city) {
   };
 }
 
-// Sequência do ginásio: capangas um a um, depois o chefão. Dá para sair e voltar (o progresso fica salvo).
+// Porta do palácio: confere as insígnias e leva o agente para dentro do ginásio (ver interior.js).
+// Dá para sair e voltar: os capangas já vencidos continuam vencidos.
 async function gymSequence(b) {
   const city = cityById(b.city) || cityAt(b.x, b.y);
   if (!city) return talk([`${b.label}.`]);
-  const st = gymState(city.id), g = gymData(city);
+  const st = gymState(city.id), g = gymData(city), cls = gymClass(city);
   if (st.badge) return talk([`${b.label}: o esquema daqui já foi desarticulado.`, `Você tem a ${g.badge}.`]);
   const req = gymRequired(city);
   if (badgeCount() < req) return talk([`Agente da PF: "Alto lá! Esse esquema é grande demais pra você ainda."`, `"Para entrar aqui você precisa de ${req} insígnia(s). Você tem ${badgeCount()}."`]);
-  if (!st.teams) {
+  if (!st.teams || st.v !== 2) {   // v2: equipes montadas pela classe do ginásio
     st.teams = g.trainers.map((t, k) => buildGymTeam(city, k, false)).concat([buildGymTeam(city, 0, true)]);
-    saveGame();
+    st.v = 2; saveGame();
   }
-  await say(`${b.label}. Aqui funciona o QG de ${g.boss.name}, ${g.boss.title}.`);
-  const cls = gymMainClass(st.teams);
-  if (cls) await say(`Inteligência da PF: a quadrilha usa mais a classe ${TYPES[cls].label}. Leve políticos com golpes de ${TYPES[losesTo(cls)].label}!`);
-  await say(st.beaten ? `Você já desarticulou ${st.beaten} capanga(s). Continuar a operação?` : 'Iniciar a operação neste ginásio?', { wait: false });
-  if (!(await yesNo())) { closeDlg(); return; }
-  closeDlg();
-  while (st.beaten < g.trainers.length) {
-    const t = g.trainers[st.beaten];
-    const team = st.teams[st.beaten].map(([id, l]) => makeMon(id, l));
-    await transition();
-    const res = await battle({ team, boss: { name: t.name, title: t.title || 'Capanga', intro: [t.line || 'Você não vai passar!'] } });
-    if (res !== 'win') { if (res === 'lose') await whiteout(); return; }
-    st.beaten++;
-    const prize = Math.round((8000 + rand(0, 6000)) * (city.order || 1) * (1 + Math.random()));
-    G.money += prize; G.recovered = (G.recovered || 0) + prize; saveGame();
-    await say(`${t.name}: "${t.lose || 'O chefe não vai gostar nada disso...'}"`);
-    sfx(988, 0.08); await sleep(90); sfx(1318, 0.12);
-    await say(`${pick(LOOT_PLACES)} ${fmtMoney(prize)} do esquema. Direto para o Cofre Público!`);
-    const left = g.trainers.length - st.beaten;
-    await say(left ? `Faltam ${left} capanga(s) antes do chefão. Seguir em frente?` : `Agora só falta ${g.boss.name}. Enfrentar o chefão?`, { wait: false });
-    if (!(await yesNo())) { closeDlg(); return; }
-    closeDlg();
-  }
-  const team = st.teams[st.teams.length - 1].map(([id, l]) => makeMon(id, l));
-  await transition();
-  const res = await battle({ team, boss: { name: g.boss.name, title: g.boss.title, intro: g.boss.intro || [] } });
-  if (res !== 'win') { if (res === 'lose') await whiteout(); return; }
-  st.badge = true;
-  const prize = Math.round((250000 + rand(0, 150000)) * (city.order || 1));
-  G.money += prize; G.recovered = (G.recovered || 0) + prize;
-  G.badges = G.badges || [];
-  if (!G.badges.includes(g.badge)) G.badges.push(g.badge);
-  refreshGates();
-  saveGame();
-  await say(`${g.boss.name}: "${g.boss.lose || 'Isso não vai ficar assim...'}"`);
-  sfx(523, 0.12); await sleep(130); sfx(659, 0.12); await sleep(130); sfx(784, 0.3);
-  await say(`Operação concluída! Você recebeu a ${g.badge}.`);
-  await say(`O cofre do chefão tinha ${fmtMoney(prize)}. Tudo foi para o Cofre Público. O crime não compensa... mas combater o crime compensa!`);
-  await say(`A rota saindo de ${city.name} está liberada. (${badgeCount()}/${TOTAL_GYMS()} insígnias)`);
-  closeDlg();
+  await enterGym(city, st, g, cls, b.label);
 }
 
 // Congresso: a "Elite dos Lobbies" (4 lutas seguidas, sem sair) e depois a equipe do Cunha.
@@ -156,14 +116,16 @@ async function congressoSequence() {
   const elite = ((GYMS.brasilia || {}).elite || []).slice(0, 4);
   while (elite.length < 4) elite.push({ name: `Lobista ${elite.length + 1}`, title: 'Elite dos Lobbies', intro: ['Aqui tudo se resolve no cafezinho.'] });
   const bsb = cityById('brasilia') || { id: 'brasilia', name: 'Brasília', order: 27 };
-  if (!st.teams) { st.teams = elite.map(() => buildGymTeam(bsb, 0, true)); saveGame(); }
+  if (!st.teams) { st.teams = elite.map((e, i) => buildGymTeam(bsb, 0, true, e.classe || CLASSES[i % 4])); saveGame(); }
   await say('Congresso Nacional. Você vai enfrentar a Elite dos Lobbies, uma luta atrás da outra.', { wait: false });
   if (!(await yesNo())) { closeDlg(); return; }
   closeDlg();
   for (let i = st.beaten; i < elite.length; i++) {
     const e = elite[i];
+    const team = st.teams[i].map(([id, l]) => makeMon(id, l)), look = Object.assign({ skin: '#e0ac84' }, e.look), cls = e.classe || CLASSES[i % 4];
     await transition();
-    const res = await battle({ team: st.teams[i].map(([id, l]) => makeMon(id, l)), boss: { name: e.name, title: e.title || 'Elite dos Lobbies', intro: e.intro || [] } });
+    await versus({ name: e.name, title: e.title || 'Elite dos Lobbies', look, lines: e.intro || [] }, { cls, team, leader: true, tag: `ELITE DOS LOBBIES ${i + 1} de ${elite.length}` });
+    const res = await battle({ team, boss: { name: e.name, title: e.title || 'Elite dos Lobbies', look, cls } });
     if (res !== 'win') { st.beaten = 0; saveGame(); if (res === 'lose') await whiteout(); return; }
     st.beaten = i + 1; saveGame();
     if (e.lose) await say(`${e.name}: "${e.lose}"`);
@@ -181,7 +143,7 @@ function refreshGates() {
     if (n.gymOf) {
       const c = cityById(n.gymOf), req = gymRequired(c), have = badgeCount(), st = G.gyms && G.gyms[n.gymOf];
       n.lines = st && st.badge ? ['Agente da PF: "Esse ginásio já foi desarticulado. Bom trabalho!"']
-        : have >= req ? ['Agente da PF: "Pode entrar, agente. O chefão está lá dentro."']
+        : have >= req ? [`Agente da PF: "Pode entrar, agente. Este é um ginásio de ${TYPES[gymClass(c)].label}."`, `"Leve golpes de ${TYPES[losesTo(gymClass(c))].label}: causam mais dano lá dentro."`]
         : [`Agente da PF: "Para entrar neste ginásio você precisa de ${req} insígnia(s)."`, `"Você tem ${have}. Volte depois de desarticular outros esquemas."`];
     }
   }

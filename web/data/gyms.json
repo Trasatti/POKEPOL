@@ -1,6 +1,7 @@
 {
  "curitiba": {
   "badge": "Insígnia Pixuleco",
+  "classe": "PROPINA",
   "op": "Pixuleco (Lava Jato, 18ª fase)",
   "opSource": "https://www.jb.com.br/pais/noticias/2015/08/13/pf-cumpre-11-mandados-judiciais-na-18a-fase-da-operacao-lava-jato.html",
   "boss": {
@@ -44,11 +45,11 @@
      "accessory": "mochila"
     }
    }
-  ],
-  "typeFocus": ["PROPINA", "LAVAGEM"]
+  ]
  },
  "florianopolis": {
   "badge": "Insígnia Moeda Verde",
+  "classe": "LAVAGEM",
   "op": "Operação Moeda Verde (PF, 2007, SC)",
   "opSource": "https://www.congressoemfoco.com.br/noticia/100340/operacao-moeda-verde-prende-22-em-florianopolis",
   "boss": {
@@ -91,11 +92,11 @@
      "accessory": "charuto"
     }
    }
-  ],
-  "typeFocus": ["PROPINA", "PODER"]
+  ]
  },
  "porto_alegre": {
   "badge": "Insígnia Erga Omnes",
+  "classe": "DESVIO",
   "op": "Erga Omnes (Lava Jato, 14ª fase)",
   "opSource": "https://www.jb.com.br/pais/noticias/2015/06/19/amp/pf-deflagra-14a-fase-da-operacao-lava-jato.html",
   "boss": {
@@ -139,11 +140,11 @@
      "accessory": "maleta de dinheiro"
     }
    }
-  ],
-  "typeFocus": ["PODER", "PROPINA"]
+  ]
  },
  "sao_paulo": {
   "badge": "Insígnia Aletheia",
+  "classe": "LAVAGEM",
   "op": "Aletheia (Lava Jato, 24ª fase)",
   "opSource": "https://www.jb.com.br/pais/noticias/2016/03/04/amp/acao-da-pf-contra-lula-e-destaque-de-jornais-em-todo-mundo.html",
   "boss": {
@@ -187,11 +188,11 @@
      "accessory": "lenço no pescoço"
     }
    }
-  ],
-  "typeFocus": ["PROPINA", "LAVAGEM"]
+  ]
  },
  "rio_de_janeiro": {
   "badge": "Insígnia Radioatividade",
+  "classe": "PROPINA",
   "op": "Radioatividade (Lava Jato, 16ª fase)",
   "opSource": "https://www.jb.com.br/pais/noticias/2015/07/28/amp/policia-federal-deflagra-16a-fase-da-operacao-lava-jato.html",
   "boss": {
@@ -234,11 +235,11 @@
      "accessory": "mochila"
     }
    }
-  ],
-  "typeFocus": ["PROPINA", "LAVAGEM"]
+  ]
  },
  "vitoria": {
   "badge": "Insígnia Naufrágio",
+  "classe": "PODER",
   "op": "Operação Naufrágio (PF, 2008, ES)",
   "opSource": "https://www.congressoemfoco.com.br/noticia/74816/pf-prende-cupula-do-judiciario-capixaba",
   "boss": {
@@ -282,11 +283,11 @@
      "accessory": "charuto"
     }
    }
-  ],
-  "typeFocus": ["PROPINA", "PODER"]
+  ]
  },
  "belo_horizonte": {
   "badge": "Insígnia Acrônimo",
+  "classe": "LAVAGEM",
   "op": "Operação Acrônimo (PF, 2015, MG/DF)",
   "opSource": "https://www.em.com.br/app/noticia/politica/2015/05/29/interna_politica,652786/empresario-ligado-ao-pt-e-preso-em-flagrante-durante-operacao-da-pf.shtml",
   "boss": {
@@ -330,11 +331,11 @@
      "accessory": "maleta de dinheiro"
     }
    }
-  ],
-  "typeFocus": ["LAVAGEM", "DESVIO"]
+  ]
  },
  "salvador": {
   "badge": "Insígnia Acarajé",
+  "classe": "DESVIO",
   "op": "Acarajé (Lava Jato, 23ª fase)",
   "opSource": "https://jornalgrandebahia.com.br/2016/02/policia-federal-deflagra-23a-fase-da-operacao-lava-jato/",
   "boss": {
@@ -389,11 +390,11 @@
      "accessory": "óculos escuros"
     }
    }
-  ],
-  "typeFocus": ["PODER", "PROPINA"]
+  ]
  },
  "aracaju": {
   "badge": "Insígnia Serôdio",
+  "classe": "PROPINA",
   "op": "Operação Serôdio (PF, 2020, SE)",
   "opSource": "https://agenciabrasil.ebc.com.br/geral/noticia/2020-07/operacao-da-pf-investiga-sobrepreco-no-hospital-de-campanha-de-aracaju",
   "boss": {
@@ -448,11 +449,11 @@
      "accessory": "bigode"
     }
    }
-  ],
-  "typeFocus": ["DESVIO", "PODER"]
+  ]
  },
  "maceio": {
   "badge": "Insígnia Taturana",
+  "classe": "DESVIO",
   "op": "Operação Taturana (PF, 2007, AL)",
   "opSource": "https://www.congressoemfoco.com.br/noticia/2103/pf-prende-quadrilha-na-assembleia-de-alagoas",
   "boss": {
@@ -508,11 +509,11 @@
      "accessory": "maleta de dinheiro"
     }
    }
-  ],
-  "typeFocus": ["DESVIO", "PODER"]
+  ]
  },
  "recife": {
   "badge": "Insígnia Turbulência",
+  "classe": "LAVAGEM",
   "op": "Operação Turbulência (PF, 2016, PE)",
   "opSource": "https://agenciabrasil.ebc.com.br/geral/noticia/2016-11/processo-da-operacao-turbulencia-e-arquivado-pela-justica",
   "boss": {
@@ -567,11 +568,11 @@
      "accessory": "óculos escuros"
     }
    }
-  ],
-  "typeFocus": ["LAVAGEM", "PODER"]
+  ]
  },
  "joao_pessoa": {
   "badge": "Insígnia Calvário",
+  "classe": "DESVIO",
   "op": "Operação Calvário (PF/MPF/GAECO, 2018, PB)",
   "opSource": "https://www.tnh1.com.br/noticia/nid/pf-combate-desvio-de-recursos-nos-servicos-de-saude-da-paraiba/",
   "boss": {
@@ -626,11 +627,11 @@
      "accessory": "bigode"
     }
    }
-  ],
-  "typeFocus": ["PROPINA", "PODER"]
+  ]
  },
  "natal": {
   "badge": "Insígnia Anteros",
+  "classe": "PODER",
   "op": "Operação Anteros (PF, 2017, RN)",
   "opSource": "https://www.congressoemfoco.com.br/noticia/34644/governador-do-rio-grande-do-norte-e-alvo-de-busca-e-apreensao-da-pf",
   "boss": {
@@ -686,11 +687,11 @@
      "accessory": "maleta de dinheiro"
     }
    }
-  ],
-  "typeFocus": ["PODER"]
+  ]
  },
  "fortaleza": {
   "badge": "Insígnia Colosseum",
+  "classe": "PROPINA",
   "op": "Operação Colosseum (PF, 2021, CE)",
   "opSource": "https://diariodonordeste.verdesmares.com.br/jogada/policia-federal-investiga-fraudes-e-corrupcao-de-r-11-milhoes-em-obras-da-arena-castelao-1.3171095",
   "boss": {
@@ -745,11 +746,11 @@
      "accessory": "óculos escuros"
     }
    }
-  ],
-  "typeFocus": ["PROPINA", "DESVIO"]
+  ]
  },
  "teresina": {
   "badge": "Insígnia Topique",
+  "classe": "DESVIO",
   "op": "Operação Topique (PF, 2020, PI)",
   "opSource": "https://www.tnh1.com.br/noticia/nid/pf-faz-buscas-na-casa-de-governador-do-piaui-e-em-gabinete-da-primeira-dama-na-camara/",
   "boss": {
@@ -804,11 +805,11 @@
      "accessory": "bigode"
     }
    }
-  ],
-  "typeFocus": ["DESVIO", "LAVAGEM"]
+  ]
  },
  "sao_luis": {
   "badge": "Insígnia Sermão aos Peixes",
+  "classe": "PROPINA",
   "op": "Operação Sermão aos Peixes (PF/CGU/MPF, MA)",
   "opSource": "https://www.tribunapr.com.br/noticias/politica/na-sermao-dos-peixes-pf-investiga-desvios-na-saude-do-ma-e-destruicao-de-provas/",
   "boss": {
@@ -863,11 +864,11 @@
      "accessory": "maleta de dinheiro"
     }
    }
-  ],
-  "typeFocus": ["PROPINA", "DESVIO"]
+  ]
  },
  "belem": {
   "badge": "Insígnia Plenitude",
+  "classe": "DESVIO",
   "op": "Operação Plenitude (PF, PA)",
   "opSource": "https://sbtnews.sbt.com.br/noticia/policia/policia-federal-realiza-operacao-contra-desvio-de-r-1-7-bilhao-do-sus",
   "boss": {
@@ -923,11 +924,11 @@
      "accessory": "óculos escuros"
     }
    }
-  ],
-  "typeFocus": ["LAVAGEM", "PODER"]
+  ]
  },
  "macapa": {
   "badge": "Insígnia Mãos Limpas",
+  "classe": "LAVAGEM",
   "op": "Operação Mãos Limpas (PF/MPF, 2010, AP)",
   "opSource": "https://istoedinheiro.com.br/governador-do-amapa-e-preso-em-operacao-da-pf",
   "boss": {
@@ -994,11 +995,11 @@
      "accessory": "charuto"
     }
    }
-  ],
-  "typeFocus": ["LAVAGEM", "PODER"]
+  ]
  },
  "boa_vista": {
   "badge": "Insígnia Praga do Egito",
+  "classe": "PODER",
   "op": "Operação Praga do Egito (PF, 2003, RR)",
   "opSource": "https://www.folhabv.com.br/?p=14555",
   "boss": {
@@ -1064,11 +1065,11 @@
      "accessory": "corrente de ouro"
     }
    }
-  ],
-  "typeFocus": ["LAVAGEM", "PODER"]
+  ]
  },
  "manaus": {
   "badge": "Insígnia Maus Caminhos",
+  "classe": "PROPINA",
   "op": "Operação Maus Caminhos (PF/MPF/CGU, 2016, AM)",
   "opSource": "https://www.mpf.mp.br/grandes-casos/casos-historicos/operacao-maus-caminhos",
   "boss": {
@@ -1135,11 +1136,11 @@
      "accessory": "pasta 3x4"
     }
    }
-  ],
-  "typeFocus": ["PROPINA", "PODER"]
+  ]
  },
  "porto_velho": {
   "badge": "Insígnia Dominó",
+  "classe": "PODER",
   "op": "Operação Dominó (PF, 2006, RO)",
   "opSource": "https://www.congressoemfoco.com.br/noticia/92973/pf-prende-presidentes-do-tj-e-da-assembleia-de-rondonia",
   "boss": {
@@ -1206,11 +1207,11 @@
      "accessory": "maleta de dinheiro"
     }
    }
-  ],
-  "typeFocus": ["PODER"]
+  ]
  },
  "rio_branco": {
   "badge": "Insígnia G7",
+  "classe": "DESVIO",
   "op": "Operação G7 (PF, 2013, AC)",
   "opSource": "https://www.em.com.br/app/noticia/politica/2013/06/05/interna_politica,399927/amp.html",
   "boss": {
@@ -1277,11 +1278,11 @@
      "accessory": "relógio dourado"
     }
    }
-  ],
-  "typeFocus": ["PODER", "DESVIO"]
+  ]
  },
  "cuiaba": {
   "badge": "Insígnia de Cuiabá",
+  "classe": "PROPINA",
   "op": "",
   "opSource": "",
   "boss": {
@@ -1348,11 +1349,11 @@
      "accessory": "colete"
     }
    }
-  ],
-  "typeFocus": ["PROPINA", "PODER"]
+  ]
  },
  "campo_grande": {
   "badge": "Insígnia Lama Asfáltica",
+  "classe": "LAVAGEM",
   "op": "Operação Lama Asfáltica (PF/MPF/CGU, 2015, MS)",
   "opSource": "https://www.tribunapr.com.br/noticias/politica/pf-deflagra-lama-asfaltica-e-mira-em-assessor-especial-dos-transportes/",
   "boss": {
@@ -1419,11 +1420,11 @@
      "accessory": "lenço no pescoço"
     }
    }
-  ],
-  "typeFocus": ["PROPINA", "PODER"]
+  ]
  },
  "goiania": {
   "badge": "Insígnia Monte Carlo",
+  "classe": "PODER",
   "op": "Operação Monte Carlo (PF, 2012, GO/DF)",
   "opSource": "https://jornalgrandebahia.com.br/2012/02/operacao-monte-carlo-pf-prende-pelo-menos-20-envolvidos-em-exploracao-de-caca-niqueis/",
   "boss": {
@@ -1490,11 +1491,11 @@
      "accessory": "bigode"
     }
    }
-  ],
-  "typeFocus": ["PODER", "LAVAGEM"]
+  ]
  },
  "palmas": {
   "badge": "Insígnia Fames-19",
+  "classe": "DESVIO",
   "op": "Operação Fames-19 (PF, 2024, TO)",
   "opSource": "https://revistaoeste.com/politica/pf-mira-governador-do-tocantins-em-operacao-no-estado/",
   "boss": {
@@ -1560,8 +1561,7 @@
      "accessory": "chapéu panamá"
     }
    }
-  ],
-  "typeFocus": ["DESVIO"]
+  ]
  },
  "brasilia": {
   "elite": [
@@ -1579,7 +1579,8 @@
      "cap": "#111111",
      "accessory": "pasta 3x4"
     },
-    "theme": "agro"
+    "theme": "agro",
+    "classe": "DESVIO"
    },
    {
     "name": "Sir Bet Bilionário",
@@ -1595,7 +1596,8 @@
      "cap": "#7a1f1f",
      "accessory": "relógio dourado"
     },
-    "theme": "bets"
+    "theme": "bets",
+    "classe": "LAVAGEM"
    },
    {
     "name": "Doutora Juros Altíssimos",
@@ -1610,7 +1612,8 @@
      "pants": "#222222",
      "accessory": "óculos escuros"
     },
-    "theme": "banco"
+    "theme": "banco",
+    "classe": "PODER"
    },
    {
     "name": "Mestre das Concessões",
@@ -1626,7 +1629,8 @@
      "cap": "#2f4f2f",
      "accessory": "corrente de ouro"
     },
-    "theme": "empreiteira"
+    "theme": "empreiteira",
+    "classe": "PROPINA"
    }
   ],
   "champion": {

@@ -4,7 +4,7 @@
 // Habilidades suportadas pelo motor (nomes podem ser sobrescritos por data/balance.json).
 const ABILITIES = {
   foro:        { name: 'Foro Privilegiado',  desc: 'Mais difícil de prender.' },
-  carteirada:  { name: 'Carteirada',         desc: 'Ao entrar, baixa o Ataque do adversário.' },
+  carteirada:  { name: 'Carteirada',         desc: 'Ao entrar, baixa a Truculência do adversário.' },
   imunidade:   { name: 'Imunidade Parlamentar', desc: 'Não sofre estados.' },
   blindagem:   { name: 'Blindagem',          desc: 'Recebe metade do dano com a vida cheia.' },
   contato:     { name: 'Rabo Preso',         desc: 'Quem bate nele pode virar INVESTIGADO.' },
@@ -14,7 +14,7 @@ const ABILITIES = {
   especialista:{ name: 'Especialista',       desc: 'Golpes da própria classe ficam ainda mais fortes.' },
   recurso:     { name: 'Recurso Infinito',   desc: 'Com a vida cheia, aguenta um golpe fatal com 1 de vida.' },
   acelera:     { name: 'Fuga Rápida',        desc: 'Fica mais rápido a cada turno.' },
-  delator:     { name: 'Delação',            desc: 'Ao ser derrotado, baixa a Defesa de quem o derrotou.' },
+  delator:     { name: 'Delação',            desc: 'Ao ser derrotado, baixa a Couraça de quem o derrotou.' },
 };
 
 const STATUS_INFO = {
@@ -32,6 +32,35 @@ const movePP = mv => mv.pp || (!mv.pow ? 20 : mv.pow >= 90 ? 5 : mv.pow >= 75 ? 
 MOVES.desespero = { name: 'Desespero', type: 'NORMAL', cat: 'fis', pow: 50, acc: 100, pp: 1, eff: 'recoil', chance: 100 };
 
 // ---------- Base, carreira e status ----------
+// Os seis atributos (ordem usada em base, iv e tr) e o equivalente no Pokémon.
+const STATS = [
+  { k: 'hp',  name: 'Vida',        like: 'HP',              does: 'quanto dano o político aguenta' },
+  { k: 'atk', name: 'Truculência', like: 'Ataque',          does: 'aumenta o dano dos golpes FÍSICOS' },
+  { k: 'def', name: 'Couraça',     like: 'Defesa',          does: 'reduz o dano recebido de golpes FÍSICOS' },
+  { k: 'spa', name: 'Influência',  like: 'Ataque Especial', does: 'aumenta o dano dos golpes À DISTÂNCIA' },
+  { k: 'spd', name: 'Assessoria',  like: 'Defesa Especial', does: 'reduz o dano recebido de golpes À DISTÂNCIA' },
+  { k: 'spe', name: 'Agilidade',   like: 'Velocidade',      does: 'define quem age primeiro no turno' },
+];
+// Temperamento de cada exemplar (as "natures"): +10% em um atributo e -10% em outro. [nome, sobe, desce]
+const TEMPERS = [['Equilibrado', 0, 0], ['Barraqueiro', 1, 3], ['Valentão', 1, 5], ['Estrategista', 3, 1], ['Marqueteiro', 3, 2], ['Casca-grossa', 2, 5],
+  ['Teimoso', 2, 3], ['Formalista', 4, 1], ['Cauteloso', 4, 5], ['Escorregadio', 5, 2], ['Apressado', 5, 4]];
+const temperOf = m => TEMPERS[m.tm || 0] || TEMPERS[0];
+// Treino: pontos ganhos em lutas e com itens do almoxarifado. 100 pontos valem cerca de +31 de atributo base.
+const TRAIN_MAX = 100, TRAIN_TOTAL = 250;
+function train(m, i, n) {   // devolve quanto entrou de fato
+  m.tr = m.tr || [0, 0, 0, 0, 0, 0];
+  const add = Math.max(0, Math.min(n, TRAIN_MAX - m.tr[i], TRAIN_TOTAL - m.tr.reduce((a, b) => a + b, 0)));
+  if (!add) return 0;
+  const old = stats(m).hp;
+  m.tr[i] += add;
+  if (m.hp > 0) m.hp += stats(m).hp - old;
+  return add;
+}
+const finalBase = p => p.stageBase ? p.stageBase[p.stageBase.length - 1] : base6(p);
+// Atributo de combate mais alto do político: é o que ele "ensina" a quem o derrota.
+const bestStat = p => { const b = finalBase(p); return b.indexOf(Math.max(...b)); };
+function trainTop(m, n) { const b = finalBase(POL[m.id]); [0, 1, 2, 3, 4, 5].sort((x, y) => b[y] - b[x]).slice(0, 2).forEach(i => train(m, i, n)); return m; }
+
 function base6(p) {
   const b = p.base;
   return b.length >= 6 ? b : [b[0], b[1], b[2], b[1], b[2], b[3]]; // [hp, atk, def, spa, spd, spe]
@@ -59,8 +88,9 @@ function stats(m) {
   // stageBase: status base próprios de cada cargo; senão, base escalada pelo cargo atual.
   const sb = p.stageBase && p.stageBase[Math.min(careerStage(p, L), p.stageBase.length - 1)];
   const b = sb || base6(p).map(v => v * stageBoost(p, L));
-  const o = i => Math.floor((2 * b[i] + iv[i]) * L / 100) + 5;
-  return { hp: Math.floor((2 * b[0] + iv[0]) * L / 100) + L + 10, atk: o(1), def: o(2), spa: o(3), spd: o(4), spe: o(5) };
+  const tr = m.tr || [0, 0, 0, 0, 0, 0], [, up, down] = temperOf(m), eff = i => 2 * b[i] + iv[i] + tr[i] * 0.63;
+  const o = i => Math.floor((Math.floor(eff(i) * L / 100) + 5) * (up === down ? 1 : i === up ? 1.1 : i === down ? 0.9 : 1));
+  return { hp: Math.floor(eff(0) * L / 100) + L + 10, atk: o(1), def: o(2), spa: o(3), spd: o(4), spe: o(5) };
 }
 
 function movesAt(id, lvl) {
@@ -68,7 +98,8 @@ function movesAt(id, lvl) {
 }
 
 function makeMon(id, lvl) {
-  const m = { id, lvl, xp: lvl ** 3, moves: movesAt(id, lvl), iv: Array.from({ length: 6 }, () => Math.floor(Math.random() * 32)), status: null };
+  const m = { id, lvl, xp: lvl ** 3, moves: movesAt(id, lvl), iv: Array.from({ length: 6 }, () => Math.floor(Math.random() * 32)),
+    tm: Math.floor(Math.random() * TEMPERS.length), tr: [0, 0, 0, 0, 0, 0], status: null };
   m.pp = Object.fromEntries(m.moves.map(k => [k, movePP(MOVES[k])]));
   m.hp = stats(m).hp;
   return m;
@@ -78,6 +109,8 @@ function makeMon(id, lvl) {
 function upgradeMon(m) {
   if (!POL[m.id]) return false;
   m.iv = m.iv || Array.from({ length: 6 }, () => 15);
+  if (m.tm == null) m.tm = m.iv.reduce((a, b) => a + b, 0) % TEMPERS.length;
+  m.tr = m.tr || [0, 0, 0, 0, 0, 0];
   m.moves = (m.moves || []).filter(k => MOVES[k]);
   if (!m.moves.length) m.moves = movesAt(m.id, m.lvl);
   m.pp = m.pp || {};

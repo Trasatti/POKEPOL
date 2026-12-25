@@ -23,6 +23,7 @@ function makeCtx() {
     fetch: () => Promise.reject(new Error('sem rede nos testes')),
     Image: function () {},
     G: { party: [], gyms: {} },
+    rand: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),   // vem de game.js
   };
   sandbox.globalThis = sandbox;
   win.window = win;

@@ -82,7 +82,7 @@ const dexName = p => `${realName(p)} <span class="dim">${p.name}</span>`;
 
 // ---------- Save ----------
 function saveGame() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(G)); return true; } catch (e) { return false; }
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(INT ? Object.assign({}, G, INT.back) : G)); return true; } catch (e) { return false; }
 }
 function loadGame() {
   try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; }
@@ -280,7 +280,7 @@ function showFicha(p) {
   return new Promise(res => {
     const f = el('div', 'box ficha', `<div class="ft">FICHA DA PF · Nº ${String(p.dex).padStart(3, '0')}</div>
       <div class="fb"><img src="${spriteURL(p)}"><div><b>${realName(p)}</b> <span class="dim">“${p.name}”</span><br>${typeChips(p.types)}
-      <p>${p.fact}</p></div></div><div class="fh">${keyHint('continuar')}</div>`);
+      <p>${p.fact}</p><p class="tip">${weakSide(p)}</p></div></div><div class="fh">${keyHint('continuar')}</div>`);
     const done = () => { pop(); f.remove(); ui.classList.remove('ficha-open'); res(); };
     const pop = pushHandler(b => { if (b === 'a' || b === 'b') done(); });
     f.onclick = done;
@@ -301,19 +301,31 @@ function toast(msg) { const t = el('div', 'toast', msg); ui.appendChild(t); setT
 // ---------- Telas de informação ----------
 function hpClass(f) { return f > 0.5 ? '' : f > 0.2 ? 'y' : 'r'; }
 
+// Barras dos seis atributos: valores do exemplar (m) ou potencial do político na última fase da carreira.
+function statBars(p, m) {
+  const b = finalBase(p), st = m && stats(m), [tn, up, down] = m ? temperOf(m) : ['', 0, 0];
+  const ref = i => m ? (i ? (2 * 130 + 31) * m.lvl / 100 + 5 : (2 * 130 + 31) * m.lvl / 100 + m.lvl + 10) : 150;
+  return `<div class="bars">${STATS.map((s, i) => { const v = m ? st[s.k] : Math.round(b[i]), mk = up !== down && i === up ? '<span class="edge up">▲</span>' : up !== down && i === down ? '<span class="edge down">▼</span>' : '';
+    return `<span class="bn">${s.name}${mk}</span><span class="bar"><i class="s${i}" style="width:${Math.min(100, v / ref(i) * 100)}%"></i></span><span class="bv">${v}${m && m.tr && m.tr[i] ? `<small>+${m.tr[i]}</small>` : ''}</span>`; }).join('')}</div>`;
+}
+// Dica tática pela diferença entre as duas defesas.
+function weakSide(p) {
+  const b = finalBase(p), d = b[2] / b[4];
+  return d > 1.15 ? 'Resiste a golpes físicos. <b>Ataque à distância!</b>' : d < 0.87 ? 'Resiste a golpes à distância. <b>Ataque com golpes físicos!</b>' : 'Defesas equilibradas.';
+}
+
 function monDetailHTML(p, m) {
   const seen = !m && !G.seen[p.id];
   const st = m ? stats(m) : null;
   const img = seen ? silURL(p) : spriteURL(p);
   const ab = p.ability && ABILITIES[p.ability] ? ABILITIES[p.ability].name + ' — ' + ABILITIES[p.ability].desc : '—';
-  const extra = m ? `<div class="stats"><span><b>Vida</b> ${m.hp}/${st.hp}</span><span><b>Vel</b> ${st.spe}</span><span><b>Atq</b> ${st.atk}</span><span><b>Def</b> ${st.def}</span><span><b>Atq Esp</b> ${st.spa}</span><span><b>Def Esp</b> ${st.spd}</span></div>
-      <div class="sec"><b>Cargo:</b> ${rankName(m) || '—'} ${statusChip(m)}</div><div class="sec"><b>Habilidade:</b> ${ab}</div>
-      <div class="sec"><b>Golpes:</b></div><div class="moves">${m.moves.map(k => `<span>${MOVES[k].name} <span class="dim">${m.pp[k]}/${movePP(MOVES[k])}</span></span>`).join('')}</div>`
-    : (p.career ? `<div class="sec"><b>Carreira:</b> ${p.career.map(c => c.rank).join(' → ')}</div>` : '');
+  const extra = m ? `${statBars(p, m)}<div class="moves">${m.moves.map(k => `<span>${{ fis: '👊', esp: '📡', status: '✨' }[moveCat(MOVES[k])]} ${MOVES[k].name} <span class="dim">${m.pp[k]}/${movePP(MOVES[k])}</span></span>`).join('')}</div><div class="sec"><b>Vida:</b> ${m.hp}/${st.hp} · <b>Temperamento:</b> ${temperOf(m)[0]} · <b>Treino:</b> ${(m.tr || []).reduce((a, b) => a + b, 0)}/${TRAIN_TOTAL}</div>
+      <div class="sec"><b>Cargo:</b> ${rankName(m) || '—'} ${statusChip(m)}</div><div class="sec"><b>Habilidade:</b> ${ab}</div>`
+    : statBars(p) + `<div class="sec">${weakSide(p)}</div>` + (p.career ? `<div class="sec"><b>Carreira:</b> ${p.career.map(c => c.rank).join(' → ')}</div>` : '');
   return `<h2><span class="ell">Nº ${String(p.dex).padStart(3, '0')} ${seen ? '?????' : dexName(p)}</span><span>${m ? 'Nv ' + m.lvl : (G.caught[p.id] ? 'PRESO' : '')}</span></h2>
     <div class="body"><div class="pic"><img src="${img}">${seen ? '' : typeChips(p.types)}</div>
     <div class="txt">${seen ? 'Ainda não visto. Procure no mato alto!' :
-      `<b>${p.real}</b>${p.poke ? ` <span class="dim">· inspirado em ${p.poke}</span>` : ''}<br><span class="cls">${classLine(p.types[0])}</span><br>${p.fact}` + extra}
+      `<b>${p.real}</b>${p.poke ? ` <span class="dim">· inspirado em ${p.poke}</span>` : ''}<br><span class="cls">${classLine(p.types[0])}</span>` + (m ? extra + `<div class="sec">${p.fact}</div>` : `<br>${p.fact}` + extra)}
     </div></div><div class="foot">Paródia. Investigados não condenados são presumidos inocentes.</div>`;
 }
 
@@ -359,7 +371,8 @@ async function pickPartyMember(title, filter = () => true) {
 
 function useHealItem(key, m) {
   const it = ITEMS[key], st = stats(m);
-  if (it.cure) { if (!m.status || m.hp <= 0) return false; m.status = null; m.sleep = 0; }
+  if (it.train != null) { if (!train(m, it.train, 10)) return false; }
+  else if (it.cure) { if (!m.status || m.hp <= 0) return false; m.status = null; m.sleep = 0; }
   else if (it.revive) { if (m.hp > 0) return false; m.hp = Math.floor(st.hp / 2); }
   else { if (m.hp <= 0 || m.hp >= st.hp) return false; m.hp = Math.min(st.hp, m.hp + it.heal); }
   G.items[key]--; if (!G.items[key]) delete G.items[key];
@@ -381,12 +394,13 @@ async function openBag(inBattle = false) {
     if (i < 0) return null;
     const k = keys[i], it = ITEMS[k];
     if (it.ball) { if (inBattle) return { ball: k }; toast('Use em batalha!'); continue; }
-    const m = await pickPartyMember('Usar em quem?', mm => it.cure ? mm.hp > 0 && !!mm.status : it.revive ? mm.hp <= 0 : mm.hp > 0 && mm.hp < stats(mm).hp);
+    if (it.train != null && inBattle) { toast('Treino só fora da batalha!'); continue; }
+    const m = await pickPartyMember('Usar em quem?', mm => it.train != null ? (mm.tr || [])[it.train] < TRAIN_MAX && mm.tr.reduce((a, b) => a + b, 0) < TRAIN_TOTAL : it.cure ? mm.hp > 0 && !!mm.status : it.revive ? mm.hp <= 0 : mm.hp > 0 && mm.hp < stats(mm).hp);
     if (!m) continue;
     const before = m.hp;
     if (useHealItem(k, m)) {
       if (inBattle) return { used: k, mon: m, healed: m.hp - before };
-      toast(it.cure ? `${monName(m)} está livre!` : `${monName(m)} recuperou ${m.hp - before} de vida`);
+      toast(it.train != null ? `${monName(m)}: ${STATS[it.train].name} em treino (${m.tr[it.train]}/${TRAIN_MAX})` : it.cure ? `${monName(m)} está livre!` : `${monName(m)} recuperou ${m.hp - before} de vida`);
     }
   }
 }
@@ -409,14 +423,27 @@ function classesHTML() {
     <div class="foot">A classe segue o caso descrito na ficha. Investigados não condenados são presumidos inocentes.</div>`;
 }
 
+// Quadro dos atributos: o que cada um faz e como melhorar.
+function statsHTML() {
+  return `<h2><span class="ell">ATRIBUTOS</span><span>como funcionam</span></h2>
+    <div class="body"><div class="txt attrs">${STATS.map((s, i) => `<div class="at"><b class="c${i}">${s.name}</b><span class="dim">${s.like}</span><span>${s.does}</span></div>`).join('')}
+    <p>👊 <b>Físico:</b> Truculência de quem bate contra Couraça de quem leva. 📡 <b>À distância:</b> Influência contra Assessoria.</p>
+    <p><b>Como melhorar:</b> subir de nível, evoluir, vencer lutas (treina o ponto forte do adversário) e usar os cursos do ALMOXARIFADO. Limite: ${TRAIN_MAX} por atributo e ${TRAIN_TOTAL} no total.</p>
+    <p><b>Temperamento:</b> cada exemplar capturado é diferente: ▲ 10% a mais e ▼ 10% a menos.</p></div></div><div class="foot">Veja os números em EQUIPE › RESUMO.</div>`;
+}
+async function openGuide() {
+  const i = await choose(['CLASSES DE CRIME', 'ATRIBUTOS', 'VOLTAR'], { cls: 'menu-right' });
+  if (i === 0) await showDetail(classesHTML()); else if (i === 1) await showDetail(statsHTML());
+}
+
 async function startMenu() {
   for (;;) {
-    const i = await choose(['POLIDEX', 'EQUIPE', 'MOCHILA', 'INSÍGNIAS', 'CLASSES', G.name.toUpperCase(), 'SALVAR', 'FECHAR']);
+    const i = await choose(['POLIDEX', 'EQUIPE', 'MOCHILA', 'INSÍGNIAS', 'GUIA', G.name.toUpperCase(), 'SALVAR', 'FECHAR']);
     if (i === 0) await openPolidex();
     else if (i === 1) await openParty();
     else if (i === 2) await openBag();
     else if (i === 3) await openBadges();
-    else if (i === 4) await showDetail(classesHTML());
+    else if (i === 4) await openGuide();
     else if (i === 5) await openAgentCard();
     else if (i === 6) { await say(saveGame() ? 'Jogo salvo!' : 'Não foi possível salvar neste navegador.'); closeDlg(); }
     else return;
@@ -490,6 +517,7 @@ async function carceragem() {
 function worldPress(btn) {
   if (S.moving) return;
   if (btn === 'start') { runScript(startMenu); return; }
+  if (INT) { if (btn === 'a') interiorPress(); return; }
   if (btn === 'a') {
     const [dx, dy] = DIRS[G.dir];
     const tx = G.x + dx, ty = G.y + dy;
@@ -531,9 +559,9 @@ function updateWorld(dt) {
   if (S.turnAt && now - S.turnAt < 90) return;
   const [dx, dy] = DIRS[d];
   const nx = G.x + dx, ny = G.y + dy;
-  const b = buildingAtDoor(nx, ny);
+  const b = !INT && buildingAtDoor(nx, ny);
   if (b && d === 'up') { runScript(() => enterBuilding(b)); return; }
-  if (isSolid(nx, ny)) { if (S.tick % 16 === 0) sfx(110, 0.04, 'square', 0.03); return; }
+  if (INT ? intSolid(nx, ny) : isSolid(nx, ny)) { if (S.tick % 16 === 0) sfx(110, 0.04, 'square', 0.03); return; }
   S.fromX = G.x; S.fromY = G.y; G.x = nx; G.y = ny;
   S.moving = true; S.mt = 0; S.frame++;
   updateWorld(dt);
@@ -551,6 +579,7 @@ function showRegion() {
 }
 
 function onStep() {
+  if (INT) return interiorStep();
   showRegion();
   const zone = tileAt(G.x, G.y) === 'tall' && zoneAt(G.x, G.y);
   if (zone && Math.random() < 0.12) {
@@ -569,6 +598,7 @@ function playerPixel() {
 // Tamanho do tile na tela: fixo (4x a arte de 16 px no PC, 3x em tela de toque), multiplicado pela densidade da tela.
 const TILE_CSS = matchMedia('(pointer: coarse)').matches ? 48 : 64;
 function drawWorld() {
+  if (INT) return drawInterior();
   const tilePx = Math.max(16, Math.round(TILE_CSS * VIEW.dpr / 16) * 16);
   const Z = tilePx / TILE, VW = cv.width / Z, VH = cv.height / Z, snap = v => Math.round(v * Z) / Z;
   ctx.save(); ctx.setTransform(Z, 0, 0, Z, 0, 0);
@@ -728,7 +758,7 @@ async function enterBuilding(b) {
 // ---------- Batalha ----------
 let B = null;
 const freshStages = () => ({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0, acc: 0 });
-const STAT_NAMES = { atk: 'O Ataque', def: 'A Defesa', spa: 'O Ataque Especial', spd: 'A Defesa Especial', spe: 'A Velocidade', acc: 'A Precisão' };
+const STAT_NAMES = { atk: 'A Truculência', def: 'A Couraça', spa: 'A Influência', spd: 'A Assessoria', spe: 'A Agilidade', acc: 'A Precisão' };
 const sideMon = side => side === 'p' ? G.party[B.pi] : B.team[B.ei];
 const otherSide = side => side === 'p' ? 'e' : 'p';
 
@@ -761,7 +791,9 @@ async function bossBattle(key) {
   const boss = BOSSES[key];
   const team = boss.team.map(([id, l]) => makeMon(id, l));
   await transition();
-  const res = await battle({ team, boss: key });
+  const pol = { cunha: 'cunhamon', bolsonaro: 'golpenaro' }[key];
+  if (pol) await versus({ name: boss.name, title: boss.title, pol, lines: boss.intro || [] }, { cls: POL[pol].types[0], team, leader: true, tag: key === 'bolsonaro' ? 'CHEFÃO FINAL' : 'CONGRESSO NACIONAL' });
+  const res = await battle({ team, boss: key, spoke: !!pol });
   if (res === 'win') {
     G.badges.push(boss.badge);
     G.money += boss.prize * 500;
@@ -780,7 +812,7 @@ async function whiteout() {
   await say('Todos os seus aliados foram derrotados...');
   G.money = Math.floor(G.money * 0.9);   // perder dói pouco: só 10% da verba
   await say('Você foi afastado e levado de volta à Superintendência. A corregedoria bloqueou 10% da verba.');
-  healAll(); const back = G.lastPF || startPos(); G.x = back.x; G.y = back.y; G.dir = 'up'; S.moving = false;
+  healAll(); const back = G.lastPF || startPos(); INT = null; S.iris = null; G.x = back.x; G.y = back.y; G.dir = 'up'; S.moving = false;
   saveGame(); closeDlg();
 }
 
@@ -839,18 +871,20 @@ function anim(ms, fn) {
 }
 
 function drawBattle() {
-  const g = ctx.createLinearGradient(0, 0, 0, SH);
-  g.addColorStop(0, '#f8f8e0'); g.addColorStop(0.55, '#d8f0c0'); g.addColorStop(1, '#a8d890');
+  const g = ctx.createLinearGradient(0, 0, 0, SH), th = B && B.bo && B.bo.cls && INT_THEME[B.bo.cls];   // luta em ginásio: salão com as cores da classe
+  if (th) { g.addColorStop(0, th.wall); g.addColorStop(0.3, th.wall); g.addColorStop(0.31, th.trim); g.addColorStop(0.35, th.trim); g.addColorStop(0.36, th.floor[0]); g.addColorStop(1, th.floor[1]); }
+  else { g.addColorStop(0, '#f8f8e0'); g.addColorStop(0.55, '#d8f0c0'); g.addColorStop(1, '#a8d890'); }
   ctx.fillStyle = g; ctx.fillRect(0, 0, SW, SH);
-  ctx.fillStyle = '#c8e0a0';
+  ctx.fillStyle = th ? th.carpet : '#c8e0a0';
   ctx.beginPath(); ctx.ellipse(368, 102, 76, 15, 0, 0, 7); ctx.fill();
   ctx.beginPath(); ctx.ellipse(116, 180, 96, 18, 0, 0, 7); ctx.fill();
-  ctx.fillStyle = '#98c078';
+  ctx.fillStyle = th ? 'rgba(0,0,0,.22)' : '#98c078';
   ctx.beginPath(); ctx.ellipse(368, 104, 66, 9, 0, 0, Math.PI); ctx.fill();
   ctx.beginPath(); ctx.ellipse(116, 182, 84, 12, 0, 0, Math.PI); ctx.fill();
   if (!B) return;
   const e = B.team[B.ei], p = G.party[B.pi];
   const A = B.anim;
+  if (B.trainer) { const im = personSprite(B.trainer.look, 'down', 0), h = 100; ctx.drawImage(im, 368 - h * im.width / im.height / 2 + B.trainer.dx, 106 - h, h * im.width / im.height, h); }
   if (A.e.vis) {
     ctx.globalAlpha = A.e.alpha;
     drawPol(POL[e.id], false, 320 + A.e.dx, 4 + A.e.dy, 96);
@@ -874,22 +908,31 @@ async function hitAnim(side) {
   a.dx = 0;
 }
 
-async function battle({ team, wild = false, boss = null }) {
+async function battle({ team, wild = false, boss = null, spoke = false }) {
   if (!G.party.some(m => m.hp > 0)) { await say('Sua equipe está sem condições de lutar. Procure a Superintendência!'); closeDlg(); return 'lose'; }
   S.mode = 'battle';
   B = { team, wild, boss, bo: typeof boss === 'string' ? BOSSES[boss] : boss, ei: 0, pi: G.party.findIndex(m => m.hp > 0), st: { p: freshStages(), e: freshStages() }, vol: { p: {}, e: {} },
     runs: 0, anim: { e: { vis: true, alpha: 1, dx: 240, dy: 0 }, p: { vis: false, alpha: 1, dx: 0, dy: 0 } },
     showE: false, showP: false, used: new Set(), fichas: new Set([team[0].id]) };
   G.seen[team[0].id] = true;
+  if (B.bo && B.bo.look) {   // o adversário aparece primeiro e só depois manda o político
+    B.anim.e.vis = false; B.trainer = { look: B.bo.look, dx: 240 };
+    await anim(420, t => { B.trainer.dx = 240 * (1 - t); });
+    await say(`${B.bo.name}, ${B.bo.title}, quer lutar!`);
+    await say(`${B.bo.name} mandou ${monName(team[0])}!`, { wait: false });
+    await anim(320, t => { B.trainer.dx = 240 * t; });
+    B.trainer = null; B.anim.e.dx = 240; B.anim.e.vis = true;
+  }
   await anim(450, t => { B.anim.e.dx = 240 * (1 - t); });
   B.showE = true; updateHud();
-  if (wild) {
+  if (B.bo && B.bo.look) await showFicha(POL[team[0].id]);
+  else if (wild) {
     await say(`Um ${monName(team[0])} selvagem apareceu!`);
     await showFicha(POL[team[0].id]);
   } else {
     const bo = B.bo;
     await say(typeof boss === 'string' ? `${bo.title}! ${bo.name} resiste à prisão!` : `${bo.name}, ${bo.title}, quer lutar!`);
-    for (const l of bo.intro || []) await say(`${bo.name}: "${l}"`);
+    for (const l of spoke ? [] : bo.intro || []) await say(`${bo.name}: "${l}"`);
     await say(`${bo.name} mandou ${monName(team[0])}!`);
     await showFicha(POL[team[0].id]);
   }
@@ -964,7 +1007,7 @@ async function endOfTurn() {
     }
     if (m.hp > 0 && hasAb(m, 'acelera') && B.st[side].spe < 6) {
       B.st[side].spe++;
-      await say(`Fuga Rápida! A Velocidade de ${nm} subiu!`);
+      await say(`Fuga Rápida! A Agilidade de ${nm} subiu!`);
     }
   }
   const foe = sideMon('e');
@@ -980,7 +1023,7 @@ async function handleFaints() {
   if (foe.hp <= 0) {
     await faintAnim('e');
     await say(`${battleName(foe, 'e')} foi derrotado!`);
-    if (hasAb(foe, 'delator') && me.hp > 0) { B.st.p.def = Math.max(-6, B.st.p.def - 1); await say(`Delação! A Defesa de ${monName(me)} caiu!`); }
+    if (hasAb(foe, 'delator') && me.hp > 0) { B.st.p.def = Math.max(-6, B.st.p.def - 1); await say(`Delação! A Couraça de ${monName(me)} caiu!`); }
     await giveXP(foe);
     const next = B.team.findIndex(m => m.hp > 0);
     if (next < 0) {
@@ -1011,7 +1054,7 @@ async function onEnter(side) {
   const m = sideMon(side), o = otherSide(side);
   if (hasAb(m, 'carteirada') && sideMon(o).hp > 0 && B.st[o].atk > -6) {
     B.st[o].atk--;
-    await say(`Carteirada de ${battleName(m, side)}! O Ataque de ${battleName(sideMon(o), o)} caiu!`);
+    await say(`Carteirada de ${battleName(m, side)}! A Truculência de ${battleName(sideMon(o), o)} caiu!`);
   }
 }
 
@@ -1064,7 +1107,7 @@ async function chooseAction() {
   }
 }
 
-const CAT_LABEL = { fis: 'Físico', esp: 'Especial', status: 'Status' };
+const CAT_LABEL = { fis: '👊 Físico', esp: '📡 À distância', status: '✨ Efeito' };
 async function chooseMove(me) {
   if (me.moves.every(k => !me.pp[k])) {
     await say(`${monName(me)} não tem mais golpes! Vai no desespero!`);
@@ -1096,7 +1139,7 @@ async function chooseMove(me) {
 
 async function choosePartyInBattle(cancel) {
   for (;;) {
-    const i = await listScreen(cancel ? 'EQUIPE' : 'Escolha o próximo aliado', G.party, partyRow);
+    const i = await listScreen(cancel ? 'EQUIPE' : 'Escolha o próximo aliado', G.party, partyRow, { start: Math.max(0, G.party.findIndex((m, k) => m.hp > 0 && k !== B.pi)) });
     if (i < 0) { if (cancel) return null; continue; }
     if (G.party[i].hp <= 0) { toast('Esse está fora de combate!'); continue; }
     if (i === B.pi) { toast('Já está em campo!'); continue; }
@@ -1263,15 +1306,20 @@ async function giveXP(foe) {
   for (const i of alive) {
     const m = G.party[i];
     m.xp += each;
+    const si = bestStat(POL[foe.id]), tr = train(m, si, B.wild ? 3 : 5);   // vencer também treina o ponto forte do adversário
+    if (tr) toast(`${monName(m)} treinou ${STATS[si].name} (+${tr})`);
     if (i === B.pi) updateHud();
     await say(`${monName(m)} ganhou ${each} pontos de experiência!`);
     while (m.lvl < 100 && m.xp >= (m.lvl + 1) ** 3) {
-      const old = stats(m).hp, oldStage = careerStage(POL[m.id], m.lvl);
+      const was = stats(m), old = was.hp, oldStage = careerStage(POL[m.id], m.lvl);
       m.lvl++;
       m.hp += stats(m).hp - old;
       if (i === B.pi) updateHud();
       sfx(784, 0.1, 'square', 0.05); await sleep(90); sfx(1046, 0.15, 'square', 0.05);
+      const now = stats(m), card = el('div', 'box lvcard', STATS.map(s => `<span>${s.name}</span><b>${now[s.k]}</b><i>+${now[s.k] - was[s.k]}</i>`).join(''));
+      ui.appendChild(card);
       await say(`${monName(m)} subiu para o nível ${m.lvl}!`);
+      card.remove();
       for (const [l, mk] of POL[m.id].learn) if (l === m.lvl) await learnMove(m, mk);
       if (careerStage(POL[m.id], m.lvl) !== oldStage) { await promote(m, i === B.pi); if (i === B.pi) { $('#hudP').dataset.key = ''; updateHud(); } }
     }
@@ -1427,7 +1475,7 @@ async function intro() {
   await say('Dois presos aceitaram colaborar com a PF em troca de benefícios.');
   await say('Treine bem o seu colaborador: de PRESO ele evolui para PRISÃO DOMICILIAR e, no fim, para PROTEÇÃO À TESTEMUNHA!');
   await say('Cada político tem uma CLASSE, como pedra, papel e tesoura: Lavagem vence Propina, que vence Desvio de Verba...');
-  await say('...que vence Abuso de Poder, que vence Lavagem! No menu CLASSES você consulta quem vence quem.');
+  await say('...que vence Abuso de Poder, que vence Lavagem! No menu GUIA você consulta as classes e os atributos.');
   await say('Para começar, escolha seu primeiro colaborador.');
   for (;;) {
     const id = await chooseStarter();
@@ -1484,7 +1532,7 @@ function frame(now = 0) {
   if (coarseMQ.matches) { const busy = S.mode !== 'world' || handlers.length > 0 || !!$('#dlg'); if (busy !== S.busy) { S.busy = busy; $('#touch').classList.toggle('busy', busy); } }
   fitCanvas();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = S.mode === 'battle' ? '#b8e0a0' : S.mode === 'cutscene' ? '#8cc4f4' : S.mode === 'title' ? '#0e1c48' : S.mode === 'intro' ? '#1e3a78' : '#000';
+  ctx.fillStyle = S.mode === 'battle' ? (B && B.bo && B.bo.cls ? '#1a1524' : '#b8e0a0') : S.mode === 'versus' ? '#0a0812' : S.mode === 'cutscene' ? '#8cc4f4' : S.mode === 'title' ? '#0e1c48' : S.mode === 'intro' ? '#1e3a78' : '#000';
   ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.setTransform(VIEW.k, 0, 0, VIEW.k, VIEW.ox, VIEW.oy);
   if (S.mode === 'world' || S.mode === 'trans') {
@@ -1492,9 +1540,11 @@ function frame(now = 0) {
     drawWorld();
     if (S.mode === 'trans' && S.flash) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height); }
   } else if (S.mode === 'battle') drawBattle();
+  else if (S.mode === 'versus') drawVersus();
   else if (S.mode === 'cutscene') drawCutscene();
   else if (S.mode === 'title') drawTitle();
   else if (S.mode === 'intro') { ctx.fillStyle = '#1e3a78'; ctx.fillRect(0, 0, SW, SH); ctx.fillStyle = '#2c4e9a'; ctx.beginPath(); ctx.ellipse(SW / 2, 172, 110, 18, 0, 0, 7); ctx.fill(); drawPol(MENTOR, false, SW / 2 - 80, 10, 160); }
+  if (S.iris != null) drawIris();
   requestAnimationFrame(frame);
 }
 

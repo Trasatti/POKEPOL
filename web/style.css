@@ -178,6 +178,29 @@ kbd { display: inline-block; min-width: 1.6em; padding: .05em .35em; margin: 0 .
 .hud .rank { font-size: .72em; color: #556; min-height: 1em; display: flex; align-items: center; gap: .3em; }
 .hud .rank .rk { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud .rank .chip { flex: none; }
+/* atributos */
+.bars { display: grid; grid-template-columns: 6.6em 1fr 4em; align-items: center; gap: .08em .5em; margin: .35em 0; }
+.bars .bar { height: .5em; background: #cfd3dc; border-radius: .3em; overflow: hidden; }
+.bars .bar i { display: block; height: 100%; }
+.bars .bv { font-weight: 700; } .bars .bv small { color: #1f8a3a; margin-left: .25em; }
+.bars .s0 { background: #3cb45a; } .bars .s1 { background: #d8482f; } .bars .s2 { background: #d8982f; } .bars .s3 { background: #3a78d8; } .bars .s4 { background: #7a58c8; } .bars .s5 { background: #1fa8a0; }
+.attrs .at { display: grid; grid-template-columns: 6.6em 8em 1fr; gap: .4em; }
+.detail .attrs .c0 { color: #257a3a; } .detail .attrs .c1 { color: #b8361f; } .detail .attrs .c2 { color: #96650f; } .detail .attrs .c3 { color: #2358ac; } .detail .attrs .c4 { color: #5c3da8; } .detail .attrs .c5 { color: #127a74; }
+.attrs p { margin: .4em 0 0; }
+.ficha .tip { color: #1e3a78; font-size: .92em; }
+.lvcard { right: 1.5%; bottom: 35%; display: grid; grid-template-columns: auto auto auto; gap: .02em .6em; padding: .35em .7em; font-size: .72em; z-index: 7; }
+.lvcard b { text-align: right; } .lvcard i { font-style: normal; color: #1f8a3a; font-weight: 700; }
+/* entrada do ginásio e entrega da insígnia */
+.gym-banner { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15em; text-align: center; color: #fff; }
+.gym-banner::before { content: ''; position: absolute; left: -60%; right: -60%; top: 24%; bottom: 24%; background: var(--gc); border: solid #fff; border-width: .14em 0; z-index: -1; animation: gymband .35s ease-out; }
+.gym-banner .gi { font-size: 2em; line-height: 1.1; animation: gympop .5s .15s backwards; }
+.gym-banner .gl { font-size: .72em; opacity: .92; }
+.gym-banner .gt { font-size: 1.35em; font-weight: 800; letter-spacing: .03em; animation: gympop .45s .25s backwards; }
+.gym-banner .gw { font-size: .74em; background: rgba(0,0,0,.35); padding: .1em .7em; border-radius: 1em; }
+.badge-pop { position: absolute; left: 50%; top: 8%; transform: translateX(-50%); z-index: 7; display: flex; flex-direction: column; align-items: center; background: #14213dee; color: #f4c430; border: .14em solid #f4c430; border-radius: .6em; padding: .5em 1em; font-size: .85em; animation: gympop .5s; }
+.badge-pop img { width: 6em; height: 6em; image-rendering: pixelated; }
+@keyframes gymband { from { transform: scaleY(0); } }
+@keyframes gympop { from { scale: 0; } 70% { scale: 1.15; } }
 .edge { font-weight: 800; }
 .edge.up { color: #1f8a3a; }
 .edge.down { color: #c03030; }
@@ -241,7 +264,8 @@ kbd { display: inline-block; min-width: 1.6em; padding: .05em .35em; margin: 0 .
   .panel .list { padding-left: 19%; padding-right: 19%; }
   .panel .foot { padding-left: 19%; padding-right: 19%; }
   .detail .body { padding-left: 19%; padding-right: 19%; }
-  .detail .foot { padding-left: 19%; padding-right: 19%; }
+  .detail .foot { padding-left: 19%; padding-right: 19%; font-size: .5em; }
+  .detail .pic .chip { font-size: .62em; }
   .title-ui { bottom: 8%; }
   .name-input { left: 19%; right: 19%; }
   .starters { left: 19%; right: 19%; }
