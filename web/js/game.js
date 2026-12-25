@@ -324,8 +324,8 @@ function monDetailHTML(p, m) {
     : statBars(p) + `<div class="sec">${weakSide(p)}</div>` + (p.career ? `<div class="sec"><b>Carreira:</b> ${p.career.map(c => c.rank).join(' → ')}</div>` : '');
   return `<h2><span class="ell">Nº ${String(p.dex).padStart(3, '0')} ${seen ? '?????' : dexName(p)}</span><span>${m ? 'Nv ' + lvTxt(m.lvl) : (G.caught[p.id] ? 'PRESO' : '')}</span></h2>
     <div class="body"><div class="pic"><img src="${img}">${seen ? '' : typeChips(p.types)}</div>
-    <div class="txt">${seen ? 'Ainda não visto. Procure no mato alto!' :
-      `<b>${p.real}</b>${p.poke ? ` <span class="dim">· inspirado em ${p.poke}</span>` : ''}<br><span class="cls">${classLine(p.types[0])}</span>` + (m ? extra + `<div class="sec">${p.fact}</div>` : `<br>${p.fact}` + extra)}
+    <div class="txt">${seen ? `Ainda não visto. Procure no mato alto!<br><span class="dim">Região: ${homeLabel(p)}</span>` :
+      `<b>${p.real}</b> <span class="dim">· Região: ${homeLabel(p)}</span>${p.poke ? ` <span class="dim">· inspirado em ${p.poke}</span>` : ''}<br><span class="cls">${classLine(p.types[0])}</span>` + (m ? extra + `<div class="sec">${p.fact}</div>` : `<br>${p.fact}` + extra)}
     </div></div><div class="foot">Paródia. Investigados não condenados são presumidos inocentes.</div>`;
 }
 
@@ -991,7 +991,7 @@ function anim(ms, fn) {
 }
 
 function drawBattle() {
-  const g = ctx.createLinearGradient(0, 0, 0, SH), th = B && (B.bo && B.bo.cls ? INT_THEME[B.bo.cls] : INT && INT.obra ? INT_THEME.OBRA : INT && INT.tower ? INT_THEME.TORRE : null);   // luta em ginásio: salão com as cores da classe
+  const g = ctx.createLinearGradient(0, 0, 0, SH), th = B && (INT && INT.theme ? INT_THEME[INT.theme] : B.bo && B.bo.cls ? INT_THEME[B.bo.cls] : INT && INT.obra ? INT_THEME.OBRA : INT && INT.tower ? INT_THEME.TORRE : null);   // luta em ginásio: salão com as cores da classe
   if (th) { g.addColorStop(0, th.wall); g.addColorStop(0.3, th.wall); g.addColorStop(0.31, th.trim); g.addColorStop(0.35, th.trim); g.addColorStop(0.36, th.floor[0]); g.addColorStop(1, th.floor[1]); }
   else { g.addColorStop(0, '#f8f8e0'); g.addColorStop(0.55, '#d8f0c0'); g.addColorStop(1, '#a8d890'); }
   ctx.fillStyle = g; ctx.fillRect(0, 0, SW, SH);

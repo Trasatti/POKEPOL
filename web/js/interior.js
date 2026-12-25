@@ -4,7 +4,7 @@
 
 let INT = null;
 const INT_W = 13, INT_MID = 6;
-const INT_SOLID = new Set(['#', 'W', 'D', 'B', 'P', 'G', 'M', 'S', 'V']);
+const INT_SOLID = new Set(['#', 'W', 'D', 'B', 'P', 'G', 'M', 'S', 'V', 'R']);
 
 // Sala de n capangas. De baixo para cima: entrada, uma barreira por capanga (com uma passagem só) e o gabinete do chefão.
 // Símbolos: # parede, W parede de frente, . piso, c tapete, d gabinete, D/B objetos, P coluna, G portão, M mesa, E saída.
@@ -44,6 +44,10 @@ const INT_THEME = {
   DESVIO:  { floor: ['#d2ccc2', '#c6bfb4'], wall: '#ece4da', trim: '#d2602a', carpet: '#c8743a', dais: ['#8a7a6a', '#7e6e60'] },
   OBRA:    { floor: ['#8e8a82', '#86827a'], wall: '#4a4650', trim: '#e0a020', carpet: '#6a665e', dais: ['#6a665e', '#625e56'] },
   TORRE:   { floor: ['#f0e0b0', '#e4d098'], wall: '#f4e4b0', trim: '#c89838', carpet: '#b01828', dais: ['#e8d8a8', '#d4bc80'] },
+  EMP_jf:  { floor: ['#d8d4c8', '#cec9bb'], wall: '#eef0e6', trim: '#2e7d4f', carpet: '#8a2430', dais: ['#7a5a3a', '#6e5034'] },
+  EMP_odebrecht: { floor: ['#d6d6d2', '#cacac4'], wall: '#f2efe2', trim: '#c8a020', carpet: '#3a4a6a', dais: ['#5a6070', '#525866'] },
+  EMP_master: { floor: ['#d2dae6', '#c4cedd'], wall: '#e8eef8', trim: '#3a5fb0', carpet: '#1e2f5a', dais: ['#3a4668', '#343f5e'] },
+  EMP_rural: { floor: ['#dcd0c0', '#d0c3b0'], wall: '#f2eae0', trim: '#b02a2a', carpet: '#7a1f2b', dais: ['#6e4a34', '#62412d'] },
   PODER:   { floor: ['#dcd2e4', '#d0c4da'], wall: '#f0eaf4', trim: '#8a4bb0', carpet: '#7a2a4a', dais: ['#6a4a7a', '#603f70'] },
 };
 const intArt = {};
@@ -55,6 +59,10 @@ function intProp(cls, name) {
   const bill = (i, j) => { R(i, j, 9, 5, '#3f9a50'); R(i + 1, j + 1, 7, 3, '#a8e0a0'); R(i + 4, j + 1, 1, 3, '#3f9a50'); };
   const floor = (a, b) => { R(0, 0, 32, 32, a); R(0, 0, 16, 16, b); R(16, 16, 16, 16, b); R(0, 31, 32, 1, 'rgba(0,0,0,.07)'); R(31, 0, 1, 32, 'rgba(0,0,0,.07)'); };
   if (cls === 'OBRA' && name === '#') { R(0, 0, 32, 32, '#5e5a56'); R(0, 0, 32, 3, '#7a766e'); for (const [i, j] of [[0, 3], [16, 3], [8, 13], [24, 13], [0, 23], [16, 23]]) { R(i, j, 15, 9, '#6c6862'); R(i, j, 15, 1, '#827e76'); } }
+  else if (name === 'R') { R(0, 8, 32, 6, '#c89a62'); R(0, 8, 32, 2, '#e4bc88'); R(0, 14, 32, 16, '#8a5a34'); R(0, 18, 32, 4, th.trim); R(0, 29, 32, 2, '#5a3a20'); R(5, 3, 9, 6, '#2a3040'); R(6, 4, 7, 4, '#8ad0f8'); R(19, 5, 8, 4, '#f4f4f8'); R(20, 6, 6, 1, '#8a8aa0'); }   // balcão da recepção
+  else if (cls.startsWith('EMP_') && name === 'B') { R(1, 4, 30, 14, '#8a94a8'); R(1, 4, 30, 2, '#b0b8c8'); R(3, 7, 26, 9, th.trim); R(9, 8, 14, 10, '#1e2430'); R(10, 9, 12, 7, '#7ac8f0'); R(11, 10, 7, 1, '#e8f8ff'); R(11, 12, 9, 1, '#e8f8ff'); R(1, 18, 30, 5, '#d8b888'); R(1, 18, 30, 1, '#f0d4a8'); R(2, 23, 5, 8, '#a8845a'); R(25, 23, 5, 8, '#a8845a'); R(24, 15, 4, 4, '#f4f4f8'); outline(c); }   // baia com computador
+  else if (cls.startsWith('EMP_') && name === 'D') { R(11, 22, 11, 9, '#b0563a'); R(10, 21, 13, 3, '#c86a4a'); O(16, 12, 6, '#2f8a48'); O(10, 15, 4, '#3a9a54'); O(22, 15, 4, '#3a9a54'); O(13, 7, 4, '#3fa85c'); O(20, 7, 4, '#3fa85c'); R(15, 13, 2, 9, '#6a4a2a'); outline(c); }   // vaso de planta
+  else if (cls.startsWith('EMP_') && name === 'W') { R(0, 0, 32, 32, th.wall); R(0, 0, 32, 4, '#3a3346'); R(5, 7, 22, 12, '#5a6a80'); R(6, 8, 20, 10, '#a8d4f0'); R(15, 8, 2, 10, '#5a6a80'); R(8, 9, 4, 2, '#e4f4fc'); R(19, 9, 4, 2, '#e4f4fc'); R(0, 22, 32, 8, th.trim); R(0, 21, 32, 1, 'rgba(0,0,0,.25)'); R(0, 30, 32, 2, 'rgba(0,0,0,.35)'); }   // parede com janela
   else if (cls === 'OBRA' && name === 'D') { R(2, 18, 13, 12, '#c8c0ac'); R(2, 18, 13, 3, '#e0d8c4'); R(15, 20, 14, 10, '#b8b09c'); R(15, 20, 14, 3, '#d4ccb8'); R(8, 9, 14, 10, '#d0c8b4'); R(8, 9, 14, 3, '#e8e0cc'); R(24, 2, 2, 19, '#8a4a2a'); R(28, 5, 2, 16, '#8a4a2a'); outline(c); }
   else if (name === 'V') { R(0, 0, 32, 32, '#6a4a18'); R(2, 1, 28, 7, '#1a140c'); R(11, 2, 10, 5, '#2a4aa0'); R(14, 2, 4, 2, '#f6d468'); R(14, 4, 4, 3, '#f0a060'); R(3, 9, 26, 23, '#c89838'); R(5, 10, 10, 22, '#d0d4de'); R(17, 10, 10, 22, '#d0d4de'); R(7, 11, 2, 20, '#f0f4fa'); R(19, 11, 2, 20, '#f0f4fa'); R(15, 10, 2, 22, '#5a5e6a'); }
   else if (cls === 'TORRE' && name === 'D') { R(6, 26, 20, 5, '#8a6420'); R(9, 22, 14, 5, '#c89838'); R(13, 14, 6, 9, '#f0d070'); R(8, 3, 16, 12, '#f0c840'); R(10, 5, 3, 8, '#fff0a8'); R(4, 5, 4, 6, '#c89838'); R(24, 5, 4, 6, '#c89838'); outline(c); }   // troféu
@@ -88,7 +96,7 @@ function intProp(cls, name) {
 
 function drawInterior() {
   const tilePx = Math.max(16, Math.round(TILE_CSS * VIEW.dpr / 16) * 16), Z = tilePx / TILE, VW = cv.width / Z, VH = cv.height / Z;
-  const snap = v => Math.round(v * Z) / Z, r = INT.room, cls = INT.cls;
+  const snap = v => Math.round(v * Z) / Z, r = INT.room, cls = INT.theme || INT.cls;
   ctx.save(); ctx.setTransform(Z, 0, 0, Z, 0, 0);
   ctx.fillStyle = '#14101c'; ctx.fillRect(0, 0, VW, VH);
   const [px, py] = playerPixel(), cam = (p, v, size) => size <= v ? (size - v) / 2 : Math.max(0, Math.min(size - v, p));
@@ -106,7 +114,7 @@ function drawInterior() {
   if (INT.obra) r.loot.forEach((l, i) => { if (!(G.picked || {})[lootKey(i)]) things.push({ y: l.y * TILE - 1, draw: () => at(intProp(cls, 'L'), l.x, l.y) }); });
   // símbolo da classe na parede do gabinete
   ctx.font = `${TILE * 0.62}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  if (!INT.obra) for (const x of INT.tower ? [3, 9] : [3, 6, 9]) ctx.fillText(TYPES[cls] ? TYPES[cls].icon : '⭐', (x + 0.5) * TILE - cx, 1.36 * TILE - cy);
+  if (!INT.obra) for (const x of INT.tower ? [3, 9] : [3, 6, 9]) ctx.fillText(INT.emp ? INT.emp.icon : TYPES[cls] ? TYPES[cls].icon : '⭐', (x + 0.5) * TILE - cx, 1.36 * TILE - cy);
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
   for (const n of INT.npcs) if (!n.gone) things.push({ y: (n.y + (n.oy || 0)) * TILE, draw: () => {
     const X = (n.x + (n.ox || 0)) * TILE - cx, Y = (n.y + (n.oy || 0)) * TILE - cy;
@@ -163,6 +171,7 @@ async function enterGym(city, st, g, cls, label) {
 }
 
 async function guideTalk() {
+  if (INT.emp) return empresaGuide();
   const { cls, st, g } = INT, need = losesTo(cls), ok = G.party.filter(m => m.moves.some(k => MOVES[k].pow && MOVES[k].type === need)).map(monName);
   if (st.beaten >= g.trainers.length) return talk([`Agente da PF: "O caminho está livre. ${g.boss.name} espera no gabinete!"`]);
   await talk([
@@ -200,10 +209,11 @@ function interiorPress() {
   if (n) {
     n.dir = { up: 'down', down: 'up', left: 'right', right: 'left' }[G.dir];
     if (n.role === 'guia') return runScript(guideTalk);
-    if (n.role === 'chefao') return runScript(fightLeader);
-    return runScript(() => n.k < INT.st.beaten ? talk([`${INT.g.trainers[n.k].name}: "${loseLine(INT.cls, n.k)}"`]) : fightTrainer(n));
+    if (n.role === 'chefao') return runScript(INT.emp ? fightOwner : fightLeader);
+    return runScript(() => n.k < INT.st.beaten ? talk([`${INT.g.trainers[n.k].name}: "${INT.emp ? INT.emp.staff[n.k].lose : loseLine(INT.cls, n.k)}"`]) : fightTrainer(n));
   }
-  if (t === 'G') return runScript(() => talk([`${INT.tower ? 'O acesso ao elevador está trancado' : 'O gabinete está trancado'}. Faltam ${INT.g.trainers.length - INT.st.beaten} capanga(s).`]));
+  if (t === 'G') return runScript(() => talk([`${INT.tower ? 'O acesso ao elevador está trancado' : INT.emp ? 'A sala do dono está trancada' : 'O gabinete está trancado'}. Faltam ${INT.g.trainers.length - INT.st.beaten} ${INT.emp ? 'funcionário' : 'capanga'}(s).`]));
+  if (INT.emp && (t === 'D' || t === 'B' || t === 'R')) return runScript(() => talk([pick(INT.emp.props)]));
   if (t === 'D' || t === 'B' || t === 'M') return runScript(() => talk([pick(t === 'M' ? PROP_LINES.MESA : PROP_LINES[INT.cls])]));
 }
 const PROP_LINES = {
@@ -226,9 +236,9 @@ const loseLine = (cls, k) => LOSE_LINES[cls][k % LOSE_LINES[cls].length];
 async function fightTrainer(n) {
   const { st, g, city, cls } = INT, t = g.trainers[n.k], team = fitTeam(st.teams[n.k], 'guard', city.order);
   await transition();
-  await versus({ name: t.name, title: t.title || 'Capanga', look: n.look, lines: [t.line || 'Você não vai passar!'] }, { cls, team, tag: INT.tower ? `TRUMP TOWER · ${INT.floor + 1}º ANDAR · ${n.k + 1} de ${g.trainers.length}` : `CAPANGA ${n.k + 1} de ${g.trainers.length}` });
+  await versus({ name: t.name, title: t.title || 'Capanga', look: n.look, lines: [t.line || 'Você não vai passar!'] }, { cls, team, tag: INT.tower ? `TRUMP TOWER · ${INT.floor + 1}º ANDAR · ${n.k + 1} de ${g.trainers.length}` : INT.emp ? `${INT.emp.empresa.toUpperCase()} · ${n.k + 1} de ${g.trainers.length}` : `CAPANGA ${n.k + 1} de ${g.trainers.length}` });
   const res = await battle({ team, boss: { name: t.name, title: t.title || 'Capanga', look: n.look, cls } });
-  if (res !== 'win') { if (res === 'lose') { st.teams[n.k] = INT.reroll ? INT.reroll() : buildGymTeam(city, n.k, false); await whiteout(); } return; }
+  if (res !== 'win') { if (res === 'lose') { st.teams[n.k] = INT.reroll ? INT.reroll(n.k) : buildGymTeam(city, n.k, false); await whiteout(); } return; }
   st.beaten = n.k + 1;
   const prize = Math.round((8000 + rand(0, 6000)) * (city.order || 1) * (1 + Math.random()));
   G.money += prize; G.recovered = (G.recovered || 0) + prize; saveGame();
@@ -236,7 +246,7 @@ async function fightTrainer(n) {
   sfx(988, 0.08); await sleep(90); sfx(1318, 0.12);
   await say(`${pick(LOOT_PLACES)} ${fmtMoney(prize)} do esquema. Direto para o Cofre Público!`);
   const left = g.trainers.length - st.beaten;
-  if (left) await say(INT.tower ? `${left === 1 ? 'Falta 1 agente' : `Faltam ${left} agentes`} para liberar o elevador.` : `${left === 1 ? 'Falta 1 capanga' : `Faltam ${left} capangas`} antes do chefão.`);
+  if (left) await say(INT.tower ? `${left === 1 ? 'Falta 1 agente' : `Faltam ${left} agentes`} para liberar o elevador.` : INT.emp ? `${left === 1 ? 'Falta 1 funcionário' : `Faltam ${left} funcionários`} antes do dono.` : `${left === 1 ? 'Falta 1 capanga' : `Faltam ${left} capangas`} antes do chefão.`);
   closeDlg();
   if (!left) await openGate();
 }
@@ -244,7 +254,7 @@ async function fightTrainer(n) {
 async function openGate() {
   for (let i = 0; i < 6; i++) { sfx(90 + i * 12, 0.09, 'sawtooth', 0.04); INT.room.g[6][INT_MID] = i % 2 ? 'd' : 'G'; await sleep(110); }
   INT.room.g[6][INT_MID] = 'd'; sfx(523, 0.2, 'triangle', 0.08);
-  await talk([INT.tower ? 'O elevador está liberado! Dá para ouvir a música daqui.' : `O portão do gabinete se abriu! ${INT.g.boss.name} está lá dentro.`]);
+  await talk([INT.tower ? 'O elevador está liberado! Dá para ouvir a música daqui.' : INT.emp ? `A sala da presidência se abriu! ${INT.g.boss.name} está lá dentro.` : `O portão do gabinete se abriu! ${INT.g.boss.name} está lá dentro.`]);
 }
 
 async function fightLeader() {

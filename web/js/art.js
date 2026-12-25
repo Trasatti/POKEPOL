@@ -1543,7 +1543,7 @@ const _FP = {
 };
 function _fanPerson(look, dir, frame) {
   const agent = look === AGENT_LOOK || look.cap === '#14141a';
-  const bi = agent ? 0 : (hash2(look.shirt ? parseInt(look.shirt.slice(1), 16) : 1, 7) < 0.5 ? 0 : 1);
+  const bi = agent ? 0 : look.fem !== undefined ? +!!look.fem : (hash2(look.shirt ? parseInt(look.shirt.slice(1), 16) : 1, 7) < 0.5 ? 0 : 1);
   const sheet = _fan.ch[bi];
   const row = { down: 0, left: 1, right: 2, up: 3 }[dir] || 0, col = frame === 1 ? 1 : frame === 2 ? 3 : 0;
   const cell = _rect(sheet, col * 32, row * 48, 32, 48);

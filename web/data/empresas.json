@@ -29,6 +29,15 @@
     "id": "cunhamon",
     "como": "Citado na delação por propinas da JBS ligadas ao FI-FGTS (Operação Sépsis) e na gravação sobre o silêncio.",
     "source": "https://pt.wikipedia.org/wiki/Joesley_Batista"
+   },
+   {
+    "id": "azamboiada",
+    "como": "Denunciado pelo MPF ao STJ em 2020 junto com os donos da JBS, por suposta propina; ele nega."
+   },
+   {
+    "id": "paulinforca",
+    "como": "Réu na Justiça Eleitoral em caso baseado em delações da JBS; o TSE manteve a ação em 2023. Ele nega.",
+    "source": "https://www.folhape.com.br/noticias/tse-mantem-acao-penal-contra-deputado-paulinho-da-forca/306757/"
    }
   ],
   "intro": [
@@ -39,11 +48,59 @@
   "look": {
    "hair": "#2b1b12",
    "shirt": "#1f3a5f",
-   "pants": "#222222"
+   "pants": "#222222",
+   "fem": 0
   },
   "caseValue": 10300000000,
   "caseValueLabel": "valor do acordo de leniência da J&F (2017), a pagar em 25 anos",
-  "caseValueSource": "https://pt.wikipedia.org/wiki/J%26F_Investimentos"
+  "caseValueSource": "https://pt.wikipedia.org/wiki/J%26F_Investimentos",
+  "icon": "🥩",
+  "cls": "PROPINA",
+  "color": "#2e7d4f",
+  "staff": [
+   {
+    "name": "Dona Picanha",
+    "title": "Secretária da presidência",
+    "line": "O doutor só atende com hora marcada. E a sua hora não consta na agenda.",
+    "lose": "Vou remarcar esta derrota para a semana que vem.",
+    "look": {
+     "hair": "#5a2a1a",
+     "shirt": "#b03a4a",
+     "pants": "#2a2a34",
+     "fem": 1
+    }
+   },
+   {
+    "name": "Seu Maminha",
+    "title": "Gerente do frigorífico",
+    "line": "Aqui tudo tem carimbo de inspeção. Menos a contabilidade.",
+    "lose": "Fui para a câmara fria pensar no que fiz.",
+    "look": {
+     "hair": "#2a2220",
+     "shirt": "#f0f0f0",
+     "pants": "#4a5a6a",
+     "cap": "#f4f4f4",
+     "fem": 0
+    }
+   },
+   {
+    "name": "Doutor Costela",
+    "title": "Diretor de relações governamentais",
+    "line": "Relação governamental é igual churrasco: quem chega cedo escolhe o corte.",
+    "lose": "Assei demais. Passou do ponto.",
+    "look": {
+     "hair": "#6a6a72",
+     "shirt": "#2a3a5a",
+     "pants": "#1e1e28",
+     "fem": 0
+    }
+   }
+  ],
+  "props": [
+   "O computador está aberto na planilha \"Churrasco institucional\".",
+   "O crachá do visitante diz: \"Deputado. De novo.\"",
+   "Um gravador ligado, esquecido embaixo da samambaia."
+  ]
  },
  {
   "id": "odebrecht",
@@ -70,6 +127,10 @@
     "id": "renanzilla",
     "como": "Alvo de 4 inquéritos autorizados por Fachin em 2017 a partir das delações da Odebrecht; um deles foi arquivado depois.",
     "source": "https://www.opovo.com.br/noticias/politica/2017/04/amp/nove-ministros-de-temer-integram-lista-de-fachin.html"
+   },
+   {
+    "id": "perildeliver",
+    "como": "Denunciado pelo MPF em 2019 por suposta propina da Odebrecht (Cash Delivery); a defesa contesta."
    }
   ],
   "intro": [
@@ -80,11 +141,59 @@
   "look": {
    "hair": "#1c1c1c",
    "shirt": "#d9d9d9",
-   "pants": "#2e3a59"
+   "pants": "#2e3a59",
+   "fem": 0
   },
   "caseValue": 8600000000,
   "caseValueLabel": "valor que a Novonor/Odebrecht se comprometeu a pagar no acordo de 2016",
-  "caseValueSource": "https://pt.wikipedia.org/wiki/Marcelo_Odebrecht"
+  "caseValueSource": "https://pt.wikipedia.org/wiki/Marcelo_Odebrecht",
+  "icon": "🏗️",
+  "cls": "PROPINA",
+  "color": "#c8a020",
+  "staff": [
+   {
+    "name": "Dona Planilha",
+    "title": "Secretária executiva",
+    "line": "Seu nome não está na lista. Qual é o seu codinome?",
+    "lose": "Vou registrar você como \"Furacão\".",
+    "look": {
+     "hair": "#2a1a14",
+     "shirt": "#d8a030",
+     "pants": "#2e3a59",
+     "fem": 1
+    }
+   },
+   {
+    "name": "Engenheiro Aditivo",
+    "title": "Gerente de contratos",
+    "line": "A sua derrota estava orçada em um turno. Já subiu para cinco.",
+    "lose": "Preciso de mais prazo. E de mais verba.",
+    "look": {
+     "hair": "#3a3a3a",
+     "shirt": "#f0862a",
+     "pants": "#4a4a52",
+     "cap": "#f4d030",
+     "fem": 0
+    }
+   },
+   {
+    "name": "Doutor Estruturado",
+    "title": "Diretor de operações especiais",
+    "line": "Este departamento não existe. Portanto, você também não está aqui.",
+    "lose": "Apaguem o servidor! Qual deles? Todos!",
+    "look": {
+     "hair": "#8a8a92",
+     "shirt": "#1e2430",
+     "pants": "#14141c",
+     "fem": 0
+    }
+   }
+  ],
+  "props": [
+   "Uma lista de codinomes. Ao lado de \"Inspetor\", está o seu retrato.",
+   "A maquete é linda. A obra ficou só na maquete.",
+   "O arquivo tem uma gaveta com a etiqueta \"Não abrir na frente do juiz\"."
+  ]
  },
  {
   "id": "master",
@@ -106,6 +215,20 @@
     "id": "tarifardo",
     "como": "PF investiga se recebeu dinheiro via fundo Havengate para se manter nos EUA. Ele nega.",
     "source": "https://pt.wikipedia.org/wiki/Escândalo_do_Banco_Master"
+   },
+   {
+    "id": "ciromaster",
+    "como": "Alvo da Compliance Zero em 2026: a PF o aponta como destinatário de vantagens de Daniel Vorcaro; ele nega."
+   },
+   {
+    "id": "waguinho13",
+    "como": "Alvo de buscas em 2026 na 9ª fase da Compliance Zero (Banco Master); ele nega.",
+    "source": "https://www.opovo.com.br/noticias/politica/2026/06/18/jaques-wagner-lider-do-governo-lula-e-alvo-de-mandado-da-pf.html"
+   },
+   {
+    "id": "hugopauta",
+    "como": "Em 2026, o STF autorizou inquérito sobre sua relação com o ex-dono do Banco Master; ele nega.",
+    "source": "https://exame.com/brasil/stf-autoriza-inquerito-contra-hugo-motta-por-relacao-com-ex-dono-do-banco-master/"
    }
   ],
   "intro": [
@@ -116,11 +239,58 @@
   "look": {
    "hair": "#3a2a1e",
    "shirt": "#0b1a33",
-   "pants": "#101820"
+   "pants": "#101820",
+   "fem": 0
   },
   "caseValue": 52000000000,
   "caseValueLabel": "dívida aproximada dos conglomerados do Master com o FGC",
-  "caseValueSource": "https://pt.wikipedia.org/wiki/Escândalo_do_Banco_Master"
+  "caseValueSource": "https://pt.wikipedia.org/wiki/Escândalo_do_Banco_Master",
+  "icon": "🏦",
+  "cls": "LAVAGEM",
+  "color": "#3a5fb0",
+  "staff": [
+   {
+    "name": "Secretário Private",
+    "title": "Recepção de alta renda",
+    "line": "O atendimento é exclusivo. Exclusivo para quem não tem distintivo.",
+    "lose": "Vou transferir a sua ligação para o jurídico.",
+    "look": {
+     "hair": "#1c1c1c",
+     "shirt": "#2a4a8a",
+     "pants": "#1a2030",
+     "fem": 0
+    }
+   },
+   {
+    "name": "Gerente Rentabilha",
+    "title": "Gerente de investimentos",
+    "line": "Rende 140% do CDI e não pergunte como. Sério, não pergunte.",
+    "lose": "Rentabilidade passada não garante vitória futura.",
+    "look": {
+     "hair": "#7a4a2a",
+     "shirt": "#e8e8f0",
+     "pants": "#2a3a5a",
+     "fem": 0
+    }
+   },
+   {
+    "name": "Doutora Carteira",
+    "title": "Diretora de crédito",
+    "line": "A carteira é sólida. Só não pode encostar.",
+    "lose": "O lastro estava aqui agora há pouco...",
+    "look": {
+     "hair": "#3a1a1a",
+     "shirt": "#5a2a5a",
+     "pants": "#1e1e28",
+     "fem": 1
+    }
+   }
+  ],
+  "props": [
+   "O monitor mostra um gráfico que só sobe. O eixo está de cabeça para baixo.",
+   "Um folheto: \"Invista tranquilo. O fundo garantidor que se preocupe\".",
+   "Miniatura de jatinho com a etiqueta \"despesa operacional\"."
+  ]
  },
  {
   "id": "rural",
@@ -147,6 +317,16 @@
     "id": "valdemensal",
     "como": "Condenado pelo STF em 2013 (7 anos e 10 meses); R$ 10,8 milhões vindos das empresas de Valério.",
     "source": "https://pt.wikipedia.org/wiki/Escândalo_do_mensalão"
+   },
+   {
+    "id": "genoinildo",
+    "como": "Condenado pelo STF em 2012 no mensalão (AP 470), caso que incluiu empréstimos do Banco Rural; punibilidade extinta depois.",
+    "source": "https://www.congressoemfoco.com.br/noticia/50710/como-ficaram-as-penas-dos-condenados-no-mensalao"
+   },
+   {
+    "id": "cunhapaulada",
+    "como": "Condenado pelo STF em 2012 no mensalão (AP 470), caso que incluiu o Banco Rural; indultado depois.",
+    "source": "https://www.congressoemfoco.com.br/noticia/50710/como-ficaram-as-penas-dos-condenados-no-mensalao"
    }
   ],
   "intro": [
@@ -157,10 +337,57 @@
   "look": {
    "hair": "#5a3b24",
    "shirt": "#7a1f2b",
-   "pants": "#2a2a2a"
+   "pants": "#2a2a2a",
+   "fem": 1
   },
   "caseValue": 1505000,
   "caseValueLabel": "multa imposta a Kátia Rabello pelo STF no mensalão",
-  "caseValueSource": "https://pt.wikipedia.org/wiki/Kátia_Rabello"
+  "caseValueSource": "https://pt.wikipedia.org/wiki/Kátia_Rabello",
+  "icon": "🐄",
+  "cls": "LAVAGEM",
+  "color": "#b02a2a",
+  "staff": [
+   {
+    "name": "Dona Protocola",
+    "title": "Secretária da diretoria",
+    "line": "Preencha em três vias. A quarta via a gente finge que não viu.",
+    "lose": "Indeferido! O meu time foi indeferido!",
+    "look": {
+     "hair": "#8a8a92",
+     "shirt": "#7a3a5a",
+     "pants": "#2a2a2a",
+     "fem": 1
+    }
+   },
+   {
+    "name": "Seu Saque",
+    "title": "Caixa da agência",
+    "line": "Saque em espécie? Só com malote próprio.",
+    "lose": "O caixa fechou mais cedo hoje.",
+    "look": {
+     "hair": "#2a1a10",
+     "shirt": "#d8d0b8",
+     "pants": "#3a3a42",
+     "fem": 0
+    }
+   },
+   {
+    "name": "Doutor Renovato",
+    "title": "Gerente de empréstimos",
+    "line": "Empréstimo não se paga. Empréstimo se renova.",
+    "lose": "Renove a minha derrota por mais noventa dias.",
+    "look": {
+     "hair": "#4a3a30",
+     "shirt": "#3a2a2a",
+     "pants": "#1e1e28",
+     "fem": 0
+    }
+   }
+  ],
+  "props": [
+   "A pilha de contratos tem a mesma assinatura e a mesma mancha de café.",
+   "O extrato diz: \"Renovado. Renovado. Renovado. Renovado.\"",
+   "A senha do atendimento parou no número 45."
+  ]
  }
 ]

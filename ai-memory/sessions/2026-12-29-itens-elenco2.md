@@ -18,3 +18,12 @@
 ## Pendências
 - Casos `investigado`, `reu`, `denunciado` mudam rápido: revisar periodicamente.
 - Partida contínua até a torre e toque em aparelho físico não testados.
+
+## Interior das empresas (mesma sessão)
+- `web/js/empresas.js`: `enterEmpresa` reutiliza a sala dos ginásios (`buildInterior`), com `INT.emp` e `INT.theme = 'EMP_<id>'`. Sequência: secretário na recepção, gerência, diretoria e dono. Sem aparições: só inimigos.
+- Funcionários são fictícios e usam políticos sorteados; **só o dono leva políticos ligados ao caso**, com fonte em `data/empresas.json`. Manter essa separação.
+- `G.empresas[id] = { wins, beaten, teams, v, clear, seen }`. Após vencer o dono, `clear` reinicia o prédio para a revanche.
+- Empresa nova exige `icon, cls, color, staff[3], props`, tema em `INT_THEME` e `look.fem` (0/1).
+
+## Distribuição regional
+- Políticos com `uf` entram na capital, nas duas rotas vizinhas e, agora, nas trilhas secundárias (antes elas não recebiam os novos). Polidex mostra "Região" (`homeLabel`). Teste em `tests/empresas.test.js`.

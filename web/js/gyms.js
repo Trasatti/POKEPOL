@@ -220,6 +220,12 @@ async function openBadges() {
 
 // Políticos que ainda não estão em nenhum mato entram no mato do próprio estado:
 // capital (cidade_<id>) e as rotas que chegam e saem dela (rota_<ordem-1>, rota_<ordem>).
+// Estado de origem: onde cada político aparece com mais frequência (mostrado no Polidex).
+const UF_NAMES = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Brasília', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
+const FREQ_HOME = { rachadinho: ['RJ'], tarifardo: ['SP'], lirassauro: ['AL'] };
+const homeUFs = p => p.uf ? [p.uf] : FREQ_HOME[p.id] || Object.keys(_CAST).filter(u => _CAST[u].some(([id]) => id === p.id));
+const homeLabel = p => p.id === 'golpenaro' ? 'final do jogo' : homeUFs(p).slice(0, 2).map(u => UF_NAMES[u]).join(' e ') || 'Brasília';
+
 function seedPoolsByUF() {
   const areas = World.areas || {}, cities = World.cities || [];
   const inPool = new Set();
@@ -233,6 +239,11 @@ function seedPoolsByUF() {
         if (a) (a.pool = a.pool || []).push([p.id, 4]);
       }
     }
+  }
+  // trilhas secundárias: recebem também os políticos dos estados da rota de onde saem
+  for (const a of Object.values(areas)) if (a.kind === 'trilha') {
+    const has = new Set((a.pool = a.pool || []).map(([id]) => id));
+    for (const p of POLITICOS) if (p.uf && a.uf.includes(p.uf) && !has.has(p.id) && !STARTERS.includes(p.id) && p.id !== 'golpenaro') a.pool.push([p.id, 4]);
   }
   // nenhum mato fica vazio: cidade sem elenco próprio herda os políticos das rotas vizinhas
   for (const c of cities) {
