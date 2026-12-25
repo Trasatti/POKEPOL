@@ -198,7 +198,7 @@ function spawnGymGuards() {
   }
 }
 
-// Menu de insígnias: a coleção das 26 capitais + Congresso. Juntar todas e vencer o Planalto encerra o jogo.
+// Menu de insígnias: a coleção das 26 capitais + Congresso. Juntar todas e vencer a Trump Tower encerra o jogo.
 function badgeIcon(text, owned, hue) {
   const [c, x] = mkCanvas(32, 32);
   x.fillStyle = owned ? `hsl(${hue},70%,55%)` : '#9a9aa4';
@@ -215,7 +215,7 @@ async function openBadges() {
   items.push({ city: { name: 'Brasília · Congresso', uf: 'DF' }, g: { badge: BOSSES.cunha.badge }, owned: !!(G.badges || []).includes(BOSSES.cunha.badge), hue: 45 });
   const owned = items.filter(i => i.owned).length;
   await listScreen('INSÍGNIAS', items, it => `<img src="${badgeIcon(it.city.uf || '', it.owned, it.hue)}"><span class="grow">${it.owned ? it.g.badge : '???'}<br><span class="dim">${it.city.name}</span></span>${it.owned ? '🏅' : ''}`,
-    { right: `${owned}/${items.length}`, foot: 'Colecione todas as insígnias para entrar no Congresso e chegar ao Planalto.' });
+    { right: `${owned}/${items.length}`, foot: 'Colecione todas as insígnias para entrar no Congresso e chegar à Trump Tower.' });
 }
 
 // Políticos que ainda não estão em nenhum mato entram no mato do próprio estado:
@@ -251,11 +251,11 @@ function seedPoolsByUF() {
   }
 }
 
-// Zerar o jogo: todas as insígnias (26 capitais + Congresso), o Planalto vencido e todos os políticos presos.
+// Zerar o jogo: todas as insígnias (26 capitais + Congresso), a Trump Tower vencida e todos os políticos presos.
 async function checkGameComplete() {
   if (!G || G.completed) return;
   const caught = Object.keys(G.caught || {}).length, total = POLITICOS.length;
-  const allBadges = badgeCount() >= TOTAL_GYMS() && (G.badges || []).includes(BOSSES.cunha.badge) && (G.badges || []).includes(BOSSES.bolsonaro.badge);
+  const allBadges = badgeCount() >= TOTAL_GYMS() && (G.badges || []).includes(BOSSES.cunha.badge) && towerDone();
   if (!allBadges || caught < total) return;
   G.completed = true; saveGame();
   for (let k = 0; k < 4; k++) { sfx(523 + k * 131, 0.15, 'triangle', 0.06); await sleep(160); }

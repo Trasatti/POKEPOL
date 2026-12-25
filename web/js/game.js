@@ -419,7 +419,7 @@ async function openAgentCard() {
   await showDetail(`<h2><span class="ell">CARTEIRA FUNCIONAL — POLÍCIA FEDERAL</span></h2>
     <div class="body"><div class="pic"><img src="${personSprite(AGENT_LOOK, 'down', 0).toDataURL()}"></div>
     <div class="txt"><b>Agente:</b> ${G.name}<br><b>Cofre público:</b> ${fmtMoney(G.money)}<br><b>Total já recuperado:</b> ${fmtMoney(G.recovered || 0)}<br><b>Meta:</b> ${nBad}/${totBad} insígnias · ${Object.keys(G.caught).length}/${POLITICOS.length} presos<br><b>Polidex:</b> ${Object.keys(G.seen).length} vistos, ${Object.keys(G.caught).length} presos<br><br>
-    <b>Insígnias:</b> ${nBad}/${totBad}<div class="badges">${(G.badges || []).map(x => '<span>🏅 ' + x + '</span>').join('') || 'Nenhuma ainda.'}</div></div></div>`);
+    ${G.greencard ? '<b>Green card:</b> 🟩 conquistado na Trump Tower<br>' : ''}<b>Insígnias:</b> ${nBad}/${totBad}<div class="badges">${(G.badges || []).map(x => '<span>🏅 ' + x + '</span>').join('') || 'Nenhuma ainda.'}</div></div></div>`);
 }
 
 // Quadro das classes de crime: quem vence quem (o "pedra, papel e tesoura" do jogo).
@@ -800,14 +800,8 @@ async function enterBuilding(b) {
   if (b.kind === 'palacio' || b.id === 'guanabara') return gymSequence(b);
   if (b.id === 'congresso') return congressoSequence();
   if (b.id.startsWith('casa')) return talk([pick(['A porta está trancada. Ninguém atende.', 'Lá de dentro alguém grita: "Não tem ninguém em casa! Muito menos dinheiro!"'])]);
-  const key = { planalto: 'bolsonaro' }[b.id];
-  if (!key) return talk([`${b.label}.`, pick(PALACIO_LINES)]);
-  const boss = BOSSES[key];
-  if (G.badges.includes(boss.badge)) return talk([`${b.label}: a ${boss.title} já foi concluída aqui.`]);
-  await say(`${b.label}. Iniciar a ${boss.title}?`, { wait: false });
-  if (!(await yesNo())) { closeDlg(); return; }
-  closeDlg();
-  await bossBattle(key);
+  if (b.id === 'planalto') return towerSequence();   // pista do Planalto leva à Trump Tower (torre.js)
+  return talk([`${b.label}.`, pick(PALACIO_LINES)]);
 }
 
 // ---------- Batalha ----------
@@ -846,8 +840,8 @@ async function bossBattle(key) {
   const boss = BOSSES[key];
   const team = fitTeam(boss.team, 'leader', 27);
   await transition();
-  const pol = { cunha: 'cunhamon', bolsonaro: 'golpenaro' }[key];
-  if (pol) await versus({ name: boss.name, title: boss.title, pol, lines: boss.intro || [] }, { cls: POL[pol].types[0], team, leader: true, tag: key === 'bolsonaro' ? 'CHEFÃO FINAL' : 'CONGRESSO NACIONAL' });
+  const pol = { cunha: 'cunhamon' }[key];
+  if (pol) await versus({ name: boss.name, title: boss.title, pol, lines: boss.intro || [] }, { cls: POL[pol].types[0], team, leader: true, tag: 'CONGRESSO NACIONAL' });
   const res = await battle({ team, boss: key, spoke: !!pol });
   if (res === 'win') {
     G.badges.push(boss.badge);
@@ -857,7 +851,7 @@ async function bossBattle(key) {
     refreshGates();
     saveGame();
     closeDlg();
-    if (key === 'bolsonaro') await ending();
+    if (key === 'cunha') await talk(['No celular apreendido, uma mensagem: "Corre pra torre. O chefe está dançando."', 'Uma nova pista surgiu no Palácio do Planalto!']);
     await checkGameComplete();
   } else if (res === 'lose') await whiteout();
 }
@@ -927,7 +921,7 @@ function anim(ms, fn) {
 }
 
 function drawBattle() {
-  const g = ctx.createLinearGradient(0, 0, 0, SH), th = B && (B.bo && B.bo.cls ? INT_THEME[B.bo.cls] : INT && INT.obra ? INT_THEME.OBRA : null);   // luta em ginásio: salão com as cores da classe
+  const g = ctx.createLinearGradient(0, 0, 0, SH), th = B && (B.bo && B.bo.cls ? INT_THEME[B.bo.cls] : INT && INT.obra ? INT_THEME.OBRA : INT && INT.tower ? INT_THEME.TORRE : null);   // luta em ginásio: salão com as cores da classe
   if (th) { g.addColorStop(0, th.wall); g.addColorStop(0.3, th.wall); g.addColorStop(0.31, th.trim); g.addColorStop(0.35, th.trim); g.addColorStop(0.36, th.floor[0]); g.addColorStop(1, th.floor[1]); }
   else { g.addColorStop(0, '#f8f8e0'); g.addColorStop(0.55, '#d8f0c0'); g.addColorStop(1, '#a8d890'); }
   ctx.fillStyle = g; ctx.fillRect(0, 0, SW, SH);
@@ -1598,7 +1592,7 @@ async function intro() {
   }
   await say(`${monName(G.party[0])} agora trabalha com você!`);
   await say('Em cada capital, o crime organizado banca políticos a partir do palácio do governo. Desarticule cada ginásio e ganhe a insígnia.');
-  await say('Com todas as insígnias, o Congresso e o Planalto, em Brasília, ficam ao seu alcance.');
+  await say('Com todas as insígnias, o Congresso, em Brasília, fica ao seu alcance. Depois dele, a pista leva à Trump Tower.');
   await say(isTouch() ? 'MENU abre o menu, A confirma e B volta. Boa sorte, agente!' : 'ENTER abre o menu e confirma as opções. Z volta. No mapa, Z ou Espaço interage e X corre. Boa sorte, agente!');
   closeDlg();
   saveGame();
@@ -1653,6 +1647,7 @@ function frame(now = 0) {
   } else if (S.mode === 'battle') drawBattle();
   else if (S.mode === 'versus') drawVersus();
   else if (S.mode === 'cutscene') drawCutscene();
+  else if (S.mode === 'elevador') drawElevator();
   else if (S.mode === 'title') drawTitle();
   else if (S.mode === 'intro') { ctx.fillStyle = '#1e3a78'; ctx.fillRect(0, 0, SW, SH); ctx.fillStyle = '#2c4e9a'; ctx.beginPath(); ctx.ellipse(SW / 2, 172, 110, 18, 0, 0, 7); ctx.fill(); drawPol(MENTOR, false, SW / 2 - 80, 10, 160); }
   if (S.sick && performance.now() - S.sick < 160) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(138,58,154,.22)'; ctx.fillRect(0, 0, cv.width, cv.height); }

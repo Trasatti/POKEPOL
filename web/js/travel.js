@@ -75,6 +75,7 @@ async function flyMenu(b) {
 
 // Cena do voo, desenhada em 480x270 (área 16:9).
 function drawCutscene() {
+  if (S.cut.phase === 'torre') return drawTowerFacade();
   const c = S.cut, t = performance.now() / 1000;
   const sky = ctx.createLinearGradient(0, 0, 0, SH);
   sky.addColorStop(0, '#5aa0e8'); sky.addColorStop(1, '#bfe2ff');

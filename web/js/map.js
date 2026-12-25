@@ -523,7 +523,7 @@ function buildWorld() {
       { const jt = addB(c, 'jato', 'jato_brasilia', ox + 21, oy + 19, 3, 2, 'Jatinho particular', {}); World.airports.brasilia = { x: jt.door.x, y: jt.door.y + 1 }; }
       for (let y = oy + 19; y < oy + 24; y++) for (let x = ox + 2; x < ox + 44; x++) if (tiles[y][x] === 'tall') areaGrid[y][x] = 'cidade_brasilia';
       sign(ox + 1, gy - 1, signTxt); sign(ox + w - 2, gy - 1, signTxt);
-      sign(ox + 20, oy + 9 + 1, 'ESPLANADA DOS MINISTÉRIOS — Brasília\nCongresso: Operação Lava Jato\nPlanalto: Operação Tempus Veritatis');
+      sign(ox + 20, oy + 9 + 1, 'ESPLANADA DOS MINISTÉRIOS — Brasília\nCongresso: Operação Lava Jato\nPlanalto: pista da operação final');
       sign(pf.door.x - 2, yB + 1, 'SUPERINTENDÊNCIA DA POLÍCIA FEDERAL — Brasília\nEntre pela porta para curar a equipe, comprar mandados e acessar a carceragem.');
     }
     c.gate = { W: { x: ox, y: gy }, E: { x: ox + w - 1, y: gy } };

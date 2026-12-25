@@ -609,6 +609,7 @@ function drawPerson(x, look, d, frame) {
   }
 }
 function personSprite(look, dir, frame = 0) {
+  if (look.trump) return trumpSprite(trumpPhase());   // sempre dançando (torre.js)
   const key = JSON.stringify(look) + dir + frame;
   if (personCache[key]) return personCache[key];
   if (_fan) { const pf = _fanPerson(look, dir, frame); if (pf) return (personCache[key] = pf); }

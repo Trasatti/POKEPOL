@@ -809,10 +809,10 @@ const BOSSES = {
     lose: 'Vou recorrer... Já perdi a conta de quantos recursos.',
   },
   bolsonaro: {
-    title: 'Operação Tempus Veritatis', badge: 'Distintivo Tempus Veritatis', name: 'Bolsonaro',
-    team: [['minutorres', 22], ['abinzinho', 22], ['generalzao', 23], ['tarifardo', 23], ['golpenaro', 26]], prize: 10000,
-    intro: ['Talkey? Aqui ninguém me prende!', 'Sou imbrochável, imorrível e imprendível!'],
-    lose: 'Isso é coisa do Xandão... Alguém chama a embaixada?',
+    title: 'Operação Tempus Veritatis', badge: 'Distintivo Tempus Veritatis', name: 'Donald Trampo',   // luta na Trump Tower (torre.js)
+    team: [['emprestinho', 48], ['carluxo', 48], ['rachadinho', 49], ['tarifardo', 49], ['golpenaro', 50]], prize: 10000,
+    intro: ['Quer saber qual é o meu maior poder? Eu nem preciso lutar.', 'Eu faço os vira-latas lutarem por mim!'],
+    lose: 'Fake news! Eu ganhei essa luta. De lavada. Pode recontar!',
   },
 };
 

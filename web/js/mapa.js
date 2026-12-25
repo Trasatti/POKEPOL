@@ -7,7 +7,7 @@ function mapPlaces() {
     const at = { x: c.x + c.w / 2, y: c.y + c.h / 2 };
     if (c.id === 'brasilia') {
       const ok = badgeCount() >= TOTAL_GYMS();
-      out.push({ kind: 'ginasio', icon: '🏛️', name: 'Brasília · Congresso e Planalto', ...at, state: (G.badges || []).includes(BOSSES.bolsonaro.badge) ? 'done' : ok ? 'open' : 'locked', info: ok ? 'A Elite dos Lobbies e o chefão final esperam.' : `Exige as ${TOTAL_GYMS()} insígnias.` });
+      out.push({ kind: 'ginasio', icon: '🏛️', name: 'Brasília · Congresso e Trump Tower', ...at, state: towerDone() ? 'done' : ok ? 'open' : 'locked', info: ok ? towerOpen() ? 'Congresso vencido. O Planalto guarda a pista da Trump Tower.' : 'A Elite dos Lobbies espera no Congresso. Depois, a operação final.' : `Exige as ${TOTAL_GYMS()} insígnias.` });
     } else {
       const st = (G.gyms || {})[c.id] || {}, cls = gymClass(c), need = gymMissing(c);
       out.push({ kind: 'ginasio', icon: TYPES[cls].icon, name: c.name, ...at, state: st.badge ? 'done' : need ? 'locked' : 'open', info: st.badge ? 'Esquema desarticulado.' : `Ginásio de ${TYPES[cls].label}. ${need || 'Aberto! Leve ' + TYPES[losesTo(cls)].label + '.'}` });

@@ -4,7 +4,7 @@
 
 let INT = null;
 const INT_W = 13, INT_MID = 6;
-const INT_SOLID = new Set(['#', 'W', 'D', 'B', 'P', 'G', 'M', 'S']);
+const INT_SOLID = new Set(['#', 'W', 'D', 'B', 'P', 'G', 'M', 'S', 'V']);
 
 // Sala de n capangas. De baixo para cima: entrada, uma barreira por capanga (com uma passagem só) e o gabinete do chefão.
 // Símbolos: # parede, W parede de frente, . piso, c tapete, d gabinete, D/B objetos, P coluna, G portão, M mesa, E saída.
@@ -43,6 +43,7 @@ const INT_THEME = {
   PROPINA: { floor: ['#ead9b0', '#e0cc9c'], wall: '#f4ead0', trim: '#b98a0c', carpet: '#8a2430', dais: ['#8a6a3a', '#7e6034'] },
   DESVIO:  { floor: ['#d2ccc2', '#c6bfb4'], wall: '#ece4da', trim: '#d2602a', carpet: '#c8743a', dais: ['#8a7a6a', '#7e6e60'] },
   OBRA:    { floor: ['#8e8a82', '#86827a'], wall: '#4a4650', trim: '#e0a020', carpet: '#6a665e', dais: ['#6a665e', '#625e56'] },
+  TORRE:   { floor: ['#f0e0b0', '#e4d098'], wall: '#f4e4b0', trim: '#c89838', carpet: '#b01828', dais: ['#e8d8a8', '#d4bc80'] },
   PODER:   { floor: ['#dcd2e4', '#d0c4da'], wall: '#f0eaf4', trim: '#8a4bb0', carpet: '#7a2a4a', dais: ['#6a4a7a', '#603f70'] },
 };
 const intArt = {};
@@ -55,6 +56,8 @@ function intProp(cls, name) {
   const floor = (a, b) => { R(0, 0, 32, 32, a); R(0, 0, 16, 16, b); R(16, 16, 16, 16, b); R(0, 31, 32, 1, 'rgba(0,0,0,.07)'); R(31, 0, 1, 32, 'rgba(0,0,0,.07)'); };
   if (cls === 'OBRA' && name === '#') { R(0, 0, 32, 32, '#5e5a56'); R(0, 0, 32, 3, '#7a766e'); for (const [i, j] of [[0, 3], [16, 3], [8, 13], [24, 13], [0, 23], [16, 23]]) { R(i, j, 15, 9, '#6c6862'); R(i, j, 15, 1, '#827e76'); } }
   else if (cls === 'OBRA' && name === 'D') { R(2, 18, 13, 12, '#c8c0ac'); R(2, 18, 13, 3, '#e0d8c4'); R(15, 20, 14, 10, '#b8b09c'); R(15, 20, 14, 3, '#d4ccb8'); R(8, 9, 14, 10, '#d0c8b4'); R(8, 9, 14, 3, '#e8e0cc'); R(24, 2, 2, 19, '#8a4a2a'); R(28, 5, 2, 16, '#8a4a2a'); outline(c); }
+  else if (name === 'V') { R(0, 0, 32, 32, '#6a4a18'); R(2, 1, 28, 7, '#1a140c'); R(11, 2, 10, 5, '#2a4aa0'); R(14, 2, 4, 2, '#f6d468'); R(14, 4, 4, 3, '#f0a060'); R(3, 9, 26, 23, '#c89838'); R(5, 10, 10, 22, '#d0d4de'); R(17, 10, 10, 22, '#d0d4de'); R(7, 11, 2, 20, '#f0f4fa'); R(19, 11, 2, 20, '#f0f4fa'); R(15, 10, 2, 22, '#5a5e6a'); }
+  else if (cls === 'TORRE' && name === 'D') { R(6, 26, 20, 5, '#8a6420'); R(9, 22, 14, 5, '#c89838'); R(13, 14, 6, 9, '#f0d070'); R(8, 3, 16, 12, '#f0c840'); R(10, 5, 3, 8, '#fff0a8'); R(4, 5, 4, 6, '#c89838'); R(24, 5, 4, 6, '#c89838'); outline(c); }   // troféu
   else if (name === 'S') { R(14, 16, 4, 15, '#8a6a3a'); R(4, 5, 24, 13, '#f0c020'); R(6, 7, 20, 9, '#2a2622'); R(8, 9, 16, 1, '#f0c020'); R(8, 12, 12, 1, '#f0c020'); outline(c); }
   else if (name === '>' || name === '<') { floor(...th.floor); for (let k = 0; k < 5; k++) R(4, name === '>' ? 24 - k * 5 : 4 + k * 5, 24, 5, ['#d8d0b8', '#c4bca4', '#b0a890', '#9c947c', '#888068'][name === '>' ? 4 - k : k]); x.fillStyle = '#f0c020'; x.beginPath(); if (name === '>') { x.moveTo(16, 6); x.lineTo(24, 16); x.lineTo(8, 16); } else { x.moveTo(16, 26); x.lineTo(24, 16); x.lineTo(8, 16); } x.fill(); }
   else if (name === 'L') { R(6, 14, 20, 14, '#8a5a2a'); R(6, 14, 20, 4, '#a87438'); R(14, 17, 4, 5, '#f0d070'); outline(c); }
@@ -94,16 +97,16 @@ function drawInterior() {
   const things = [];
   for (let y = 0; y < r.h; y++) for (let x = 0; x < rw; x++) {
     const t = r.g[y][x];
-    if ('#W.cdE<>'.includes(t)) at(intProp(cls, t), x, y);
+    if ('#W.cdE<>V'.includes(t)) at(intProp(cls, t), x, y);
     else {
-      if (t !== 'G') at(intProp(cls, !INT.obra && y < 6 && x > 2 && x < 10 ? 'd' : '.'), x, y);
+      if (t !== 'G') at(intProp(cls, cls === 'TORRE' || (!INT.obra && y < 6 && x > 2 && x < 10) ? 'd' : '.'), x, y);
       things.push({ y: y * TILE - 1, draw: () => at(intProp(cls, t), x, y) });
     }
   }
   if (INT.obra) r.loot.forEach((l, i) => { if (!(G.picked || {})[lootKey(i)]) things.push({ y: l.y * TILE - 1, draw: () => at(intProp(cls, 'L'), l.x, l.y) }); });
   // símbolo da classe na parede do gabinete
   ctx.font = `${TILE * 0.62}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  if (!INT.obra) for (const x of [3, 6, 9]) ctx.fillText(TYPES[cls].icon, (x + 0.5) * TILE - cx, 1.36 * TILE - cy);
+  if (!INT.obra) for (const x of INT.tower ? [3, 9] : [3, 6, 9]) ctx.fillText(TYPES[cls] ? TYPES[cls].icon : '⭐', (x + 0.5) * TILE - cx, 1.36 * TILE - cy);
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
   for (const n of INT.npcs) if (!n.gone) things.push({ y: (n.y + (n.oy || 0)) * TILE, draw: () => {
     const X = (n.x + (n.ox || 0)) * TILE - cx, Y = (n.y + (n.oy || 0)) * TILE - cy;
@@ -178,6 +181,7 @@ async function leaveGym() {
 
 function interiorStep() {
   if (INT.obra) return obraStep();
+  if (INT.tower && towerStep()) return;
   if (intTile(G.x, G.y) === 'E') { runScript(leaveGym); return; }
   const t = INT.npcs.find(n => n.role === 'capanga' && n.k === INT.st.beaten && n.y === G.y);
   if (t) runScript(() => spotted(t));
@@ -192,13 +196,14 @@ async function spotted(t) {
 function interiorPress() {
   if (INT.obra) return obraPress();
   const [dx, dy] = DIRS[G.dir], x = G.x + dx, y = G.y + dy, n = intNpc(x, y), t = intTile(x, y);
+  if (INT.tower && towerPress(n, t)) return;
   if (n) {
     n.dir = { up: 'down', down: 'up', left: 'right', right: 'left' }[G.dir];
     if (n.role === 'guia') return runScript(guideTalk);
     if (n.role === 'chefao') return runScript(fightLeader);
     return runScript(() => n.k < INT.st.beaten ? talk([`${INT.g.trainers[n.k].name}: "${loseLine(INT.cls, n.k)}"`]) : fightTrainer(n));
   }
-  if (t === 'G') return runScript(() => talk([`O gabinete está trancado. Faltam ${INT.g.trainers.length - INT.st.beaten} capanga(s).`]));
+  if (t === 'G') return runScript(() => talk([`${INT.tower ? 'O acesso ao elevador está trancado' : 'O gabinete está trancado'}. Faltam ${INT.g.trainers.length - INT.st.beaten} capanga(s).`]));
   if (t === 'D' || t === 'B' || t === 'M') return runScript(() => talk([pick(t === 'M' ? PROP_LINES.MESA : PROP_LINES[INT.cls])]));
 }
 const PROP_LINES = {
@@ -221,9 +226,9 @@ const loseLine = (cls, k) => LOSE_LINES[cls][k % LOSE_LINES[cls].length];
 async function fightTrainer(n) {
   const { st, g, city, cls } = INT, t = g.trainers[n.k], team = fitTeam(st.teams[n.k], 'guard', city.order);
   await transition();
-  await versus({ name: t.name, title: t.title || 'Capanga', look: n.look, lines: [t.line || 'Você não vai passar!'] }, { cls, team, tag: `CAPANGA ${n.k + 1} de ${g.trainers.length}` });
+  await versus({ name: t.name, title: t.title || 'Capanga', look: n.look, lines: [t.line || 'Você não vai passar!'] }, { cls, team, tag: INT.tower ? `TRUMP TOWER · ${INT.floor + 1}º ANDAR · ${n.k + 1} de ${g.trainers.length}` : `CAPANGA ${n.k + 1} de ${g.trainers.length}` });
   const res = await battle({ team, boss: { name: t.name, title: t.title || 'Capanga', look: n.look, cls } });
-  if (res !== 'win') { if (res === 'lose') { st.teams[n.k] = buildGymTeam(city, n.k, false); await whiteout(); } return; }
+  if (res !== 'win') { if (res === 'lose') { st.teams[n.k] = INT.reroll ? INT.reroll() : buildGymTeam(city, n.k, false); await whiteout(); } return; }
   st.beaten = n.k + 1;
   const prize = Math.round((8000 + rand(0, 6000)) * (city.order || 1) * (1 + Math.random()));
   G.money += prize; G.recovered = (G.recovered || 0) + prize; saveGame();
@@ -231,7 +236,7 @@ async function fightTrainer(n) {
   sfx(988, 0.08); await sleep(90); sfx(1318, 0.12);
   await say(`${pick(LOOT_PLACES)} ${fmtMoney(prize)} do esquema. Direto para o Cofre Público!`);
   const left = g.trainers.length - st.beaten;
-  if (left) await say(`${left === 1 ? 'Falta 1 capanga' : `Faltam ${left} capangas`} antes do chefão.`);
+  if (left) await say(INT.tower ? `${left === 1 ? 'Falta 1 agente' : `Faltam ${left} agentes`} para liberar o elevador.` : `${left === 1 ? 'Falta 1 capanga' : `Faltam ${left} capangas`} antes do chefão.`);
   closeDlg();
   if (!left) await openGate();
 }
@@ -239,7 +244,7 @@ async function fightTrainer(n) {
 async function openGate() {
   for (let i = 0; i < 6; i++) { sfx(90 + i * 12, 0.09, 'sawtooth', 0.04); INT.room.g[6][INT_MID] = i % 2 ? 'd' : 'G'; await sleep(110); }
   INT.room.g[6][INT_MID] = 'd'; sfx(523, 0.2, 'triangle', 0.08);
-  await talk([`O portão do gabinete se abriu! ${INT.g.boss.name} está lá dentro.`]);
+  await talk([INT.tower ? 'O elevador está liberado! Dá para ouvir a música daqui.' : `O portão do gabinete se abriu! ${INT.g.boss.name} está lá dentro.`]);
 }
 
 async function fightLeader() {
