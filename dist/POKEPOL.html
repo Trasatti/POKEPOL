@@ -21,7 +21,7 @@ window.EMBEDDED_ASSETS = {"sprites/abinzinho.png": "data:image/png;base64,iVBORw
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b0c18">
-<meta name="build" content="20261229a">
+<meta name="build" content="20261229b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -83,6 +83,7 @@ body {
 #boot button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 #boot .keys { display: flex; flex-wrap: wrap; gap: .6em 1.6em; justify-content: center; font-size: clamp(12px, 1.4vw, 17px); margin-top: 2vh; max-width: 900px; }
 kbd { display: inline-block; min-width: 1.6em; padding: .05em .35em; margin: 0 .1em; border-radius: .3em; background: #e8f0ff; color: #0e1c48; font: 600 .9em 'Nunito', system-ui, sans-serif; box-shadow: 0 2px 0 #6a7ab0; }
+#boot .by { font-size: clamp(13px, 1.7vw, 19px); color: #f4c430; margin: 0; }
 #boot .note { font-size: clamp(10px, 1.1vw, 13px); color: #9aa8d0; max-width: 700px; }
 #boot.hidden { display: none; }
 @media (pointer: coarse) { #boot .keys { display: none; } }
@@ -357,6 +358,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: .05em .35em; margin: 0 .
 <div id="boot">
   <h1>POKÉPOL</h1>
   <p class="sub">Edição Polícia Federal</p>
+  <p class="by">Criado por <b>Bruno Trasatti</b> e <b>João Gabriel</b></p>
   <button id="bootFull">▶ INICIAR EM TELA CHEIA</button>
   <button id="bootWin" class="ghost">Jogar na janela</button>
   <div class="keys">
@@ -1179,7 +1181,8 @@ const ITEMS = {
   cartao:      { name: 'Cartão Corporativo',     price: 450, tier: 3,  pp: 10, desc: 'Recupera 10 PP de um golpe à sua escolha. Fatura sob sigilo.' },
   fundo:       { name: 'Fundo Partidário',       price: 1600, tier: 9, pp: 10, all: true, desc: 'Recupera 10 PP de todos os golpes de um aliado.' },
   fundao:      { name: 'Fundo Eleitoral',        price: 4000, tier: 16, pp: 999, all: true, desc: 'Recupera todo o PP de todos os golpes de um aliado.' },
-  atestado:    { name: 'Atestado Médico',        price: 800, tier: 6,  revive: true, desc: 'Reanima um aliado com metade da vida.' },
+  atestado:    { name: 'Atestado Médico',        price: 800, tier: 6,  revive: 0.5, desc: 'Reanima um aliado nocauteado com 50% da vida.' },
+  alta:        { name: 'Alta Milagrosa',         price: 3500, tier: 14, revive: 1, desc: 'Reanima um aliado nocauteado com 100% da vida. Saiu da UTI direto para o palanque.' },
   plano:       { name: 'Plano de Saúde',         price: 3000, tier: 8, train: 0, desc: 'Treino: +10 em Vida.' },
   academia:    { name: 'Aula de Boxe',           price: 3000, tier: 8, train: 1, desc: 'Treino: +10 em Truculência (golpes físicos).' },
   colete:      { name: 'Curso de Couraça',       price: 3000, tier: 8, train: 2, desc: 'Treino: +10 em Couraça (resiste a golpes físicos).' },
@@ -1191,7 +1194,7 @@ const ITEMS = {
   emenda:      { name: 'Emenda Pix',             price: 0, up: true, desc: 'Cai na conta sem explicação: sobe um nível na hora.' },
 };
 // Ordem de chegada ao almoxarifado: "tier" é a posição da capital que libera o item (ver estrada.js).
-const SHOP = ['mandado', 'cafe', 'envelope', 'nota', 'habeas', 'giroflex', 'despertador', 'desbloqueio', 'cartao', 'tornozeleira', 'cafeforte', 'atestado', 'anistia', 'plano', 'academia', 'colete', 'oratoria', 'consulta', 'corrida', 'fundo', 'preventiva', 'cafepalacio', 'fundao', 'supremo'];
+const SHOP = ['mandado', 'cafe', 'envelope', 'nota', 'habeas', 'giroflex', 'despertador', 'desbloqueio', 'cartao', 'tornozeleira', 'cafeforte', 'atestado', 'anistia', 'plano', 'academia', 'colete', 'oratoria', 'consulta', 'corrida', 'fundo', 'preventiva', 'alta', 'cafepalacio', 'fundao', 'supremo'];
 
 const BOSSES = {
   cabral: {
@@ -4497,7 +4500,7 @@ const EMENDAS = 6;
 const LOOT_TIERS = [
   ['mandado', 'mandado', 'cafe', 'envelope', 'habeas', 'giroflex', 'cartao'],
   ['tornozeleira', 'tornozeleira', 'cafeforte', 'atestado', 'anistia', 'cartao', 'giroflex', 'fundo', 'academia', 'oratoria', 'corrida'],
-  ['preventiva', 'preventiva', 'atestado', 'cafepalacio', 'fundo', 'fundao', 'plano', 'colete', 'consulta'],
+  ['preventiva', 'preventiva', 'atestado', 'alta', 'cafepalacio', 'fundo', 'fundao', 'plano', 'colete', 'consulta'],
 ];
 let hiddenItems = null, hiddenSeed = null;
 function reachableMap() {
@@ -6085,7 +6088,7 @@ function useHealItem(key, m, move) {
   if (it.up || it.repel || it.ball) return false;
   if (it.train != null) { if (!train(m, it.train, 10)) return false; }
   else if (it.cure) { if (!cures(it, m) || m.hp <= 0) return false; m.status = null; m.sleep = 0; m.tox = 0; }
-  else if (it.revive) { if (m.hp > 0) return false; m.hp = Math.floor(st.hp / 2); }
+  else if (it.revive) { if (m.hp > 0) return false; m.hp = Math.max(1, Math.floor(st.hp * it.revive)); m.status = null; m.tox = 0; }
   else if (it.pp) {
     const ks = (it.all ? m.moves : [move]).filter(k => k && m.moves.includes(k) && ppLow(m, k));
     if (m.hp <= 0 || !ks.length) return false;
@@ -7258,6 +7261,7 @@ function drawTitle() {
   ctx.fillStyle = '#f4c430'; ctx.fillText('POKÉPOL', SW / 2, 62);
   ctx.font = '800 15px Nunito, system-ui, sans-serif';
   ctx.fillStyle = '#e8f0ff'; ctx.fillText('EDIÇÃO POLÍCIA FEDERAL', SW / 2, 86);
+  ctx.font = '700 10px Nunito, sans-serif'; ctx.fillStyle = '#c8d0f0'; ctx.fillText('Criado por', SW / 2 + 4, 105); ctx.fillStyle = '#f4c430'; ctx.fillText('Bruno Trasatti e João Gabriel', SW / 2 + 4, 118);
   const bob = Math.round(Math.sin(S.tick / 20) * 3);
   drawPol(POL.golpenaro, false, 310, 90 + bob, 120);
   { const im = personSprite(AGENT_LOOK, 'right', 0); ctx.drawImage(im, 70, 200 - TILE * 3 * im.height / im.width, TILE * 3, TILE * 3 * im.height / im.width); }

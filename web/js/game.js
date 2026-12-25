@@ -1558,6 +1558,7 @@ function drawTitle() {
   ctx.fillStyle = '#f4c430'; ctx.fillText('POKÉPOL', SW / 2, 62);
   ctx.font = '800 15px Nunito, system-ui, sans-serif';
   ctx.fillStyle = '#e8f0ff'; ctx.fillText('EDIÇÃO POLÍCIA FEDERAL', SW / 2, 86);
+  ctx.font = '700 10px Nunito, sans-serif'; ctx.fillStyle = '#c8d0f0'; ctx.fillText('Criado por', SW / 2 + 4, 105); ctx.fillStyle = '#f4c430'; ctx.fillText('Bruno Trasatti e João Gabriel', SW / 2 + 4, 118);
   const bob = Math.round(Math.sin(S.tick / 20) * 3);
   drawPol(POL.golpenaro, false, 310, 90 + bob, 120);
   { const im = personSprite(AGENT_LOOK, 'right', 0); ctx.drawImage(im, 70, 200 - TILE * 3 * im.height / im.width, TILE * 3, TILE * 3 * im.height / im.width); }
