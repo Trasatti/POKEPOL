@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const { load, readJSON, fs, path, JS } = require('./load');
 let ev;
 before(async () => {
-  ({ ev } = await load({ files: ['data.js', 'rules.js', 'map.js', 'gyms.js', 'interior.js', 'estrada.js'] }));
+  ({ ev } = await load({ files: ['data.js', 'rules.js', 'map.js', 'obras.js', 'gyms.js', 'interior.js', 'estrada.js', 'travel.js'] }));
   const art = fs.readFileSync(path.join(JS, 'art.js'), 'utf8');
   ev(art.match(/function rng\(seed\) \{[\s\S]*?\n\}/)[0].replace(/\r/g, ''));
   ev(`var DIRS = { up: [0,-1], down: [0,1], left: [-1,0], right: [1,0] }; var startPos = () => { const b = World.buildings.find(b => b.kind === 'pf' && b.city === 'curitiba'); return { x: b.door.x, y: b.door.y + 1 }; };`);
@@ -21,8 +21,8 @@ describe('nível 13', () => {
 describe('adversários no caminho', () => {
   test('um por rota e todos os apoiadores, fora do caminho e enxergando a passagem', () => {
     const n = ev('World.npcs.filter(n => n.foe)');
-    assert.ok(n.filter(x => !x.foe.named).length >= 24, `rotas: ${n.length}`);
-    assert.deepEqual(n.filter(x => x.foe.named).map(x => x.foe.id).sort(), ev('NAMED_FOES.map(f => f.id)').sort());
+    assert.ok(n.filter(x => x.id.startsWith('foe_rota_')).length >= 24, `rotas: ${n.length}`);
+    assert.deepEqual(n.filter(x => x.foe.named && !x.foe.known).map(x => x.foe.id).sort(), ev('NAMED_FOES.map(f => f.id)').sort());
     for (const x of n) {
       assert.notEqual(ev(`tileAt(${x.x},${x.y})`), 'path', x.foe.id);
       const [dx, dy] = ev(`DIRS['${x.dir}']`); let sees = false;
@@ -33,6 +33,10 @@ describe('adversários no caminho', () => {
   });
   test('apoiadores reais nunca aparecem com etiqueta de crime', () => {
     assert.match(ev('fieldFight.toString()'), /cls: f\.named \? 'NORMAL'/);
+    const known = ev('KNOWN_FOES');
+    assert.ok(known.length >= 20 && new Set(known.map(f => f.id)).size === known.length);
+    for (const f of known) { assert.ok(f.real && f.fact && f.fact.length <= 230 && f.nick !== f.real, f.id); assert.ok(!/crime|corrup|propina|lavagem|ladr/i.test(f.nick + ' ' + f.lose), f.id); }
+    for (const n of ev('World.npcs.filter(n => n.foe && n.foe.known)')) assert.ok(n.foe.named && n.foe.fact, n.foe.who);
     for (const f of ev('NAMED_FOES')) assert.ok(!/propina|lavagem|desvio|crime|corrup|preso|réu/i.test(`${f.name} ${f.title} ${f.line} ${f.lose}`), f.id);
   });
   test('vencido não desafia de novo', () => {
@@ -59,7 +63,8 @@ describe('itens escondidos', () => {
 describe('almoxarifado progressivo', () => {
   test('começa básico, cresce com capital e insígnias e nunca vende a Emenda Pix', () => {
     const at = (cities, badges) => ev(`(G.visited = Object.fromEntries(World.cities.filter(c => c.order <= ${cities}).map(c => [c.id, true])), G.gyms = Object.fromEntries(Array.from({ length: ${badges} }, (_, i) => ['g' + i, { badge: true }])), stockList())`);
-    assert.deepEqual(at(1, 0), ['mandado', 'cafe']);
+    assert.deepEqual(at(1, 0), ['mandado', 'cafe', 'envelope']);
+    const t = ev('SHOP.map(k => ITEMS[k].tier || 1)'); assert.deepEqual(t, [...t].sort((a, b) => a - b), 'SHOP na ordem de chegada');
     assert.ok(!at(26, 0).includes('tornozeleira'), 'viajar sem insígnia não libera tudo');
     assert.ok(at(4, 1).includes('tornozeleira')); assert.ok(!at(10, 7).includes('preventiva')); assert.ok(at(11, 8).includes('preventiva'));
     assert.deepEqual(at(27, 26), ev('SHOP')); assert.ok(!ev('SHOP').includes('emenda'));

@@ -17,10 +17,13 @@ const ABILITIES = {
   delator:     { name: 'Delação',            desc: 'Ao ser derrotado, baixa a Couraça de quem o derrotou.' },
 };
 
+// Estados: like = equivalente no Pokémon; cure = item do almoxarifado que resolve.
 const STATUS_INFO = {
-  investigado: { tag: 'INV', color: '#a040a0', name: 'INVESTIGADO' },
-  preso:       { tag: 'PRE', color: '#d8b030', name: 'PRESO PREVENTIVO' },
-  vista:       { tag: 'VIS', color: '#8890a0', name: 'PEDIDO DE VISTA' },
+  investigado: { tag: '🔍 INV', color: '#8a3a9a', name: 'INVESTIGADO',        like: 'envenenado', cure: 'envelope',    does: 'perde vida a cada turno, e cada vez mais. Fora da luta, continua perdendo enquanto anda.' },
+  queimado:    { tag: '🔥 QUE', color: '#d2502a', name: 'QUEIMADO NA MÍDIA',  like: 'queimado',   cure: 'nota',        does: 'perde vida a cada turno e bate com metade da força nos golpes físicos.' },
+  preso:       { tag: '⛓️ PRE', color: '#b0900a', name: 'PRESO PREVENTIVO',   like: 'paralisado', cure: 'habeas',      does: 'fica muito lento e tem 25% de chance de não agir no turno.' },
+  vista:       { tag: '💤 VIS', color: '#6a7488', name: 'PEDIDO DE VISTA',    like: 'dormindo',   cure: 'despertador', does: 'fica parado por um a três turnos, até devolver o processo.' },
+  congelado:   { tag: '🧊 BLO', color: '#2f8ac0', name: 'BENS BLOQUEADOS',    like: 'congelado',  cure: 'desbloqueio', does: 'não age até a Justiça liberar: 25% de chance por turno.' },
 };
 
 // Golpes "especiais" (usam Ataque/Defesa Especial) quando o golpe não declara categoria.
@@ -124,7 +127,7 @@ function upgradeMon(m) {
 }
 
 function restoreMon(m) {
-  m.hp = stats(m).hp; m.status = null; m.sleep = 0;
+  m.hp = stats(m).hp; m.status = null; m.sleep = 0; m.tox = 0;
   for (const k of m.moves) m.pp[k] = movePP(MOVES[k]);
 }
 
@@ -140,8 +143,9 @@ const accMul = s => Math.max(3, 3 + s) / Math.max(3, 3 - s);
 // Dano pela fórmula da 3ª geração, escalado pela metade: as batalhas duram 3 a 5 turnos, como no Pokémon,
 // em vez de acabar em 1 ou 2 golpes (os golpes aqui são fortes desde o nível 1). Simulação em tests/.
 const DMG_SCALE = 0.5;
-// Dano que o lado inimigo causa: um pouco menor, para o jogador vencer mais do que perder.
-const FOE_DMG_WILD = 0.65, FOE_DMG_TRAINER = 0.75;
+// Dano que o lado inimigo causa. Calibrado por simulação: no mato o agente vence quase sempre; contra chefões, a equipe
+// certa vence cerca de 80% das vezes com um a três aliados de pé, a mista perto de metade e a errada quase nunca.
+const FOE_DMG_WILD = 0.72, FOE_DMG_TRAINER = 0.9, FOE_DMG_LEADER = 0.95;
 function calcDamage(att, def, mv, stA, stD) {
   const sa = stats(att), sd = stats(def);
   const cat = moveCat(mv);
@@ -157,6 +161,7 @@ function calcDamage(att, def, mv, stA, stD) {
   const eff = typeMult(mv.type, POL[def.id].types);
   const stab = POL[att.id].types.includes(mv.type) ? (hasAb(att, 'especialista') ? 2 : 1.5) : 1;
   dmg = Math.floor(dmg * crit * stab * eff * (85 + Math.floor(Math.random() * 16)) / 100 * DMG_SCALE);
+  if (att.status === 'queimado' && cat === 'fis') dmg = Math.floor(dmg / 2);
   if (hasAb(def, 'blindagem') && def.hp >= sd.hp) dmg = Math.floor(dmg / 2);
   return { dmg: eff === 0 ? 0 : Math.max(1, dmg), eff, crit };
 }
@@ -168,7 +173,7 @@ function catchValue(foe, ballRate, tries = 0) {
   const p = POL[foe.id], max = stats(foe).hp, f = foe.hp / max;
   let rate = p.catch || (p.cr ? Math.round(p.cr * 255) : p.w >= 7 ? 190 : p.w >= 4 ? 150 : 130);
   if (hasAb(foe, 'foro')) rate *= 0.75;
-  const sb = foe.status === 'vista' ? 2 : foe.status ? 1.5 : 1;
+  const sb = foe.status === 'vista' || foe.status === 'congelado' ? 2 : foe.status ? 1.5 : 1;
   const bar = f <= 0.2 ? CATCH_RED : f <= 0.5 ? CATCH_YELLOW : 1;
   return Math.min(255, (3 * max - 2 * foe.hp) * rate * ballRate / (3 * max) * sb * bar * (1 + 0.2 * tries));
 }

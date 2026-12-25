@@ -19,3 +19,15 @@ Alan Machado, Alexandre Baldy, Amanda Gentil, André Janones, André Moura, Andr
 ## Abuso de Poder (43)
 
 Alexandre Ramagem, Almir Garnier, Anderson Torres, Anthony Garotinho, Antonio Denarium, Audic Mota, Augusto Heleno, Bruna Gabrielle (Bruna do Ho-Che-Min), Bruno Engler, Capitão Assumção, Carla Zambelli, Carlos Bolsonaro, Cláudio Castro, Cletson Rivaldo Queiroz, Daniel Silveira, Delegada Sheila, Edésio Cavalcanti, Eduardo Bolsonaro, Eduardo Siqueira Campos, Fernando Francischini, Filipe Martins, Gilvan da Federal, Ibaneis Rocha, Jair Bolsonaro, Marcelo Câmara, Marcinho Belota, Marcos do Val, Mário Fernandes, Mauro Cid, Neri Geller, Nikolas Ferreira, Pablo Marçal, Paulo Sérgio Nogueira, Ricardo Salles, Roberto Jefferson, Rodrigo Amorim, Rodrigo Bacellar, Romero Jucá, Selma Arruda, Silvinei Vasques, Vilmar Mariano, Walter Braga Netto, Yury do Paredão
+
+## Estados
+
+| Estado | No Pokémon | Efeito | Cura específica |
+|--|--|--|--|
+| Investigado | Envenenado | Perde 1/16, 2/16 e depois 3/16 da vida por turno; fora da luta, perde vida a cada 4 passos e pode desmaiar | Envelope do Investigador |
+| Queimado na mídia | Queimado | Perde 1/16 da vida por turno; golpes físicos com metade do dano | Nota de Esclarecimento |
+| Preso preventivo | Paralisado | Agilidade reduzida a um quarto; 25% de chance de não agir | Habeas Corpus |
+| Pedido de vista | Dormindo | Parado por 1 a 3 turnos | Despertador de Gabinete |
+| Bens bloqueados | Congelado | Não age; 25% de chance por turno de liberação | Desbloqueio Judicial |
+
+Anistia Ampla cura qualquer estado; a Superintendência da PF cura todos de graça. Estado no adversário eleva a chance de prisão.

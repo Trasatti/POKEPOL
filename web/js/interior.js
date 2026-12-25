@@ -4,7 +4,7 @@
 
 let INT = null;
 const INT_W = 13, INT_MID = 6;
-const INT_SOLID = new Set(['#', 'W', 'D', 'B', 'P', 'G', 'M']);
+const INT_SOLID = new Set(['#', 'W', 'D', 'B', 'P', 'G', 'M', 'S']);
 
 // Sala de n capangas. De baixo para cima: entrada, uma barreira por capanga (com uma passagem só) e o gabinete do chefão.
 // Símbolos: # parede, W parede de frente, . piso, c tapete, d gabinete, D/B objetos, P coluna, G portão, M mesa, E saída.
@@ -42,6 +42,7 @@ const INT_THEME = {
   LAVAGEM: { floor: ['#d4e4f0', '#c4d8e8'], wall: '#e8f0f4', trim: '#2f7fc8', carpet: '#2f6fb0', dais: ['#5a7a9a', '#52708e'] },
   PROPINA: { floor: ['#ead9b0', '#e0cc9c'], wall: '#f4ead0', trim: '#b98a0c', carpet: '#8a2430', dais: ['#8a6a3a', '#7e6034'] },
   DESVIO:  { floor: ['#d2ccc2', '#c6bfb4'], wall: '#ece4da', trim: '#d2602a', carpet: '#c8743a', dais: ['#8a7a6a', '#7e6e60'] },
+  OBRA:    { floor: ['#8e8a82', '#86827a'], wall: '#4a4650', trim: '#e0a020', carpet: '#6a665e', dais: ['#6a665e', '#625e56'] },
   PODER:   { floor: ['#dcd2e4', '#d0c4da'], wall: '#f0eaf4', trim: '#8a4bb0', carpet: '#7a2a4a', dais: ['#6a4a7a', '#603f70'] },
 };
 const intArt = {};
@@ -52,7 +53,12 @@ function intProp(cls, name) {
   const O = (cx, cy, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); };
   const bill = (i, j) => { R(i, j, 9, 5, '#3f9a50'); R(i + 1, j + 1, 7, 3, '#a8e0a0'); R(i + 4, j + 1, 1, 3, '#3f9a50'); };
   const floor = (a, b) => { R(0, 0, 32, 32, a); R(0, 0, 16, 16, b); R(16, 16, 16, 16, b); R(0, 31, 32, 1, 'rgba(0,0,0,.07)'); R(31, 0, 1, 32, 'rgba(0,0,0,.07)'); };
-  if (name === '.') floor(...th.floor);
+  if (cls === 'OBRA' && name === '#') { R(0, 0, 32, 32, '#5e5a56'); R(0, 0, 32, 3, '#7a766e'); for (const [i, j] of [[0, 3], [16, 3], [8, 13], [24, 13], [0, 23], [16, 23]]) { R(i, j, 15, 9, '#6c6862'); R(i, j, 15, 1, '#827e76'); } }
+  else if (cls === 'OBRA' && name === 'D') { R(2, 18, 13, 12, '#c8c0ac'); R(2, 18, 13, 3, '#e0d8c4'); R(15, 20, 14, 10, '#b8b09c'); R(15, 20, 14, 3, '#d4ccb8'); R(8, 9, 14, 10, '#d0c8b4'); R(8, 9, 14, 3, '#e8e0cc'); R(24, 2, 2, 19, '#8a4a2a'); R(28, 5, 2, 16, '#8a4a2a'); outline(c); }
+  else if (name === 'S') { R(14, 16, 4, 15, '#8a6a3a'); R(4, 5, 24, 13, '#f0c020'); R(6, 7, 20, 9, '#2a2622'); R(8, 9, 16, 1, '#f0c020'); R(8, 12, 12, 1, '#f0c020'); outline(c); }
+  else if (name === '>' || name === '<') { floor(...th.floor); for (let k = 0; k < 5; k++) R(4, name === '>' ? 24 - k * 5 : 4 + k * 5, 24, 5, ['#d8d0b8', '#c4bca4', '#b0a890', '#9c947c', '#888068'][name === '>' ? 4 - k : k]); x.fillStyle = '#f0c020'; x.beginPath(); if (name === '>') { x.moveTo(16, 6); x.lineTo(24, 16); x.lineTo(8, 16); } else { x.moveTo(16, 26); x.lineTo(24, 16); x.lineTo(8, 16); } x.fill(); }
+  else if (name === 'L') { R(6, 14, 20, 14, '#8a5a2a'); R(6, 14, 20, 4, '#a87438'); R(14, 17, 4, 5, '#f0d070'); outline(c); }
+  else if (name === '.') floor(...th.floor);
   else if (name === 'c') { floor(...th.floor); R(3, 0, 26, 32, th.carpet); R(5, 0, 2, 32, '#f0d070'); R(25, 0, 2, 32, '#f0d070'); }
   else if (name === 'd') { R(0, 0, 32, 32, th.dais[0]); for (let j = 0; j < 32; j += 8) R(0, j, 32, 1, th.dais[1]); R((INT_W % 2) * 16, 0, 1, 32, th.dais[1]); }
   else if (name === '#') { R(0, 0, 32, 32, '#2a2433'); R(0, 0, 32, 4, '#3a3346'); }
@@ -83,20 +89,21 @@ function drawInterior() {
   ctx.save(); ctx.setTransform(Z, 0, 0, Z, 0, 0);
   ctx.fillStyle = '#14101c'; ctx.fillRect(0, 0, VW, VH);
   const [px, py] = playerPixel(), cam = (p, v, size) => size <= v ? (size - v) / 2 : Math.max(0, Math.min(size - v, p));
-  const cx = snap(cam(px - VW / 2 + TILE / 2, VW, INT_W * TILE)), cy = snap(cam(py - VH / 2 + TILE / 2, VH, r.h * TILE));
+  const rw = r.w || INT_W, cx = snap(cam(px - VW / 2 + TILE / 2, VW, rw * TILE)), cy = snap(cam(py - VH / 2 + TILE / 2, VH, r.h * TILE));
   const at = (img, x, y) => ctx.drawImage(img, x * TILE - cx, y * TILE - cy, TILE, TILE);
   const things = [];
-  for (let y = 0; y < r.h; y++) for (let x = 0; x < INT_W; x++) {
+  for (let y = 0; y < r.h; y++) for (let x = 0; x < rw; x++) {
     const t = r.g[y][x];
-    if ('#W.cdE'.includes(t)) at(intProp(cls, t), x, y);
+    if ('#W.cdE<>'.includes(t)) at(intProp(cls, t), x, y);
     else {
-      if (t !== 'G') at(intProp(cls, y < 6 && x > 2 && x < 10 ? 'd' : '.'), x, y);
+      if (t !== 'G') at(intProp(cls, !INT.obra && y < 6 && x > 2 && x < 10 ? 'd' : '.'), x, y);
       things.push({ y: y * TILE - 1, draw: () => at(intProp(cls, t), x, y) });
     }
   }
+  if (INT.obra) r.loot.forEach((l, i) => { if (!(G.picked || {})[lootKey(i)]) things.push({ y: l.y * TILE - 1, draw: () => at(intProp(cls, 'L'), l.x, l.y) }); });
   // símbolo da classe na parede do gabinete
   ctx.font = `${TILE * 0.62}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (const x of [3, 6, 9]) ctx.fillText(TYPES[cls].icon, (x + 0.5) * TILE - cx, 1.36 * TILE - cy);
+  if (!INT.obra) for (const x of [3, 6, 9]) ctx.fillText(TYPES[cls].icon, (x + 0.5) * TILE - cx, 1.36 * TILE - cy);
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
   for (const n of INT.npcs) if (!n.gone) things.push({ y: (n.y + (n.oy || 0)) * TILE, draw: () => {
     const X = (n.x + (n.ox || 0)) * TILE - cx, Y = (n.y + (n.oy || 0)) * TILE - cy;
@@ -106,6 +113,11 @@ function drawInterior() {
   const fr = S.moving && S.mt < 0.6 ? 1 + (S.frame % 2) : 0;
   things.push({ y: py, draw: () => drawActor(personSprite(AGENT_LOOK, G.dir, fr), px - cx, py - cy - (fr ? 2 : 0)) });
   things.sort((a, b) => a.y - b.y).forEach(t => t.draw());
+  if (INT.obra) {   // só a luz da lanterna
+    const X = px - cx + TILE / 2, Y = py - cy + TILE / 2, rad = TILE * (r.boss ? 7 : 3.9 + 0.12 * Math.sin(performance.now() / 260)), g = ctx.createRadialGradient(X, Y, TILE * 0.8, X, Y, rad);
+    g.addColorStop(0, 'rgba(255,220,140,.10)'); g.addColorStop(0.55, 'rgba(16,12,24,.45)'); g.addColorStop(1, 'rgba(10,8,16,.96)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+  }
   ctx.restore();
 }
 
@@ -165,6 +177,7 @@ async function leaveGym() {
 }
 
 function interiorStep() {
+  if (INT.obra) return obraStep();
   if (intTile(G.x, G.y) === 'E') { runScript(leaveGym); return; }
   const t = INT.npcs.find(n => n.role === 'capanga' && n.k === INT.st.beaten && n.y === G.y);
   if (t) runScript(() => spotted(t));
@@ -177,6 +190,7 @@ async function spotted(t) {
 }
 
 function interiorPress() {
+  if (INT.obra) return obraPress();
   const [dx, dy] = DIRS[G.dir], x = G.x + dx, y = G.y + dy, n = intNpc(x, y), t = intTile(x, y);
   if (n) {
     n.dir = { up: 'down', down: 'up', left: 'right', right: 'left' }[G.dir];
@@ -205,11 +219,11 @@ const LOSE_LINES = {
 const loseLine = (cls, k) => LOSE_LINES[cls][k % LOSE_LINES[cls].length];
 
 async function fightTrainer(n) {
-  const { st, g, city, cls } = INT, t = g.trainers[n.k], team = st.teams[n.k].map(([id, l]) => makeMon(id, l));
+  const { st, g, city, cls } = INT, t = g.trainers[n.k], team = fitTeam(st.teams[n.k], 'guard', city.order);
   await transition();
   await versus({ name: t.name, title: t.title || 'Capanga', look: n.look, lines: [t.line || 'Você não vai passar!'] }, { cls, team, tag: `CAPANGA ${n.k + 1} de ${g.trainers.length}` });
   const res = await battle({ team, boss: { name: t.name, title: t.title || 'Capanga', look: n.look, cls } });
-  if (res !== 'win') { if (res === 'lose') await whiteout(); return; }
+  if (res !== 'win') { if (res === 'lose') { st.teams[n.k] = buildGymTeam(city, n.k, false); await whiteout(); } return; }
   st.beaten = n.k + 1;
   const prize = Math.round((8000 + rand(0, 6000)) * (city.order || 1) * (1 + Math.random()));
   G.money += prize; G.recovered = (G.recovered || 0) + prize; saveGame();
@@ -235,11 +249,11 @@ async function fightLeader() {
   await say('Enfrentar o chefão agora?', { wait: false });
   if (!(await yesNo())) { closeDlg(); return; }
   closeDlg();
-  const team = st.teams[st.teams.length - 1].map(([id, l]) => trainTop(makeMon(id, l), Math.min(60, (city.order || 1) * 2)));   // o time do chefão é treinado
+  const team = fitTeam(st.teams[st.teams.length - 1], 'leader', city.order);
   await transition();
   await versus({ name: g.boss.name, title: g.boss.title, crime: g.boss.crime, look: boss.look, lines: g.boss.intro }, { cls, team, leader: true, tag: 'LÍDER DO GINÁSIO' });
-  const res = await battle({ team, boss: { name: g.boss.name, title: g.boss.title, look: boss.look, cls } });
-  if (res !== 'win') { if (res === 'lose') await whiteout(); return; }
+  const res = await battle({ team, boss: { name: g.boss.name, title: g.boss.title, look: boss.look, cls, lead: true, heals: city.order >= 8 ? 2 : 1 } });
+  if (res !== 'win') { if (res === 'lose') { st.teams[st.teams.length - 1] = buildGymTeam(city, 0, true); await whiteout(); } return; }   // na revanche, outra escalação
   st.badge = true;
   const prize = Math.round((250000 + rand(0, 150000)) * (city.order || 1));
   G.money += prize; G.recovered = (G.recovered || 0) + prize;

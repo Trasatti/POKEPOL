@@ -6,7 +6,7 @@ const { load } = require('./load');
 let ev, W, H, cities, areas, routes, solidGrid;
 
 before(async () => {
-  ({ ev } = await load({ files: ['data.js', 'rules.js', 'map.js', 'gyms.js'] }));
+  ({ ev } = await load({ files: ['data.js', 'rules.js', 'map.js', 'obras.js', 'gyms.js'] }));
   ev('buildWorld(); if (typeof seedPoolsByUF === "function") seedPoolsByUF();');   // como no boot do jogo
   W = ev('MAP_W'); H = ev('MAP_H');
   cities = ev('World.cities'); areas = ev('World.areas'); routes = ev('World.routes');
@@ -167,7 +167,7 @@ describe('areas de encontro', () => {
     assert.deepEqual(drops, []);
   });
   test('gymData/cityArea funcionam para todas as cidades (carregando gyms.js)', async () => {
-    const l = await load({ files: ['data.js', 'rules.js', 'map.js', 'gyms.js'] });
+    const l = await load({ files: ['data.js', 'rules.js', 'map.js', 'obras.js', 'gyms.js'] });
     l.ev('buildWorld()'); l.ev(`GYMS = ${JSON.stringify(require('./load').readJSON('data/gyms.json'))}`);
     for (const c of l.ev('World.cities')) {
       const team = l.ev(`buildGymTeam(cityById(${JSON.stringify(c.id)}), 0, true)`);

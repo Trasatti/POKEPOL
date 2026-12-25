@@ -44,6 +44,15 @@ function airportSpot(id) {
   return c ? { x: c.x + (c.w >> 1), y: c.y + (c.h >> 1) } : startPos();
 }
 
+// Preço do voo: sobe com a distância e com a fama do agente. E o piloto consulta o saldo antes de cobrar:
+// voo curto leva pelo menos 4% do Cofre, e atravessar o país, até 22%.
+function flightPrice(from, to) {
+  const d = Math.hypot((from.x + from.w / 2) - (to.x + to.w / 2), (from.y + from.h / 2) - (to.y + to.h / 2)), far = Math.min(1, d / 420);
+  const base = 40000 + d * 900 * (1 + badgeCount() * 0.6), cut = G.money * (0.04 + 0.18 * far);
+  const v = Math.max(base, cut), mag = 10 ** Math.max(3, Math.floor(Math.log10(v)) - 1);
+  return Math.ceil(v / mag) * mag;
+}
+
 async function flyMenu(b) {
   markVisited();
   await say('Um jatinho particular, de portas abertas. Ninguém sabe de quem é.', { wait: false });
@@ -53,8 +62,14 @@ async function flyMenu(b) {
   const here = b.city || (cityAt(G.x, G.y) || {}).id;
   const dest = (World.cities || []).filter(c => G.visited && G.visited[c.id] && c.id !== here);
   if (!dest.length) return talk(['Você ainda não visitou outra capital.', 'O jatinho só voa para cidades onde você já esteve.']);
-  const k = await listScreen('PARA ONDE VOAR?', dest, c => `<span class="grow">${c.name}</span><span class="dim">${c.uf || ''}</span>`, { foot: 'Só aparecem as capitais que você já visitou.' });
+  const org = cityById(here) || dest[0], price = dest.map(c => flightPrice(org, c));
+  const k = await listScreen('PARA ONDE VOAR?', dest, (c, i) => `<span class="grow">${c.name} <span class="dim">${c.uf || ''}</span></span><span${price[i] > G.money ? ' style="color:#c03030"' : ''}>${fmtMoney(price[i])}</span>`, { right: 'Cofre: ' + fmtMoney(G.money), foot: 'O preço sobe com a distância e com o seu saldo.' });
   if (k < 0) return;
+  if (price[k] > G.money) return talk([pick(['O piloto olha o seu saldo e fecha a porta: "Aqui não tem fiado. Só emenda."', 'O piloto ri: "Com esse valor eu te levo até a cabeceira da pista."']), `Faltam ${fmtMoney(price[k] - G.money)} para esse voo. A pé é de graça.`]);
+  await say(`Voo para ${dest[k].name}: ${fmtMoney(price[k])}. Sem nota fiscal. Pagar?`, { wait: false });
+  if (!(await yesNo())) { closeDlg(); return; }
+  closeDlg();
+  G.money -= price[k]; saveGame();
   await flyTo(dest[k]);
 }
 

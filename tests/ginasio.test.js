@@ -6,7 +6,7 @@ const { load, readJSON } = require('./load');
 let ev, cities, gyms;
 before(async () => {
   gyms = readJSON('data/gyms.json');
-  ({ ev } = await load({ files: ['data.js', 'rules.js', 'map.js', 'gyms.js', 'interior.js'] }));
+  ({ ev } = await load({ files: ['data.js', 'rules.js', 'map.js', 'obras.js', 'gyms.js', 'interior.js'] }));
   ev(`GYMS = ${JSON.stringify(gyms)}; buildWorld(); seedPoolsByUF()`);
   cities = ev('World.cities').filter(c => c.id !== 'brasilia');
 });

@@ -60,12 +60,12 @@
    "type": "NORMAL",
    "cat": "status",
    "pow": 0,
-   "acc": 95,
+   "acc": 75,
    "pp": 20,
-   "eff": "atkdown",
+   "eff": "vista",
    "chance": 100,
    "prio": 0,
-   "desc": "Atrasa o processo e reduz a Truculência do alvo."
+   "desc": "Atrasa o processo e reduz a Truculência do alvo; pode causar PEDIDO DE VISTA."
   },
   "cortina": {
    "name": "Cortina de Fumaça",
@@ -614,10 +614,10 @@
    "pow": 40,
    "acc": 100,
    "pp": 30,
-   "eff": "defdown",
-   "chance": 30,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "Transmissão que não acaba nunca; pode reduzir a Couraça."
+   "desc": "Transmissão que não acaba nunca; pode causar PEDIDO DE VISTA."
   },
   "disparo": {
    "name": "Disparo em Massa",
@@ -650,10 +650,10 @@
    "pow": 60,
    "acc": 95,
    "pp": 20,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Vídeo que parece verdade, mas não é."
+   "desc": "Vídeo que parece verdade, mas não é; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "odio": {
    "name": "Gabinete do Ódio",
@@ -770,10 +770,10 @@
    "pow": 70,
    "acc": 95,
    "pp": 15,
-   "eff": "drain",
-   "chance": 100,
+   "eff": "congelado",
+   "chance": 15,
    "prio": 0,
-   "desc": "Plano Collor de 1990; recupera metade do dano."
+   "desc": "Plano Collor de 1990; recupera metade do dano; pode BLOQUEAR OS BENS do alvo."
   },
   "orcamento": {
    "name": "Orçamento Secreto",
@@ -1202,10 +1202,10 @@
    "pow": 42,
    "acc": 100,
    "pp": 30,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Trecho de vídeo que circula por todo canto."
+   "desc": "Trecho de vídeo que circula por todo canto; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "jan_salario": {
    "name": "Salário Devolvido",
@@ -1466,10 +1466,10 @@
    "pow": 40,
    "acc": 100,
    "pp": 30,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Ataques pelas redes."
+   "desc": "Ataques pelas redes; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "car_print": {
    "name": "Print Editado",
@@ -1478,10 +1478,10 @@
    "pow": 42,
    "acc": 100,
    "pp": 30,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Imagem adulterada para parecer verdade."
+   "desc": "Imagem adulterada para parecer verdade; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "car_perfil": {
    "name": "Perfil Anônimo",
@@ -1490,10 +1490,10 @@
    "pow": 50,
    "acc": 100,
    "pp": 25,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Ataques sem rosto."
+   "desc": "Ataques sem rosto; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "car_inquerito": {
    "name": "Inquérito da Abin Paralela",
@@ -1838,10 +1838,10 @@
    "pow": 40,
    "acc": 100,
    "pp": 30,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Disparo nas redes."
+   "desc": "Disparo nas redes; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "zam_rua": {
    "name": "Perseguição na Rua",
@@ -1898,10 +1898,10 @@
    "pow": 40,
    "acc": 100,
    "pp": 30,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Entrevista que abalou o governo Lula."
+   "desc": "Entrevista que abalou o governo Lula; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "gra_correios": {
    "name": "Propina nos Correios",
@@ -2342,10 +2342,10 @@
    "pow": 60,
    "acc": 95,
    "pp": 20,
-   "eff": null,
-   "chance": 0,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "Minuta achada pela PF na casa dele."
+   "desc": "Minuta achada pela PF na casa dele; pode causar PEDIDO DE VISTA."
   },
   "min_falha": {
    "name": "Falha no 8 de Janeiro",
@@ -2630,10 +2630,10 @@
    "pow": 58,
    "acc": 95,
    "pp": 20,
-   "eff": null,
-   "chance": 0,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "Controle total da pauta da Câmara."
+   "desc": "Controle total da pauta da Câmara; pode causar PEDIDO DE VISTA."
   },
   "lir_gaveta": {
    "name": "Impeachment na Gaveta",
@@ -2642,10 +2642,10 @@
    "pow": 66,
    "acc": 95,
    "pp": 15,
-   "eff": "flinch",
-   "chance": 30,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "Centenas de pedidos de impeachment engavetados."
+   "desc": "Centenas de pedidos de impeachment engavetados; pode causar PEDIDO DE VISTA."
   },
   "lir_rp9": {
    "name": "Orçamento Secreto Barrado",
@@ -2666,10 +2666,10 @@
    "pow": 40,
    "acc": 100,
    "pp": 30,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Gravada por Sérgio Machado em 2016."
+   "desc": "Gravada por Sérgio Machado em 2016; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "juc_roraima": {
    "name": "Governo de Roraima",
@@ -2774,10 +2774,10 @@
    "pow": 60,
    "acc": 95,
    "pp": 20,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Gravação feita em 2017."
+   "desc": "Gravação feita em 2017; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "tem_denuncias": {
    "name": "Denúncias Barradas",
@@ -2918,10 +2918,10 @@
    "pow": 62,
    "acc": 95,
    "pp": 20,
-   "eff": null,
-   "chance": 0,
+   "eff": "congelado",
+   "chance": 15,
    "prio": 0,
-   "desc": "Dinheiro na Ilha de Jersey."
+   "desc": "Dinheiro na Ilha de Jersey; pode BLOQUEAR OS BENS do alvo."
   },
   "mfu_domic": {
    "name": "Prisão Domiciliar",
@@ -3206,10 +3206,10 @@
    "pow": 76,
    "acc": 90,
    "pp": 10,
-   "eff": null,
-   "chance": 0,
+   "eff": "congelado",
+   "chance": 15,
    "prio": 0,
-   "desc": "Medida autorizada no inquérito."
+   "desc": "Medida autorizada no inquérito; pode BLOQUEAR OS BENS do alvo."
   },
   "jor_vereanca": {
    "name": "Vereança em Niterói",
@@ -3266,10 +3266,10 @@
    "pow": 40,
    "acc": 100,
    "pp": 30,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Canal de política nas redes."
+   "desc": "Canal de política nas redes; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "gay_conta": {
    "name": "Conta que Não Fecha",
@@ -3554,10 +3554,10 @@
    "pow": 45,
    "acc": 100,
    "pp": 30,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Investigado por falso testemunho; ele nega."
+   "desc": "Investigado por falso testemunho; ele nega; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "val_reuniao": {
    "name": "Reunião com Bolsonaro",
@@ -4142,10 +4142,10 @@
    "pow": 70,
    "acc": 95,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Sermão em vídeo contra a corrupção alheia."
+   "desc": "Sermão em vídeo contra a corrupção alheia; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "deltanpoint_6": {
    "name": "Inelegibilidade Driblada",
@@ -4238,10 +4238,10 @@
    "pow": 80,
    "acc": 90,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Informação falsa em live no dia da eleição de 2018."
+   "desc": "Informação falsa em live no dia da eleição de 2018; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "francisfake_7": {
    "name": "Cassação do TSE",
@@ -4310,10 +4310,10 @@
    "pow": 70,
    "acc": 95,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "Acordo com a PGR homologado pelo STF em 2021."
+   "desc": "Acordo com a PGR homologado pelo STF em 2021; pode causar PEDIDO DE VISTA."
   },
   "onyxcaixa_6": {
    "name": "Multa de R$ 180 Mil",
@@ -4322,10 +4322,10 @@
    "pow": 80,
    "acc": 90,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "congelado",
+   "chance": 15,
    "prio": 0,
-   "desc": "Pagamento do acordo de não persecução penal."
+   "desc": "Pagamento do acordo de não persecução penal; pode BLOQUEAR OS BENS do alvo."
   },
   "onyxcaixa_7": {
    "name": "Ministro Faz-Tudo",
@@ -4502,10 +4502,10 @@
    "pow": 90,
    "acc": 85,
    "pp": 10,
-   "eff": null,
-   "chance": 0,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "Escapou de parte das acusações e volta mais forte."
+   "desc": "Escapou de parte das acusações e volta mais forte; pode causar PEDIDO DE VISTA."
   },
   "rosinhadagua_1": {
    "name": "Caixa d'Água",
@@ -4994,10 +4994,10 @@
    "pow": 80,
    "acc": 90,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "congelado",
+   "chance": 15,
    "prio": 0,
-   "desc": "Dever de devolver o dinheiro, se transitar em julgado."
+   "desc": "Dever de devolver o dinheiro, se transitar em julgado; pode BLOQUEAR OS BENS do alvo."
   },
   "yedetran_7": {
    "name": "Governadora Sob Fogo",
@@ -5208,12 +5208,12 @@
    "type": "LAVAGEM",
    "cat": "status",
    "pow": 0,
-   "acc": 100,
+   "acc": 75,
    "pp": 20,
-   "eff": "spddown",
+   "eff": "vista",
    "chance": 100,
    "prio": 0,
-   "desc": "Julgamento do STF em 29/05/2018: reduz a Assessoria."
+   "desc": "Julgamento do STF em 29/05/2018; pode causar PEDIDO DE VISTA."
   },
   "meurelava_4": {
    "name": "Propina do Petrolão",
@@ -6384,12 +6384,12 @@
    "type": "DESVIO",
    "cat": "status",
    "pow": 0,
-   "acc": 100,
+   "acc": 75,
    "pp": 20,
-   "eff": "spedown",
+   "eff": "congelado",
    "chance": 100,
    "prio": 0,
-   "desc": "Bloqueio de bens: baixa a Agilidade do alvo."
+   "desc": "Bloqueio de bens; pode BLOQUEAR OS BENS do alvo."
   },
   "felixterno_4": {
    "name": "Alvo Repetido",
@@ -6576,12 +6576,12 @@
    "type": "DESVIO",
    "cat": "status",
    "pow": 0,
-   "acc": 100,
+   "acc": 75,
    "pp": 20,
-   "eff": "spedown",
+   "eff": "congelado",
    "chance": 100,
    "prio": 0,
-   "desc": "Bens bloqueados: baixa a Agilidade do alvo."
+   "desc": "Bens bloqueados; pode BLOQUEAR OS BENS do alvo."
   },
   "underhandinho_6": {
    "name": "Underhand",
@@ -6770,10 +6770,10 @@
    "pow": 90,
    "acc": 85,
    "pp": 10,
-   "eff": null,
-   "chance": 0,
+   "eff": "congelado",
+   "chance": 15,
    "prio": 0,
-   "desc": "O MP pede R$ 134,2 milhões em danos."
+   "desc": "O MP pede R$ 134,2 milhões em danos; pode BLOQUEAR OS BENS do alvo."
   },
   "sepsisalves_1": {
    "name": "Sépsis",
@@ -6842,10 +6842,10 @@
    "pow": 80,
    "acc": 90,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "Foi remetido à Justiça Eleitoral do RN."
+   "desc": "Foi remetido à Justiça Eleitoral do RN; pode causar PEDIDO DE VISTA."
   },
   "sepsisalves_7": {
    "name": "Manus",
@@ -7238,10 +7238,10 @@
    "pow": 60,
    "acc": 95,
    "pp": 20,
-   "eff": null,
-   "chance": 0,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "Denúncia recebida por 3 a 2 em maio de 2018."
+   "desc": "Denúncia recebida por 3 a 2 em maio de 2018; pode causar PEDIDO DE VISTA."
   },
   "dudufontana_5": {
    "name": "Doações Legais",
@@ -7346,10 +7346,10 @@
    "pow": 80,
    "acc": 90,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "PGR teria proposto acordo de não persecução penal."
+   "desc": "PGR teria proposto acordo de não persecução penal; pode causar PEDIDO DE VISTA."
   },
   "mouradopirambu_7": {
    "name": "Condenação do STF",
@@ -7754,10 +7754,10 @@
    "pow": 70,
    "acc": 95,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "congelado",
+   "chance": 15,
    "prio": 0,
-   "desc": "Patrimônio acima da renda, segundo a PF."
+   "desc": "Patrimônio acima da renda, segundo a PF; pode BLOQUEAR OS BENS do alvo."
   },
   "xequematinho_6": {
    "name": "Servidor Fantasma",
@@ -8606,10 +8606,10 @@
    "pow": 80,
    "acc": 90,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "Contesta a competência do juízo."
+   "desc": "Contesta a competência do juízo; pode causar PEDIDO DE VISTA."
   },
   "perildeliver_7": {
    "name": "Entrega Registrada",
@@ -8642,10 +8642,10 @@
    "pow": 45,
    "acc": 100,
    "pp": 25,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Gravações do delator Durval Barbosa que expuseram o esquema de 2009."
+   "desc": "Gravações do delator Durval Barbosa que expuseram o esquema de 2009; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "pandoruda_3": {
    "name": "Governo Derrubado",
@@ -8676,12 +8676,12 @@
    "type": "DESVIO",
    "cat": "status",
    "pow": 0,
-   "acc": 100,
+   "acc": 75,
    "pp": 20,
-   "eff": "spddown",
+   "eff": "vista",
    "chance": 100,
    "prio": 0,
-   "desc": "Recurso rejeitado por unanimidade: reduz a Assessoria do alvo."
+   "desc": "Recurso rejeitado por unanimidade; pode causar PEDIDO DE VISTA."
   },
   "pandoruda_6": {
    "name": "Inelegível pelo Esquema",
@@ -9014,10 +9014,10 @@
    "pow": 70,
    "acc": 95,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "Fux autorizou o inquérito em 24/08/2017."
+   "desc": "Fux autorizou o inquérito em 24/08/2017; pode causar PEDIDO DE VISTA."
   },
   "sojamaggi_6": {
    "name": "Governo de Mato Grosso",
@@ -9072,12 +9072,12 @@
    "type": "NORMAL",
    "cat": "status",
    "pow": 0,
-   "acc": 100,
+   "acc": 75,
    "pp": 20,
-   "eff": "defup",
+   "eff": "vista",
    "chance": 100,
    "prio": 0,
-   "desc": "Ele nega e recorreu: sobe a Couraça."
+   "desc": "Ele nega e recorreu; pode causar PEDIDO DE VISTA."
   },
   "fragalhado_4": {
    "name": "R$ 350 Mil",
@@ -9614,10 +9614,10 @@
    "pow": 80,
    "acc": 90,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "congelado",
+   "chance": 15,
    "prio": 0,
-   "desc": "A PF pediu bloqueio de até esse valor."
+   "desc": "A PF pediu bloqueio de até esse valor; pode BLOQUEAR OS BENS do alvo."
   },
   "maurodoi_7": {
    "name": "Dívida com a Oi",
@@ -9974,10 +9974,10 @@
    "pow": 40,
    "acc": 100,
    "pp": 30,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Vídeo sobre um livro do então prefeito Fuad Noman."
+   "desc": "Vídeo sobre um livro do então prefeito Fuad Noman; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "nikolasfaker_2": {
    "name": "Meia-Verdade",
@@ -9986,10 +9986,10 @@
    "pow": 45,
    "acc": 100,
    "pp": 25,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Corte editado que muda o sentido."
+   "desc": "Corte editado que muda o sentido; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "nikolasfaker_3": {
    "name": "Cortina de Fumaça",
@@ -10058,10 +10058,10 @@
    "pow": 40,
    "acc": 100,
    "pp": 30,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Coordenação de campanha contra Fuad Noman."
+   "desc": "Coordenação de campanha contra Fuad Noman; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "englerfake_2": {
    "name": "Candidato a Prefeito",
@@ -10106,10 +10106,10 @@
    "pow": 70,
    "acc": 95,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Divulgação de conteúdo difamatório, segundo a acusação."
+   "desc": "Divulgação de conteúdo difamatório, segundo a acusação; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "englerfake_6": {
    "name": "TRE-MG Recebe Denúncia",
@@ -10154,10 +10154,10 @@
    "pow": 45,
    "acc": 100,
    "pp": 25,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Acusada de compartilhar material difamatório contra o prefeito de BH."
+   "desc": "Acusada de compartilhar material difamatório contra o prefeito de BH; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "sheilafake_3": {
    "name": "Olhar Misterioso",
@@ -11114,10 +11114,10 @@
    "pow": 70,
    "acc": 95,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "congelado",
+   "chance": 15,
    "prio": 0,
-   "desc": "Aplicada à ele e à esposa."
+   "desc": "Aplicada à ele e à esposa; pode BLOQUEAR OS BENS do alvo."
   },
   "vilmarexoneramais_6": {
    "name": "Inelegível com a Esposa",
@@ -11750,10 +11750,10 @@
    "pow": 45,
    "acc": 100,
    "pp": 25,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Suspeita de vazar informações sigilosas; ele nega."
+   "desc": "Suspeita de vazar informações sigilosas; ele nega; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "siqueirapalmassisamnes_3": {
    "name": "Olhar de Coruja",
@@ -11846,10 +11846,10 @@
    "pow": 50,
    "acc": 100,
    "pp": 25,
-   "eff": null,
-   "chance": 0,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "Lentidão de Slowpoke."
+   "desc": "Lentidão de Slowpoke; pode causar PEDIDO DE VISTA."
   },
   "goreteindebito_4": {
    "name": "Tornozeleira Eletrônica",
@@ -12134,10 +12134,10 @@
    "pow": 80,
    "acc": 90,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Ele diz que o caso nasceu de denúncia da oposição."
+   "desc": "Ele diz que o caso nasceu de denúncia da oposição; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "carlinhossobralbusca_7": {
    "name": "Investigado Eleito",
@@ -12542,10 +12542,10 @@
    "pow": 70,
    "acc": 95,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "O STF registrou o voto de Fux pela absolvição."
+   "desc": "O STF registrou o voto de Fux pela absolvição; pode causar PEDIDO DE VISTA."
   },
   "garnierfragata_6": {
    "name": "24 Anos",
@@ -12662,10 +12662,10 @@
    "pow": 40,
    "acc": 100,
    "pp": 30,
-   "eff": null,
-   "chance": 0,
+   "eff": "queimado",
+   "chance": 25,
    "prio": 0,
-   "desc": "Mensagem direto do Planalto."
+   "desc": "Mensagem direto do Planalto; pode deixar o alvo QUEIMADO NA MÍDIA."
   },
   "martinstwitter_2": {
    "name": "Assessoria Internacional",
@@ -13226,10 +13226,10 @@
    "pow": 80,
    "acc": 90,
    "pp": 15,
-   "eff": null,
-   "chance": 0,
+   "eff": "vista",
+   "chance": 20,
    "prio": 0,
-   "desc": "Diz que vai analisar e recorrer."
+   "desc": "Diz que vai analisar e recorrer; pode causar PEDIDO DE VISTA."
   },
   "audicmota_7": {
    "name": "Inelegível por Oito",

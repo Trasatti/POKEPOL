@@ -47,19 +47,47 @@ function weightedPick(pool) {
   return pool[pool.length - 1][0];
 }
 
+// ---------- Equilíbrio das lutas ----------
+// Tamanho da equipe: sorteado numa faixa que cresce com a viagem [até a capital nº, mínimo, máximo].
+const TEAM_SIZES = {
+  leader: [[2, 3, 3], [5, 3, 4], [10, 4, 5], [17, 4, 6], [99, 5, 6]],
+  guard:  [[2, 2, 2], [6, 2, 3], [14, 2, 4], [99, 3, 5]],
+  road:   [[2, 1, 2], [8, 2, 3], [18, 2, 4], [99, 3, 5]],
+};
+const teamSize = (order, role) => { const [, lo, hi] = TEAM_SIZES[role].find(r => order <= r[0]); return rand(lo, hi); };
+// Nível de referência do agente: média dos três aliados mais fortes.
+const partyRef = () => { const l = G.party.map(m => m.lvl).sort((a, b) => b - a).slice(0, 3); return Math.round(l.reduce((a, b) => a + b, 0) / Math.max(1, l.length)); };
+const bst = id => finalBase(POL[id]).reduce((a, b) => a + b, 0);
+let medianBST = 0;
+// Monta a equipe para a luta. O nível nunca fica abaixo do da região e acompanha o agente até um teto (treinar além
+// dele volta a dar folga). Elenco mais fraco que a média entra alguns níveis acima; mais forte, abaixo.
+const FIT = { leader: { up: 2, cap: 14, train: 1 }, guard: { up: -1, cap: 12, train: 0 }, road: { up: -1, cap: 12, train: 0 }, obra: { up: 2, cap: 14, train: 1 } };
+function fitTeam(team, role, order = 1) {
+  const f = FIT[role], ref = partyRef(), own = Math.max(...team.map(t => t[1]));
+  medianBST = medianBST || POLITICOS.map(p => bst(p.id)).sort((a, b) => a - b)[POLITICOS.length >> 1];
+  let ace = Math.max(own, Math.min(own + f.cap, ref + f.up - (role === 'leader' && order <= 2 ? 1 : 0)));
+  if (role === 'road') ace = Math.min(ace, ref + 1);
+  return team.map(([id], i) => {
+    const back = team.length - 1 - i, drop = role === 'leader' || role === 'obra' ? Math.ceil(back * 0.6) : (i * 7 + team.length) % 3;
+    const k = Math.max(0.88, Math.min(1.14, 1 + (medianBST / bst(id) - 1) * 0.5));
+    const m = makeMon(id, Math.max(2, Math.min(100, Math.round((ace - drop) * k))));
+    return f.train ? trainTop(m, Math.min(60, order * 2)) : m;
+  });
+}
+
 // Classe do ginásio: definida em data/gyms.json pelo esquema do chefão e pelos casos dos políticos da região.
 const gymClass = city => (GYMS[city.id] || {}).classe || CLASSES[(city.order || 0) % CLASSES.length];
 
 // Equipe de um capanga (k) ou do chefão. A maioria é da classe do ginásio (políticos da região primeiro;
-// se faltarem, "contratados" de fora); equipes com 3 ou mais levam um reforço de outra classe.
-function buildGymTeam(city, k, leader, cls = gymClass(city)) {
+// se faltarem, "contratados" de fora); equipes de 3 ou mais levam um reforço de outra classe, e de 5 ou mais, dois.
+function buildGymTeam(city, k, leader, cls = gymClass(city), n = 0) {
   const area = cityArea(city), prog = areaProgress(area);
   const ok = id => POL[id] && id !== 'golpenaro' && !STARTERS.includes(id), isCls = ([id]) => POL[id].types[0] === cls;
   const local = (area.pool || []).filter(([id]) => ok(id)).map(([id, w]) => [id, w * tierWeight(POL[id], prog)]);
   const [lo, hi] = area.levels;
   const order = city.order || 1;
-  const size = leader ? Math.min(6, 2 + Math.ceil(order / 6)) : 1 + Math.min(3, Math.ceil(order / 8)) + (k % 2);
-  const guests = size >= 3 ? 1 : 0;
+  const size = n || teamSize(order, leader ? 'leader' : 'guard');
+  const guests = size >= 5 ? 2 : size >= 3 ? 1 : 0;
   let home = local.filter(isCls), other = local.filter(e => !isCls(e));
   const outside = POLITICOS.filter(p => ok(p.id) && p.types[0] === cls && !home.some(([id]) => id === p.id)).map(p => [p.id, tierWeight(p, prog)]);
   const team = [], take = list => { const id = weightedPick(list); team.push([id, rand(lo, hi)]); return e => e[0] !== id; };
@@ -98,11 +126,11 @@ async function gymSequence(b) {
   if (!city) return talk([`${b.label}.`]);
   const st = gymState(city.id), g = gymData(city), cls = gymClass(city);
   if (st.badge) return talk([`${b.label}: o esquema daqui já foi desarticulado.`, `Você tem a ${g.badge}.`]);
-  const req = gymRequired(city);
-  if (badgeCount() < req) return talk([`Agente da PF: "Alto lá! Esse esquema é grande demais pra você ainda."`, `"Para entrar aqui você precisa de ${req} insígnia(s). Você tem ${badgeCount()}."`]);
-  if (!st.teams || st.v !== 2) {   // v2: equipes montadas pela classe do ginásio
+  const miss = gymMissing(city);
+  if (miss) return talk([`Agente da PF: "Alto lá! Esse esquema é grande demais pra você ainda."`, `"${miss}"`]);
+  if (!st.teams || st.v !== 3) {   // v3: equipes maiores e sorteadas
     st.teams = g.trainers.map((t, k) => buildGymTeam(city, k, false)).concat([buildGymTeam(city, 0, true)]);
-    st.v = 2; saveGame();
+    st.v = 3; saveGame();
   }
   await enterGym(city, st, g, cls, b.label);
 }
@@ -122,10 +150,10 @@ async function congressoSequence() {
   closeDlg();
   for (let i = st.beaten; i < elite.length; i++) {
     const e = elite[i];
-    const team = st.teams[i].map(([id, l]) => makeMon(id, l)), look = Object.assign({ skin: '#e0ac84' }, e.look), cls = e.classe || CLASSES[i % 4];
+    const team = fitTeam(st.teams[i], 'leader', 27), look = Object.assign({ skin: '#e0ac84' }, e.look), cls = e.classe || CLASSES[i % 4];
     await transition();
     await versus({ name: e.name, title: e.title || 'Elite dos Lobbies', look, lines: e.intro || [] }, { cls, team, leader: true, tag: `ELITE DOS LOBBIES ${i + 1} de ${elite.length}` });
-    const res = await battle({ team, boss: { name: e.name, title: e.title || 'Elite dos Lobbies', look, cls } });
+    const res = await battle({ team, boss: { name: e.name, title: e.title || 'Elite dos Lobbies', look, cls, lead: true, heals: 1 } });
     if (res !== 'win') { st.beaten = 0; saveGame(); if (res === 'lose') await whiteout(); return; }
     st.beaten = i + 1; saveGame();
     if (e.lose) await say(`${e.name}: "${e.lose}"`);
@@ -141,16 +169,23 @@ function refreshGates() {
     if (n.id && n.id.startsWith('gate_')) n.hidden = true;
     if (n.id === 'guard') n.hidden = !!(G.badges && G.badges.includes(BOSSES.cunha.badge));
     if (n.gymOf) {
-      const c = cityById(n.gymOf), req = gymRequired(c), have = badgeCount(), st = G.gyms && G.gyms[n.gymOf];
+      const c = cityById(n.gymOf), miss = gymMissing(c), st = G.gyms && G.gyms[n.gymOf];
       n.lines = st && st.badge ? ['Agente da PF: "Esse ginásio já foi desarticulado. Bom trabalho!"']
-        : have >= req ? [`Agente da PF: "Pode entrar, agente. Este é um ginásio de ${TYPES[gymClass(c)].label}."`, `"Leve golpes de ${TYPES[losesTo(gymClass(c))].label}: causam mais dano lá dentro."`]
-        : [`Agente da PF: "Para entrar neste ginásio você precisa de ${req} insígnia(s)."`, `"Você tem ${have}. Volte depois de desarticular outros esquemas."`];
+        : !miss ? [`Agente da PF: "Pode entrar, agente. Este é um ginásio de ${TYPES[gymClass(c)].label}."`, `"Leve golpes de ${TYPES[losesTo(gymClass(c))].label}: causam mais dano lá dentro."`]
+        : [`Agente da PF: "Este ginásio ainda está fechado para você."`, `"${miss}"`];
     }
   }
 }
 
 // Insígnias exigidas: as 3 primeiras capitais não pedem nada; depois, a ordem da viagem menos 3.
 function gymRequired(city) { return city ? Math.max(0, (city.order || 1) - 3) : 0; }
+// O que falta para entrar no ginásio (texto) ou '' se já pode: insígnias e, em algumas capitais, a vistoria da obra interditada.
+function gymMissing(city) {
+  const req = gymRequired(city), have = badgeCount(), o = obraOf(city.id);
+  if (have < req) return `Exige ${req} insígnia(s); você tem ${have}.`;
+  if (o && !obraDone(o.id)) return `Antes, vistorie a obra interditada: ${o.nick}. As provas contra o chefão estão lá.`;
+  return '';
+}
 
 // Um agente da PF ao lado da porta de cada palácio (ginásio).
 function spawnGymGuards() {

@@ -2,34 +2,39 @@
 // itens escondidos no chão e a mercadoria que o almoxarifado vai liberando.
 
 // ---------- Adversários ----------
-// Tipos fictícios, um por rota.
+// Figuras públicas conhecidas por casos ligados a políticos, em paródia: nome trocado, falas inventadas. A tela nunca mostra
+// classe de crime ao lado delas; depois da luta aparece a situação jurídica (docs/apoiadores.md). Quem foi só investigado,
+// denunciado ou teve a condenação anulada é descrito exatamente assim. Rever os textos quando os processos andarem.
+const KNOWN_FOES = [
+  {"id": "marcos_valerio", "nick": "Marcos Mensalério", "real": "Marcos Valério", "title": "Operador do mensalão", "cls": "PROPINA", "uf": "MG", "line": "Minha agência faz publicidade. A tabela de preços é que é por deputado.", "lose": "Essa campanha não foi aprovada.", "fact": "Condenado pelo STF no mensalão (2012) a mais de 37 anos; regime aberto em prisão domiciliar desde 2022."},
+  {"id": "alberto_youssef", "nick": "Beto Iuçéf", "real": "Alberto Youssef", "title": "Doleiro da Lava Jato", "cls": "LAVAGEM", "uf": "PR", "line": "Câmbio do dia: um agente vale menos que um posto de gasolina!", "lose": "Vou precisar de outro lava a jato.", "fact": "Delator da Lava Jato (2014). Em 2025, Toffoli anulou os atos da operação contra ele; o acordo de delação segue válido."},
+  {"id": "fabricio_queiroz", "nick": "Queirós do Sumiço", "real": "Fabrício Queiroz", "title": "Ex-assessor na Alerj", "cls": "DESVIO", "uf": "RJ", "line": "Passaram anos perguntando onde eu estava. Estava treinando!", "lose": "Vou dar uma sumida.", "fact": "Denunciado em 2020 no caso das rachadinhas; STF anulou provas em 2021 e o TJ-RJ arquivou o caso em 2022, sem julgar o mérito."},
+  {"id": "nestor_cervero", "nick": "Nestor Cerberó", "real": "Nestor Cerveró", "title": "Ex-diretor da Petrobras", "cls": "PROPINA", "uf": "RJ", "line": "Gravaram tanta conversa sobre mim que já dá um álbum duplo!", "lose": "Essa refinaria deu prejuízo.", "fact": "Condenado na Lava Jato em 2015; depois firmou delação premiada. Parte das ações da operação foi anulada nos anos seguintes."},
+  {"id": "renato_duque", "nick": "Renato Barão", "real": "Renato Duque", "title": "Ex-diretor da Petrobras", "cls": "PROPINA", "uf": "RJ", "line": "Diretoria de Serviços, às ordens. Qual contrato o senhor procura?", "lose": "Encerrado o expediente.", "fact": "Condenado na Lava Jato por corrupção e lavagem; preso em 2024 para cumprir cerca de 39 anos. Em nov/2025 o STF ainda julgava recurso pela soltura."},
+  {"id": "pedro_barusco", "nick": "Pedro Devolvusco", "real": "Pedro Barusco", "title": "Ex-gerente da Petrobras", "cls": "PROPINA", "uf": "RJ", "line": "Devolvo 97 milhões, mas a vitória eu não devolvo!", "lose": "Tá bom, devolvo essa também.", "fact": "Delator da Lava Jato: admitiu propinas na Petrobras e se comprometeu, em 2014-2015, a devolver US$ 97 milhões."},
+  {"id": "fernando_baiano", "nick": "Fernando Baião", "real": "Fernando Baiano", "title": "Lobista e delator", "cls": "PROPINA", "uf": "RJ", "line": "Sou a ponte entre o contrato e o gabinete. E cobro pedágio!", "lose": "Essa ponte caiu.", "fact": "Apontado como operador do PMDB na Petrobras; condenado na Lava Jato e delator, com acordo homologado pelo STF em 2015."},
+  {"id": "lucio_funaro", "nick": "Lúcio Funário", "real": "Lúcio Funaro", "title": "Operador financeiro e delator", "cls": "LAVAGEM", "uf": "SP", "line": "Anoto tudo na planilha. Seu nome já entrou na aba de derrotas!", "lose": "Vou complementar meu depoimento.", "fact": "Apontado como operador de Eduardo Cunha; preso em 2016 e delator, com acordo homologado por Fachin no STF em 2017."},
+  {"id": "eike_batista", "nick": "Eike Bilhão", "real": "Eike Batista", "title": "Empresário do grupo X", "cls": "PROPINA", "uf": "RJ", "line": "Já fui o mais rico do Brasil. Aceita uma ação da minha próxima empresa?", "lose": "Minhas ações despencaram de novo.", "fact": "Condenado em 2018 a 30 anos no caso Cabral; firmou delação com a PGR. A defesa busca anular a condenação no STF."},
+  {"id": "leo_pinheiro", "nick": "Léo Pinheirinho", "real": "Léo Pinheiro", "title": "Ex-presidente da OAS", "cls": "PROPINA", "uf": "BA", "line": "Faço reforma, apartamento e sítio. Orçamento sem compromisso!", "lose": "Essa obra eu não entrego.", "fact": "Delator da Lava Jato; condenações anuladas por Toffoli em 2024, decisão mantida pela 2ª Turma do STF em 2025. A delação segue válida."},
+  {"id": "cachoeira", "nick": "Carlinhos Cascata", "real": "Carlinhos Cachoeira", "title": "Empresário do jogo ilegal", "cls": "LAVAGEM", "uf": "GO", "line": "Aposte, agente! Aqui a banca sempre ganha... e grava!", "lose": "Deu zebra no meu bicho.", "fact": "Condenado em processos ligados a jogo ilegal e corrupção (Loterj, Monte Carlo e outros); a situação dos recursos varia por caso."},
+  {"id": "paulo_vieira", "nick": "Paulo Pedágio", "real": "Paulo Vieira de Souza", "title": "Ex-diretor da Dersa", "cls": "DESVIO", "uf": "SP", "line": "O Rodoanel dá voltas, e o meu processo também!", "lose": "Peguei o retorno errado.", "fact": "Ex-diretor da Dersa: condenado em 2019 a penas altas, depois anuladas (STJ, 2019; TRF-3, 2023). Sem condenação vigente confirmada."},
+  {"id": "dario_messer", "nick": "Dário Mercer", "real": "Dario Messer", "title": "\"Doleiro dos doleiros\"", "cls": "LAVAGEM", "uf": "RJ", "line": "Doleiro comum troca dinheiro. Eu troco o dinheiro dos doleiros!", "lose": "O câmbio virou.", "fact": "Condenado em 2020 a 13 anos e 4 meses por lavagem de dinheiro e delator, com acordo homologado que previu devolução de cerca de R$ 1 bilhão."},
+  {"id": "adir_assad", "nick": "Adir Assado", "real": "Adir Assad", "title": "Operador de notas frias e delator", "cls": "LAVAGEM", "uf": "SP", "line": "Precisa de nota fiscal? Tenho patrocínio até de corrida que não houve!", "lose": "Essa nota eu cancelo.", "fact": "Condenado na Lava Jato, inclusive a 13 anos em 2017 por lavagem e organização criminosa; depois tornou-se delator."},
+  {"id": "joao_santana", "nick": "João Marketana", "real": "João Santana", "title": "Marqueteiro e delator", "cls": "LAVAGEM", "uf": "BA", "line": "Com um bom jingle, até essa derrota vira vitória!", "lose": "Vou refazer o roteiro.", "fact": "Marqueteiro condenado em 2017 por lavagem e delator; Fachin anulou a condenação em 2024 (incompetência de Curitiba)."},
+  {"id": "frederick_wassef", "nick": "Frederico Uéssef", "real": "Frederick Wassef", "title": "Advogado da família Bolsonaro", "cls": "LAVAGEM", "uf": "SP", "line": "Relógio? Só vim conferir as horas, agente!", "lose": "Perdi a hora.", "fact": "Indiciado pela PF em 2024 no caso das joias; em 2026 a PGR pediu arquivar o inquérito, e Moraes cobrou parecer sobre Wassef. Sem condenação."},
+  {"id": "walter_delgatti", "nick": "Walter Delgato", "real": "Walter Delgatti Neto", "title": "Hacker do caso CNJ", "cls": "PODER", "uf": "SP", "line": "Sua senha é \"123mudar\"? Então já ganhei!", "lose": "Erro 404: vitória não encontrada.", "fact": "Condenado pelo STF em 2025 a 8 anos e 3 meses pela invasão ao sistema do CNJ, a mando de Carla Zambelli; recursos rejeitados."},
+  {"id": "antonio_antunes", "nick": "Toninho do Desconto", "real": "Antônio Camilo Antunes", "title": "Lobista do caso INSS", "cls": "DESVIO", "uf": "DF", "line": "Vou descontar uma vitória direto do seu contracheque!", "lose": "Pode cancelar minha mensalidade.", "fact": "Preso em 2025 e indiciado pela PF em julho de 2026 no caso dos descontos ilegais do INSS; aguarda decisão da PGR. Sem condenação."},
+  {"id": "marcos_moura", "nick": "Zé Marcos da Coleta", "real": "José Marcos de Moura", "title": "Empresário da limpeza urbana", "cls": "DESVIO", "uf": "BA", "line": "Coleta seletiva: separo o agente e reciclo!", "lose": "Fui para o aterro.", "fact": "Preso em 2024 (Operação Overclean), solto, e indiciado pela PF em agosto de 2026 por suspeita de desvio de emendas. Sem denúncia."},
+  {"id": "joao_vaccari", "nick": "João Vaquinha", "real": "João Vaccari Neto", "title": "Ex-tesoureiro do PT", "cls": "PROPINA", "uf": "SP", "line": "Tesouraria aberta! Contribuição com recibo ou sem paciência?", "lose": "Fechou o caixa.", "fact": "Ex-tesoureiro do PT, condenado na Lava Jato; as condenações foram anuladas pelo STF (Fachin, 2024, e Toffoli)."},
+  {"id": "allan_santos", "nick": "Allan do Terça Fake", "real": "Allan dos Santos", "title": "Blogueiro alvo do STF", "cls": "PODER", "uf": "DF", "line": "Ao vivo de um lugar que não vou dizer: agente levando surra!", "lose": "Caiu a transmissão.", "fact": "Alvo de prisão preventiva decretada por Moraes em 2021 (inquéritos sobre desinformação); vive nos EUA, extradição pendente. Sem condenação localizada."},
+  {"id": "durval_barbosa", "nick": "Durval Filmagem", "real": "Durval Barbosa", "title": "Delator da Caixa de Pandora", "cls": "PROPINA", "uf": "DF", "line": "Sorria, agente! Esta luta está sendo gravada.", "lose": "Apaguem a fita!", "fact": "Gravou e delatou o mensalão do DEM (2009); também condenado. Em 2026 o TJDFT invalidou gravações em uma das ações contra Arruda."},
+  {"id": "ricardo_pessoa", "nick": "Ricardo Gente Boa", "real": "Ricardo Pessoa", "title": "Dono da UTC e delator", "cls": "PROPINA", "uf": "BA", "line": "Meu clube de empreiteiras já decidiu quem vence: não é você!", "lose": "O clube me expulsou.", "fact": "Dono da UTC e delator da Lava Jato (2015), com acordo homologado no STF e multa de R$ 51 milhões; citou repasses a políticos."},
+];
+// Tipos fictícios, para completar as rotas.
 const ROAD_FOES = [
-  ['Empresário do Envelope', 'Pagador de Mensalão', 'PROPINA', 'Pago mensalão em dia. Só falta virar débito automático!', 'Acabou o envelope...'],
-  ['Zap da Família', 'Encaminhador Profissional', 'PODER', 'Recebi no grupo: "Agente da PF perde luta". Encaminhada muitas vezes!', 'Vou apagar para todos.'],
   ['Contador Criativo', 'Mágico do Imposto', 'LAVAGEM', 'Dois mais dois são quatro, mas eu declaro três.', 'Essa derrota eu lanço como despesa.'],
-  ['Empreiteiro do Puxadinho', 'Rei do Aditivo', 'DESVIO', 'Essa luta estava orçada em um turno. Já são oito aditivos!', 'Obra embargada!'],
-  ['Cabo Eleitoral', 'Distribuidor de Santinho', 'PODER', 'Leva um santinho! Leva dez! Leva a caixa!', 'Perdi por falta de quórum.'],
-  ['Dono da Mala', 'Viajante sem Destino', 'PROPINA', 'Essa mala? É roupa suja. Muita roupa suja.', 'Arrebentou o zíper...'],
-  ['Tio do Laranjal', 'Produtor de Laranjas', 'LAVAGEM', 'Minhas laranjas têm CPF, conta e três empresas.', 'Fizeram suco de mim.'],
-  ['Assessor do Assessor', 'Cargo de Confiança', 'DESVIO', 'Não me pergunte o que eu faço. Eu também não sei.', 'Devo devolver metade dessa derrota?'],
-  ['Lobista do Cafezinho', 'Amigo de Todo Mundo', 'PROPINA', 'Um cafezinho resolve. O café custa meio milhão.', 'Esfriou o café.'],
-  ['Blogueiro Patrocinado', 'Opinião com Nota Fiscal', 'PODER', 'Minha opinião é isenta. Isenta de graça.', 'Isso não vai sair no blog.'],
-  ['Doleiro do Calçadão', 'Câmbio e Turismo', 'LAVAGEM', 'Compro dólar, vendo euro e não vi nada.', 'Minha cotação despencou.'],
-  ['Prefeito de Obra Parada', 'Inaugurador Serial', 'DESVIO', 'Já inaugurei essa ponte quatro vezes. Falta fazer.', 'A placa fica. A ponte, não.'],
-  ['Vendedor de Emenda', 'Atacado e Varejo', 'DESVIO', 'Emenda fresquinha! Leve três, preste conta de nenhuma!', 'Meu estoque foi bloqueado.'],
-  ['Coronel do Curral', 'Dono dos Votos', 'PODER', 'Aqui todo mundo vota livre. No meu candidato.', 'O gado se espalhou...'],
-  ['Banqueiro de Paraíso', 'Sócio de Ilha', 'LAVAGEM', 'Meu banco tem vista para o mar e nenhuma agência.', 'Afundou a minha offshore.'],
-  ['Fiscal Cansado', 'Carimbo Automático', 'PROPINA', 'Eu até fiscalizo. Mas a caneta é que manda.', 'Esse resultado eu não assino.'],
   ['Pastor do Pix', 'Dízimo Digital', 'LAVAGEM', 'A chave do céu é aleatória. Copia e cola, irmão!', 'O sinal caiu.'],
   ['Influencer do Tigrinho', 'Divulgador de Aposta', 'LAVAGEM', 'Vai pagar, tá pagando, vai cair! Link na bio!', 'Não pagou...'],
-  ['Herdeiro do Mandato', 'Filho de Alguém', 'PODER', 'Sou a renovação. Meu avô, meu pai e meu tio também eram.', 'Vou contar pro meu pai!'],
-  ['Madeireiro de Fim de Semana', 'Podador de Hectares', 'DESVIO', 'Só tirei a árvore que atrapalhava a vista. Da outra cidade.', 'Fui replantado.'],
-  ['Garimpeiro de Plenário', 'Caçador de Brecha', 'PROPINA', 'Toda lei tem uma pepita escondida no rodapé.', 'Só achei cascalho.'],
-  ['Desembargador Aposentado', 'Consultor de Liminar', 'PODER', 'Liminar às três da manhã? Sai com desconto.', 'Vou pedir vista dessa luta.'],
-  ['Produtor de Show', 'Cachê de Prefeitura', 'DESVIO', 'Um show de um milhão numa praça de cem pessoas. É cultura!', 'Cancelaram o meu bis.'],
-  ['Segurança de Lobby', 'Porta dos Fundos', 'PROPINA', 'Entrada só com convite. O convite vem numa pasta.', 'Pode passar, doutor agente.'],
-  ['Motoboy da Entrega', 'Leva e Traz', 'PROPINA', 'Só entrego. Não pergunto, não abro e não conto. Mentira, conto.', 'Corrida cancelada.'],
-  ['Último Lobista', 'Guardião da Esplanada', 'PODER', 'Depois de mim é só Brasília. Ninguém sai de lá igual!', 'A Esplanada é toda sua...'],
 ];
 // Apoiadores conhecidos. São figuras públicas reais em paródia: as falas são inventadas, brincam com a imagem
 // pública de cada um e o jogo não atribui crime a eles (por isso a tela de confronto não mostra classe). "pol" usa a caricatura já existente.
@@ -62,9 +67,13 @@ function spawnFoes() {
   World.npcs = World.npcs.filter(n => !n.foe);
   const taken = [], skins = ['#f0c8a0', '#e0ac84', '#c08860', '#8a5a3c'], shirts = ['#8a2f2f', '#2f5a8a', '#3a6b3a', '#7a4a8a', '#a06a20', '#2f6f70', '#6a6a78', '#a04870'], hairs = ['#2a1c14', '#5a3a22', '#8a8a90', '#c09048', '#1c1c24'];
   const add = (spot, foe) => { taken.push(spot); World.npcs.push({ id: 'foe_' + foe.id, x: spot.x, y: spot.y, dir: spot.dir, home: Object.assign({}, spot), look: foe.look, lines: [], foe }); };
-  (_M.routeList || []).forEach((r, k) => {
-    const f = ROAD_FOES[k % ROAD_FOES.length], n = r.cells.length;
-    const foe = { id: 'rota_' + (k + 1), name: f[0], title: f[1], cls: f[2], line: f[3], lose: f[4], city: r.a.id, order: k + 1, look: { skin: skins[k % 4], hair: hairs[(k * 3) % 5], shirt: shirts[(k * 5) % 8], pants: k % 2 ? '#2a2e3e' : '#4a3a2e' } };
+  // cada figura vai para uma rota do próprio estado, se houver; as outras preenchem o que sobrar
+  const list = _M.routeList || [], slot = {}, rest = [];
+  for (const f of KNOWN_FOES) { const k = list.findIndex((r, i) => !slot[i] && (r.a.uf === f.uf || r.b.uf === f.uf)); if (k >= 0) slot[k] = f; else rest.push(f); }
+  for (const [name, title, cls, line, lose] of ROAD_FOES) rest.push({ id: 'tipo_' + name.split(' ')[0].toLowerCase(), nick: name, title, cls, line, lose });
+  list.forEach((r, k) => {
+    const f = slot[k] || rest.splice((k * 5) % Math.max(1, rest.length), 1)[0], n = r.cells.length; if (!f) return;
+    const foe = { id: 'rota_' + (k + 1), who: f.id, name: f.nick, title: f.real ? `${f.real} · ${f.title}` : f.title, named: !!f.real, known: !!f.real, fact: f.fact, cls: f.cls, line: f.line, lose: f.lose, city: r.a.id, order: k + 1, look: { skin: skins[k % 4], hair: hairs[(k * 3) % 5], shirt: shirts[(k * 5) % 8], pants: k % 2 ? '#2a2e3e' : '#4a3a2e' } };
     for (let s = 0; s < n; s++) {   // do meio da rota para as pontas
       const i = (n >> 1) + (s % 2 ? 1 : -1) * ((s + 1) >> 1); if (i < 5 || i > n - 6 || tileAt(...r.cells[i]) !== 'path') continue;
       const spot = foeSpot(r.cells[i][0], r.cells[i][1], taken);
@@ -115,12 +124,11 @@ async function fieldFight(n, spotted) {
   const f = n.foe;
   if ((G.foes || {})[f.id]) return talk([`${f.name}: "${f.lose}"`]);
   if (spotted) await noticeAndCome(n);
-  const city = cityById(f.city), ref = Math.max(...G.party.map(m => m.lvl));
-  // equipe da região, com nível limitado ao da equipe do agente: é obstáculo de estrada, não chefão
-  const team = buildGymTeam(Object.assign({}, city, { order: f.order }), 0, false, f.cls).slice(0, f.order > 15 ? 3 : f.order > 4 ? 2 : 1).map(([id, l]) => makeMon(id, Math.max(2, Math.min(l, ref + 1))));
+  const city = cityById(f.city);
+  const team = fitTeam(buildGymTeam(Object.assign({}, city, { order: f.order }), 0, false, f.cls, teamSize(f.order, 'road')), 'road', f.order);
   const home = () => { Object.assign(n, n.home); };
   await transition();
-  await versus({ name: f.name, title: f.title, look: n.look, pol: f.pol, lines: [f.line] }, { cls: f.named ? 'NORMAL' : f.cls, team, tag: f.named ? 'APOIADOR NO CAMINHO · PARÓDIA' : 'ADVERSÁRIO NO CAMINHO' });
+  await versus({ name: f.name, title: f.title, look: n.look, pol: f.pol, lines: [f.line] }, { cls: f.named ? 'NORMAL' : f.cls, team, tag: f.known ? 'FIGURA CONHECIDA · PARÓDIA' : f.named ? 'APOIADOR NO CAMINHO · PARÓDIA' : 'ADVERSÁRIO NO CAMINHO' });
   const res = await battle({ team, boss: { name: f.name, title: f.title.split(' · ').pop(), look: n.look } });
   home();
   if (res !== 'win') { if (res === 'lose') await whiteout(); return; }
@@ -130,6 +138,7 @@ async function fieldFight(n, spotted) {
   saveGame();
   await say(`${f.name}: "${f.lose}"`);
   await say(f.named ? `${f.name} perdeu a aposta e pagou ${fmtMoney(prize)}.` : `${fmtMoney(prize)} apreendidos. Direto para o Cofre Público!`);
+  if (f.fact) await say(`Situação do caso: ${f.fact}`);
   closeDlg();
 }
 
@@ -137,8 +146,8 @@ async function fieldFight(n, spotted) {
 // Cada jogo novo espalha os itens de um jeito: um por rota, mais algumas Emendas Pix (o item que sobe um nível).
 const EMENDAS = 6;
 const LOOT_TIERS = [
-  ['mandado', 'mandado', 'cafe', 'habeas'],
-  ['tornozeleira', 'tornozeleira', 'cafeforte', 'atestado', 'academia', 'oratoria', 'corrida'],
+  ['mandado', 'mandado', 'cafe', 'envelope', 'habeas'],
+  ['tornozeleira', 'tornozeleira', 'cafeforte', 'atestado', 'anistia', 'academia', 'oratoria', 'corrida'],
   ['preventiva', 'preventiva', 'atestado', 'cafepalacio', 'plano', 'colete', 'consulta'],
 ];
 let hiddenItems = null, hiddenSeed = null;

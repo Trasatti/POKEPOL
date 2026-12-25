@@ -888,6 +888,47 @@ function buildWorld() {
     if (!done) console.warn('empresa sem lugar: ' + emp);
   }
 
+  // --- obras interditadas (masmorras): à margem da rota que chega à capital, com a porta voltada para o caminho
+  for (const o of typeof OBRAS === 'undefined' ? [] : OBRAS) {
+    const c = cityBy[o.city], cand = routes.filter(r => r.b.id === o.city).concat(routes.filter(r => r.a.id === o.city)); let done = false;
+    // primeiro rente ao caminho; se o terreno não couber (litoral apertado), mais recuado
+    for (const back of [0, 2, 4, 6]) for (const r of cand) for (let step = 0; step < 220 && !done; step++) {
+      const n = r.cells.length, i = r.b.id === o.city ? n - 14 - step : 14 + step;
+      if (i < 8 || i > n - 8) continue;
+      const [px, py] = r.cells[i], bx = px - 3, by = py - 5 - back; let ok = tiles[py][px] === 'path';
+      for (let y = by - 1; y <= by + 4 && ok; y++) for (let x = bx - 1; x <= bx + 6; x++) {
+        const k = y * W + x, inside = x >= bx && x < bx + 6 && y >= by && y < by + 4, t = inb(x, y) && tiles[y][x];
+        if (!inb(x, y) || !land[k] || ocean[k] || boxGrid[k] || ringM[k] || (inside && (onRoute[k] || !(okT.has(t) || (back && (t === 'fence' || t === 'path'))))) || t === 'bld' || t === 'sign') { ok = false; break; }
+      }
+      for (let y = by + 4; y < py && ok; y++) if (!inb(bx + 3, y) || tiles[y][bx + 3] === 'bld' || tiles[y][bx + 3] === 'sign' || !land[y * W + bx + 3] || boxGrid[y * W + bx + 3]) ok = false;
+      if (!ok) continue;
+      addB(c, 'obra', 'obra_' + o.id, bx, by, 6, 4, o.nick, { obra: o.id, sprite: null });
+      for (let y = by; y < by + 4; y++) for (let x = bx; x < bx + 6; x++) areaGrid[y][x] = null;
+      for (let y = by + 4; y <= py; y++) if (tiles[y][bx + 3] !== 'path') tiles[y][bx + 3] = 'path';
+      done = true;
+    }
+    // capitais espremidas no litoral: o terreno livre mais perto da cidade, com uma trilha até o caminho
+    for (let r = 14; r < 48 && !done; r++) for (let dy = -r; dy <= r && !done; dy++) for (let dx = -r; dx <= r && !done; dx += Math.abs(dy) === r ? 1 : 2 * r) {
+      const bx = c.x + (c.w >> 1) + dx, by = c.y + (c.h >> 1) + dy; let ok = true;
+      for (let y = by - 1; y <= by + 5 && ok; y++) for (let x = bx - 1; x <= bx + 6; x++) {
+        const k = y * W + x; if (!inb(x, y) || !land[k] || ocean[k] || boxGrid[k] || ringM[k] || onRoute[k] || !okT.has(tiles[y][x])) { ok = false; break; }
+      }
+      if (!ok) continue;
+      const s0 = (by + 4) * W + bx + 3, prev = new Map([[s0, -1]]), q = [s0]; let end = -1;
+      for (let h = 0; h < q.length && h < 1500 && end < 0; h++) for (const d of [W, 1, -1, -W]) {
+        const j = q[h] + d, x = j % W, y = (j / W) | 0; if (prev.has(j) || !inb(x, y) || !land[j] || ocean[j]) continue;
+        const t = tiles[y][x], own = x >= bx && x < bx + 6 && y >= by && y < by + 4; if (own || t === 'bld' || t === 'sign' || t === 'water' || t === 'pool' || t === 'fence') continue;
+        prev.set(j, q[h]); if (t === 'path') { end = q[h]; break; } q.push(j);
+      }
+      if (end < 0) continue;
+      addB(c, 'obra', 'obra_' + o.id, bx, by, 6, 4, o.nick, { obra: o.id, sprite: null });
+      for (let y = by; y < by + 4; y++) for (let x = bx; x < bx + 6; x++) areaGrid[y][x] = null;
+      for (let j = end; j !== -1; j = prev.get(j)) tiles[(j / W) | 0][j % W] = 'path';
+      done = true;
+    }
+    if (!done) console.warn('obra sem lugar: ' + o.id);
+  }
+
   // --- garantia final: o caminho de cada rota nunca fica interrompido (árvore/cerca/água/prédio por cima do traçado).
   //     Roda por último e não usa o RNG; só mexe em tiles de tree/fence/water sobre o traçado e, se um prédio cair em cima, contorna.
   {

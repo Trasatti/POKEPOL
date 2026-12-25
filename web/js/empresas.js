@@ -23,14 +23,13 @@ async function empresaSequence(b) {
   await say(first ? 'Enfrentar o empresário e recuperar o dinheiro do esquema?' : 'Treinar de novo contra o empresário? (revanche)', { wait: false });
   if (!(await yesNo())) { closeDlg(); return; }
   closeDlg();
-  // primeira luta: nível da região; revanches: acompanham o nível da sua equipe
   const city = cityById(E.city), area = city ? cityArea(city) : { levels: [10, 14] };
-  const base = first ? area.levels[1] + 2 : partyAvgLevel() + 1;
+  const base = area.levels[1];
   const ids = (E.team || []).map(t => typeof t === 'string' ? t : t.id).filter(id => POL[id]);
   if (!ids.length) return talk(['A diretoria fugiu antes da operação.']);
-  const team = ids.map((id, i) => makeMon(id, Math.max(3, base + Math.round(3 * i / Math.max(1, ids.length - 1)))));
+  const team = fitTeam(ids.map(id => [id, Math.max(3, base)]), first ? 'leader' : 'guard', city ? city.order : 1);
   await transition();
-  const res = await battle({ team, boss: { name: owner.name || E.empresa, title: E.empresa, intro: E.intro || [] } });
+  const res = await battle({ team, boss: { name: owner.name || E.empresa, title: E.empresa, intro: E.intro || [], lead: first, heals: first ? 1 : 0 } });
   if (res !== 'win') { if (res === 'lose') await whiteout(); return; }
   st.wins++;
   if (E.lose) await say(`${owner.name}: "${E.lose}"`);

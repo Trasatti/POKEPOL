@@ -1,0 +1,382 @@
+[
+  {
+    "id": "ponte_guaiba",
+    "name": "Nova Ponte do Guaíba (alças de acesso)",
+    "nick": "Ponte Meia-Boca do Guaíba",
+    "city": "porto_alegre",
+    "uf": "RS",
+    "order": 3,
+    "kind": "ponte",
+    "fact": "Inaugurada em 2020 sem as quatro alças de acesso. MPF e DPU cobram na Justiça o reassentamento de famílias; a prefeitura de Porto Alegre aciona o Dnit por erro de execução.",
+    "status": "Alças inacabadas; ordem de início dos projetos em set/2026, com conclusão prevista em 20 meses.",
+    "sources": [
+      "https://www.jornaldocomercio.com/geral/2026/10/1265903-obras-das-quatro-alcas-de-acesso-da-segunda-ponte-do-guaiba-deverao-ser-concluidas-em-20-meses.html",
+      "https://www.mpf.mp.br/rs/atos-e-publicacoes/acp/porto-alegre/acp-mpf-e-dpu-pedem-que-o-dnit-deposite-judicialmente-valor-para-assegurar-reassentamento-de-1031-familias-atingidas-pela-nova-ponte-do-guaiba/@@download/file/ACP%20DNIT%20Deposito%20relativo%20a%20moradias%20assinada.pdf",
+      "https://prefeitura.poa.br/node/46876"
+    ],
+    "signs": [
+      "Alça em breve. Breve desde 2020.",
+      "Retorno a 40 km. Leve um lanche.",
+      "Ponte inaugurada: falta só o resto."
+    ],
+    "boss": {
+      "name": "Engenheiro Alcino Quase",
+      "title": "Mestre das Alças Imaginárias",
+      "line": "A ponte está pronta. O acesso é um detalhe filosófico!",
+      "lose": "Vou ter que terminar a alça... e logo agora que me apeguei ao barranco."
+    },
+    "guards": [
+      {
+        "name": "Zé do Cone",
+        "title": "Vigia do Desvio",
+        "line": "Daqui ninguém passa. Nem a obra.",
+        "lose": "Derrubaram meu cone de estimação."
+      },
+      {
+        "name": "Marlene Carimbo",
+        "title": "Fiscal do Protocolo",
+        "line": "Seu acesso está em análise.",
+        "lose": "Deferido... contra a minha vontade."
+      },
+      {
+        "name": "Tonho Retorno",
+        "title": "Guia do Caminho Longo",
+        "line": "Por aqui são só três horas a mais!",
+        "lose": "Acabei me perdendo no meu próprio desvio."
+      }
+    ]
+  },
+  {
+    "id": "rodoanel_norte",
+    "name": "Rodoanel Mario Covas, Trecho Norte",
+    "nick": "Túnel do Rodo-Enrola",
+    "city": "sao_paulo",
+    "uf": "SP",
+    "order": 4,
+    "kind": "tunel",
+    "fact": "Obra de 2013 investigada pela PF e auditada pelo TCU, que em 2026 apontou superfaturamento de R$ 133 mi no lote 2. Parada por anos; 1º trecho aberto em dez/2025.",
+    "status": "Parcialmente concluído: trecho 1 em operação; trecho 2 em obras, com entrega prevista para abril de 2027.",
+    "sources": [
+      "https://www.correiodamanha.com.br/colunistas/paulo-cappelli/2026/08/304727-tcu-ve-superfaturamento-de-rs-133-milhoes-em-obra-do-rodoanel-na-gestao-alckmin-em-sp.html",
+      "https://www.folhavitoria.com.br/politica/pf-indicia-ex-secretario-de-alckmin-e-mais-11-por-desvios-do-rodoanel/",
+      "https://semil.sp.gov.br/2025/12/governo-de-sp-entrega-primeiro-trecho-do-rodoanel-norte/",
+      "https://www.oliberal.com/variedades/governo-tarcisio-poe-mais-r-3-bilhoes-para-concluir-rodoanel-norte-obra-ficara-pronta-em-2027-1.1203594"
+    ],
+    "signs": [
+      "Luz no fim do túnel: licitação em andamento.",
+      "Rocha inesperada. De novo. No orçamento.",
+      "Aditivo à direita, aditivo à esquerda."
+    ],
+    "boss": {
+      "name": "Tatuzão Aditivo",
+      "title": "Senhor das Escavações Sem Fim",
+      "line": "Cada metro que eu cavo, o preço dobra!",
+      "lose": "Fim do túnel... e não tem mais aditivo."
+    },
+    "guards": [
+      {
+        "name": "Nivaldo Rocha-Surpresa",
+        "title": "Geólogo de Ocasião",
+        "line": "Ninguém esperava pedra numa montanha!",
+        "lose": "Agora a surpresa fui eu."
+      },
+      {
+        "name": "Dona Planilha",
+        "title": "Guardiã da Célula Oculta",
+        "line": "Essa linha aqui você não vai abrir.",
+        "lose": "Reexibiram minhas colunas!"
+      },
+      {
+        "name": "Betinho Britadeira",
+        "title": "Operador do Barulho",
+        "line": "Não te escuto, estou medindo serviço!",
+        "lose": "Desligaram da tomada."
+      }
+    ]
+  },
+  {
+    "id": "angra_3",
+    "name": "Usina Nuclear Angra 3",
+    "nick": "Usina Angra Quem Sabe",
+    "city": "rio_de_janeiro",
+    "uf": "RJ",
+    "order": 5,
+    "kind": "usina",
+    "fact": "Obra alvo da Lava Jato em 2015 (PF e MPF apuraram propina e cartel) e parada desde então. Em 2026, com 65% executados, o TCU deu prazo até meados de 2027 para decidir o futuro.",
+    "status": "Paralisada; CNPE ainda não decidiu entre concluir e abandonar.",
+    "sources": [
+      "https://agenciabrasil.ebc.com.br/geral/noticia/2015-07/pf-deflagra-16a-fase-da-operacao-lava-jato",
+      "https://agenciainfra.com/blog/tcu-da-prazo-para-cnpe-decidir-sobre-conclusao-de-angra-3-em-2027/",
+      "https://www.congressonacional.leg.br/documents/137784508/154032361/9-12-2026+-+Eletronuclear.pdf/c874190a-ac76-467e-9e7f-c34d47c840dd"
+    ],
+    "signs": [
+      "Reator em fase de reflexão.",
+      "Decisão adiada para depois da decisão.",
+      "Peças guardadas com carinho desde o século passado."
+    ],
+    "boss": {
+      "name": "Doutor Isótopo Parado",
+      "title": "Barão da Meia-Vida",
+      "line": "Minha obra tem meia-vida: nunca passa da metade!",
+      "lose": "Fui desligado antes mesmo de ligar."
+    },
+    "guards": [
+      {
+        "name": "Cátia Comitê",
+        "title": "Secretária da Próxima Reunião",
+        "line": "Vamos remarcar esta batalha.",
+        "lose": "Decidiram. Que horror."
+      },
+      {
+        "name": "Seu Mofo",
+        "title": "Zelador do Almoxarifado",
+        "line": "Essa bomba d'água é mais velha que você!",
+        "lose": "Venceu a garantia... e eu também."
+      },
+      {
+        "name": "Geraldo Gêiser",
+        "title": "Contador de Radiação",
+        "line": "Bip. Bip. Bip. Isso é o taxímetro da obra.",
+        "lose": "Bip... final."
+      }
+    ]
+  },
+  {
+    "id": "canal_sertao",
+    "name": "Canal do Sertão Alagoano",
+    "nick": "Canal da Gota Prometida",
+    "city": "maceio",
+    "uf": "AL",
+    "order": 10,
+    "kind": "canal",
+    "fact": "Canal adutor iniciado há décadas; o TCU apontou sobrepreço e superfaturamento em trechos e chegou a reter pagamentos. Quatro trechos prontos; o 5º seguia em obras em 2026.",
+    "status": "Em obras: trecho 5 (km 123,4 a 150) em execução, prazo original de dez/2026 sem conclusão confirmada.",
+    "sources": [
+      "https://portal.tcu.gov.br/imprensa/noticias/obras-do-canal-do-sertao-alagoano-tem-sobrepreco",
+      "https://portal.tcu.gov.br/imprensa/noticias/tcu-mantem-medida-cautelar-a-empresas-do-canal-do-sertao-alagoano",
+      "https://www.tribunadosertao.com.br/alagoas/2026/03/22/876444-no-dia-mundial-da-agua-governo-de-alagoas-avanca-com-obras-hidricas-em-todas-as-regioes-do-estado",
+      "https://agenciagov.ebc.com.br/noticias/202405/lula-assina-ordem-de-servico-para-obras-que-vao-levar-agua-a-57-mil-no-sertao-alagoano-1"
+    ],
+    "signs": [
+      "A água chega no próximo trecho.",
+      "Proibido nadar. Também não há onde.",
+      "Cada curva, um aditivo refrescante."
+    ],
+    "boss": {
+      "name": "Coronel Torneira Seca",
+      "title": "Dono do Registro",
+      "line": "Água aqui só depois do próximo aditivo!",
+      "lose": "Abriram o registro... que vergonha."
+    },
+    "guards": [
+      {
+        "name": "Chico Balde",
+        "title": "Carregador Oficial",
+        "line": "Enquanto não chega o canal, eu cobro o frete.",
+        "lose": "Meu balde furou."
+      },
+      {
+        "name": "Lurdinha Miragem",
+        "title": "Relações Públicas",
+        "line": "Olha lá, água! Ali! Mais adiante!",
+        "lose": "Evaporei."
+      },
+      {
+        "name": "Tião Retroescavadeira",
+        "title": "Cavador de Trecho",
+        "line": "Cavo, paro, cobro e cavo de novo.",
+        "lose": "Atolei na própria vala."
+      }
+    ]
+  },
+  {
+    "id": "abreu_lima",
+    "name": "Refinaria Abreu e Lima (2º trem)",
+    "nick": "Refinaria Abre e Gasta",
+    "city": "recife",
+    "uf": "PE",
+    "order": 11,
+    "kind": "refinaria",
+    "fact": "Refinaria da Petrobras marcada pela Lava Jato e por auditorias do TCU sobre sobrepreço. O 2º trem ficou parado por anos; as obras foram retomadas, com conclusão prevista para 2029.",
+    "status": "1º trem em operação; 2º trem em obras.",
+    "sources": [
+      "https://www.bloomberglinea.com.br/negocios/da-lava-jato-a-papel-central-refinaria-abreu-e-lima-da-petrobras-amplia-capacidade/",
+      "https://portal.tcu.gov.br/imprensa/noticias/contrato-da-refinaria-abreu-e-lima-sera-objeto-de-tomada-de-contas-especial-pelo-tcu",
+      "https://agenciainfra.com/blog/petrobras-avanca-na-construcao-do-trem-2-da-refinaria-abreu-e-lima/"
+    ],
+    "signs": [
+      "Orçamento inflamável. Não acenda.",
+      "Trem 2: aguardando o maquinista.",
+      "Destilamos petróleo e paciência."
+    ],
+    "boss": {
+      "name": "Barão do Barril Elástico",
+      "title": "Magnata do Orçamento",
+      "line": "Meu barril cabe quanto dinheiro você quiser!",
+      "lose": "Estourou o barril... e o sigilo."
+    },
+    "guards": [
+      {
+        "name": "Valdo Válvula",
+        "title": "Operador do Vazamento",
+        "line": "Aqui só vaza verba.",
+        "lose": "Fecharam minha válvula."
+      },
+      {
+        "name": "Sueli Sobrepreço",
+        "title": "Orçamentista Criativa",
+        "line": "Esse parafuso custa o mesmo que um carro. É premium.",
+        "lose": "Fizeram cotação. Que golpe baixo!"
+      },
+      {
+        "name": "Nelson Maçarico",
+        "title": "Soldador de Aditivos",
+        "line": "Soldo um contrato no outro e ninguém vê a emenda.",
+        "lose": "Apagou minha chama."
+      }
+    ]
+  },
+  {
+    "id": "acquario_ceara",
+    "name": "Acquario Ceará (futuro Campus Iracema da UFC)",
+    "nick": "Aquário Sem Peixe",
+    "city": "fortaleza",
+    "uf": "CE",
+    "order": 14,
+    "kind": "museu",
+    "fact": "Aquário parado após consumir ao menos R$ 130 mi; o MP do Ceará moveu ações sobre a contratação sem licitação e o TCE cobrou solução. Doado à UFC em 2024, vira campus até 2028.",
+    "status": "Em reconversão: demolições internas em maio/2026; aquário virtual, sem peixes; entrega prevista para 2028.",
+    "sources": [
+      "https://mais.opovo.com.br/jornal/reportagem/2018/05/mp-afirma-que-ex-gestor-agiu-com-dolo-em-contratacao-para-acquario.html",
+      "https://mais.opovo.com.br/jornal/politica/2023/09/06/tce-cobra-governo-sobre-acquario-metrofor-e-outras-obras-paradas.html",
+      "https://www.opovo.com.br/noticias/fortaleza/2024/05/10/predio-do-antigo-acquario-do-ceara-e-oficialmente-doado-a-ufc.html",
+      "https://mais.opovo.com.br/jornal/cidades/2026/05/14/ufc-realiza-demolicoes-no-antigo-acquario-para-construcao-do-campus-iracema.html"
+    ],
+    "signs": [
+      "Não alimente os peixes. Que peixes?",
+      "Tubarões em processo licitatório.",
+      "Mergulhe fundo no esqueleto de concreto."
+    ],
+    "boss": {
+      "name": "Capitão Aquário Vazio",
+      "title": "Almirante do Tanque Seco",
+      "line": "Meus peixes são invisíveis, e a nota fiscal também!",
+      "lose": "Glub... afundei no seco."
+    },
+    "guards": [
+      {
+        "name": "Peixoto Holograma",
+        "title": "Tratador Virtual",
+        "line": "Curta nosso tubarão em realidade imaginária.",
+        "lose": "Caiu o wi-fi."
+      },
+      {
+        "name": "Dirce Maresia",
+        "title": "Guardiã da Ferrugem",
+        "line": "Essa ferrugem é patrimônio!",
+        "lose": "Passaram zarcão em mim."
+      },
+      {
+        "name": "Juca Snorkel",
+        "title": "Mergulhador de Entulho",
+        "line": "Já achei até orçamento antigo aqui embaixo.",
+        "lose": "Fiquei sem ar e sem verba."
+      }
+    ]
+  },
+  {
+    "id": "premium_1",
+    "name": "Refinaria Premium I (Bacabeira)",
+    "nick": "Refinaria Fantasma Premium",
+    "city": "sao_luis",
+    "uf": "MA",
+    "order": 16,
+    "kind": "refinaria",
+    "fact": "Refinaria abandonada pela Petrobras em 2015 ainda na fase inicial; a baixa contábil das Premium I e II foi de R$ 2,8 bi, e o TCU calculou perdas de R$ 3,8 bi.",
+    "status": "Cancelada desde 2015; a refinaria nunca foi construída.",
+    "sources": [
+      "https://diariodonordeste.verdesmares.com.br/negocios/refinarias-premium-i-e-ii-teriam-gerado-prejuizo-de-r-3-8-bilhoes-1.1397655",
+      "https://oimparcial.com.br/cidades/2015/09/refinarias-do-maranhao-e-ceara-deram-prejuizo-de-r-38-bilhoes-a-uniao/",
+      "https://portal.tcu.gov.br/imprensa/noticias/gestao-antieconomica-de-refinarias-pode-ter-gerado-prejuizo-a-petrobras"
+    ],
+    "signs": [
+      "Aqui será a maior refinaria. Será.",
+      "Terraplenagem premium: o nada bem nivelado.",
+      "Cuidado: pedra fundamental solitária."
+    ],
+    "boss": {
+      "name": "Visconde da Pedra Fundamental",
+      "title": "Assombração do Lançamento",
+      "line": "Inaugurei a pedra! Para que construir o resto?",
+      "lose": "Levaram minha pedra... era tudo que eu tinha."
+    },
+    "guards": [
+      {
+        "name": "Fantasma Terraplenildo",
+        "title": "Alisador do Vazio",
+        "line": "Nivelei o terreno. Dez vezes. Faturado.",
+        "lose": "Nasceu mato em mim."
+      },
+      {
+        "name": "Rita Maquete",
+        "title": "Zeladora da Miniatura",
+        "line": "Na maquete ficou uma beleza!",
+        "lose": "Pisaram na minha torre de isopor."
+      },
+      {
+        "name": "Bento Coquetel",
+        "title": "Mestre de Cerimônias",
+        "line": "Trouxe a fita para cortar. Só falta a obra.",
+        "lose": "Cortaram minha verba de salgadinho."
+      }
+    ]
+  },
+  {
+    "id": "vlt_cuiaba",
+    "name": "VLT de Cuiabá e Várzea Grande (hoje BRT)",
+    "nick": "VLT Que Virou Ônibus",
+    "city": "cuiaba",
+    "uf": "MT",
+    "order": 23,
+    "kind": "ferrovia",
+    "fact": "Prometido para a Copa de 2014, o VLT nunca operou; a PF apurou fraude e propina na Operação Descarrilho (2017). Foi trocado por um BRT, que acumulava atrasos em 2026.",
+    "status": "VLT abandonado; BRT em obras, com operação prometida até o fim de 2026 e sem inauguração confirmada.",
+    "sources": [
+      "https://diariodotransporte.com.br/2017/08/09/policia-federal-deflagra-operacao-descarrilho-por-fraudes-no-vlt-de-cuiaba/",
+      "https://agenciabrasil.ebc.com.br/geral/noticia/2023-03/apos-abandono-estrutura-do-vlt-de-cuiaba-comeca-ser-desmontada",
+      "https://diariodotransporte.com.br/2026/05/25/brt-de-cuiaba-mt-deve-comecar-a-operar-ate-o-fim-de-2026-com-onibus-eletricos-afirma-governo/",
+      "https://www12.senado.leg.br/noticias/materias/2026/06/11/wellington-fagundes-cobra-transparencia-sobre-brt-em-cuiaba-e-varzea-grande"
+    ],
+    "signs": [
+      "Próximo trem: consulte a próxima década.",
+      "Trilhos em promoção. Leve dois.",
+      "Estação Copa: aguardando o apito inicial."
+    ],
+    "boss": {
+      "name": "Maquinista Zé Descarrilado",
+      "title": "Condutor do Trem Parado",
+      "line": "Todos a bordo! Ninguém sai do lugar!",
+      "lose": "Saí dos trilhos que eu nem terminei."
+    },
+    "guards": [
+      {
+        "name": "Bilheteira Odete",
+        "title": "Vendedora de Passagem Futura",
+        "line": "Vendo passagem para 2014.",
+        "lose": "Pediram reembolso, ai de mim."
+      },
+      {
+        "name": "Juvenal Dormente",
+        "title": "Guarda dos Trilhos",
+        "line": "Zzz... o trem já passou?",
+        "lose": "Me acordaram para depor."
+      },
+      {
+        "name": "Kátia Troca-Modal",
+        "title": "Consultora de Mudança de Ideia",
+        "line": "Era trem, agora é ônibus. Amanhã é jegue.",
+        "lose": "Voltei ao projeto original: nenhum."
+      }
+    ]
+  }
+]

@@ -205,7 +205,7 @@ const POLITICOS = [
   { id: 'cunhamon', name: 'Cunhamon', short: 'Eduardo Cunha', poke: 'Cloyster', real: 'Eduardo Cunha', types: ['LAVAGEM'], base: [50, 95, 180, 70], zone: 3, w: 1, cr: 0.45,
     learn: [[1, 'manobra'], [1, 'laranja'], [16, 'suica'], [21, 'offshore']],
     art: { hair: 'receding', hc: 'gray', glasses: true, acc: 'cash' },
-    fact: 'Ex-presidente da Câmara que comandou o impeachment de Dilma. Cassado em 2016 e condenado na Lava Jato por contas secretas na Suíça.' },
+    fact: 'Ex-presidente da Câmara que comandou o impeachment de Dilma. Cassado em 2016. Condenado na Lava Jato no caso das contas na Suíça; o STF depois anulou a condenação.' },
   { id: 'renanzilla', name: 'Renanzilla', short: 'Renan Calheiros', poke: 'Magneton', real: 'Renan Calheiros', types: ['PROPINA'], base: [50, 60, 95, 70], zone: 3, w: 4,
     learn: [[1, 'tomaladaca'], [1, 'foro'], [15, 'manobra'], [20, 'orcamento']],
     art: { hair: 'short', hc: 'gray', acc: 'cash' },
@@ -775,7 +775,12 @@ const ITEMS = {
   preventiva:  { name: 'Prisão Preventiva',      price: 2000, tier: 11, ball: 3.5, desc: 'Difícil escapar dessa.' },
   cafe:        { name: 'Café da Delegacia',      price: 150,  heal: 25,  desc: 'Recupera 25 de vida.' },
   cafeforte:   { name: 'Café Extraforte',        price: 500, tier: 5,  heal: 80,  desc: 'Recupera 80 de vida.' },
-  habeas:      { name: 'Habeas Corpus',          price: 300, tier: 2,  cure: true, desc: 'Livra um aliado de INVESTIGADO, PRESO ou PEDIDO DE VISTA.' },
+  envelope:    { name: 'Envelope do Investigador', price: 200, cure: 'investigado', desc: 'Cura INVESTIGADO. O caso esfria e ninguém sabe por quê.' },
+  nota:        { name: 'Nota de Esclarecimento', price: 250,  tier: 2, cure: 'queimado', desc: 'Cura QUEIMADO NA MÍDIA. "Foi tirado de contexto."' },
+  habeas:      { name: 'Habeas Corpus',          price: 250,  tier: 2, cure: 'preso', desc: 'Cura PRESO PREVENTIVO. Assinado de madrugada.' },
+  despertador: { name: 'Despertador de Gabinete', price: 250, tier: 3, cure: 'vista', desc: 'Cura PEDIDO DE VISTA. Toca o hino às cinco da manhã.' },
+  desbloqueio: { name: 'Desbloqueio Judicial',   price: 300,  tier: 3, cure: 'congelado', desc: 'Cura BENS BLOQUEADOS. A liminar chega de moto.' },
+  anistia:     { name: 'Anistia Ampla',          price: 1200, tier: 7, cure: true, desc: 'Cura qualquer estado. Ampla, geral e irrestrita.' },
   atestado:    { name: 'Atestado Médico',        price: 800, tier: 6,  revive: true, desc: 'Reanima um aliado com metade da vida.' },
   plano:       { name: 'Plano de Saúde',         price: 3000, tier: 8, train: 0, desc: 'Treino: +10 em Vida.' },
   academia:    { name: 'Aula de Boxe',           price: 3000, tier: 8, train: 1, desc: 'Treino: +10 em Truculência (golpes físicos).' },
@@ -788,7 +793,7 @@ const ITEMS = {
   emenda:      { name: 'Emenda Pix',             price: 0, up: true, desc: 'Cai na conta sem explicação: sobe um nível na hora.' },
 };
 // Ordem de chegada ao almoxarifado: "tier" é a posição da capital que libera o item (ver estrada.js).
-const SHOP = ['mandado', 'cafe', 'habeas', 'tornozeleira', 'cafeforte', 'atestado', 'plano', 'academia', 'colete', 'oratoria', 'consulta', 'corrida', 'preventiva', 'cafepalacio', 'supremo'];
+const SHOP = ['mandado', 'cafe', 'envelope', 'nota', 'habeas', 'despertador', 'desbloqueio', 'tornozeleira', 'cafeforte', 'atestado', 'anistia', 'plano', 'academia', 'colete', 'oratoria', 'consulta', 'corrida', 'preventiva', 'cafepalacio', 'supremo'];
 
 const BOSSES = {
   cabral: {
