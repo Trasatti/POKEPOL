@@ -32,6 +32,9 @@ const movePP = mv => mv.pp || (!mv.pow ? 20 : mv.pow >= 90 ? 5 : mv.pow >= 75 ? 
 MOVES.desespero = { name: 'Desespero', type: 'NORMAL', cat: 'fis', pow: 50, acc: 100, pp: 1, eff: 'recoil', chance: 100 };
 
 // ---------- Base, carreira e status ----------
+// Aqui ninguém chega ao 13: o nível aparece como "12+1".
+const lvTxt = n => n === 13 ? '12+1' : String(n);
+
 // Os seis atributos (ordem usada em base, iv e tr) e o equivalente no Pokémon.
 const STATS = [
   { k: 'hp',  name: 'Vida',        like: 'HP',              does: 'quanto dano o político aguenta' },

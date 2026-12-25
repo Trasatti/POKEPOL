@@ -322,7 +322,7 @@ function monDetailHTML(p, m) {
   const extra = m ? `${statBars(p, m)}<div class="moves">${m.moves.map(k => `<span>${{ fis: '👊', esp: '📡', status: '✨' }[moveCat(MOVES[k])]} ${MOVES[k].name} <span class="dim">${m.pp[k]}/${movePP(MOVES[k])}</span></span>`).join('')}</div><div class="sec"><b>Vida:</b> ${m.hp}/${st.hp} · <b>Temperamento:</b> ${temperOf(m)[0]} · <b>Treino:</b> ${(m.tr || []).reduce((a, b) => a + b, 0)}/${TRAIN_TOTAL}</div>
       <div class="sec"><b>Cargo:</b> ${rankName(m) || '—'} ${statusChip(m)}</div><div class="sec"><b>Habilidade:</b> ${ab}</div>`
     : statBars(p) + `<div class="sec">${weakSide(p)}</div>` + (p.career ? `<div class="sec"><b>Carreira:</b> ${p.career.map(c => c.rank).join(' → ')}</div>` : '');
-  return `<h2><span class="ell">Nº ${String(p.dex).padStart(3, '0')} ${seen ? '?????' : dexName(p)}</span><span>${m ? 'Nv ' + m.lvl : (G.caught[p.id] ? 'PRESO' : '')}</span></h2>
+  return `<h2><span class="ell">Nº ${String(p.dex).padStart(3, '0')} ${seen ? '?????' : dexName(p)}</span><span>${m ? 'Nv ' + lvTxt(m.lvl) : (G.caught[p.id] ? 'PRESO' : '')}</span></h2>
     <div class="body"><div class="pic"><img src="${img}">${seen ? '' : typeChips(p.types)}</div>
     <div class="txt">${seen ? 'Ainda não visto. Procure no mato alto!' :
       `<b>${p.real}</b>${p.poke ? ` <span class="dim">· inspirado em ${p.poke}</span>` : ''}<br><span class="cls">${classLine(p.types[0])}</span>` + (m ? extra + `<div class="sec">${p.fact}</div>` : `<br>${p.fact}` + extra)}
@@ -347,7 +347,7 @@ async function openPolidex() {
 function partyRow(m) {
   const st = stats(m), f = m.hp / st.hp, cl = POL[m.id].types[0];
   const foe = S.mode === 'battle' && B && B.team[B.ei];   // na batalha, mostra quem leva vantagem contra o adversário
-  return `<img src="${spriteURL(POL[m.id])}"><span class="grow2"><span class="l1"><span class="nm">${monName(m)}</span><span class="lv">Nv${m.lvl}</span>${statusChip(m)}${foe ? edgeMark(typeMult(cl, POL[foe.id].types)) : ''}</span><span class="dim l2"><span class="chip" style="background:${TYPES[cl].color}">${TYPES[cl].icon} ${TYPES[cl].label}</span> ${rankName(m) || ''}</span></span>
+  return `<img src="${spriteURL(POL[m.id])}"><span class="grow2"><span class="l1"><span class="nm">${monName(m)}</span><span class="lv">Nv${lvTxt(m.lvl)}</span>${statusChip(m)}${foe ? edgeMark(typeMult(cl, POL[foe.id].types)) : ''}</span><span class="dim l2"><span class="chip" style="background:${TYPES[cl].color}">${TYPES[cl].icon} ${TYPES[cl].label}</span> ${rankName(m) || ''}</span></span>
     <span class="hpc"><div class="hpbar ${hpClass(f)}"><i style="width:${f * 100}%"></i></div><span class="dim">${m.hp}/${st.hp}</span></span>`;
 }
 
@@ -371,6 +371,7 @@ async function pickPartyMember(title, filter = () => true) {
 
 function useHealItem(key, m) {
   const it = ITEMS[key], st = stats(m);
+  if (it.up) return false;
   if (it.train != null) { if (!train(m, it.train, 10)) return false; }
   else if (it.cure) { if (!m.status || m.hp <= 0) return false; m.status = null; m.sleep = 0; }
   else if (it.revive) { if (m.hp > 0) return false; m.hp = Math.floor(st.hp / 2); }
@@ -394,9 +395,16 @@ async function openBag(inBattle = false) {
     if (i < 0) return null;
     const k = keys[i], it = ITEMS[k];
     if (it.ball) { if (inBattle) return { ball: k }; toast('Use em batalha!'); continue; }
+    if (it.up && inBattle) { toast('Emenda só fora da batalha!'); continue; }
     if (it.train != null && inBattle) { toast('Treino só fora da batalha!'); continue; }
-    const m = await pickPartyMember('Usar em quem?', mm => it.train != null ? (mm.tr || [])[it.train] < TRAIN_MAX && mm.tr.reduce((a, b) => a + b, 0) < TRAIN_TOTAL : it.cure ? mm.hp > 0 && !!mm.status : it.revive ? mm.hp <= 0 : mm.hp > 0 && mm.hp < stats(mm).hp);
+    const m = await pickPartyMember('Usar em quem?', mm => it.up ? mm.hp > 0 && mm.lvl < 100 : it.train != null ? (mm.tr || [])[it.train] < TRAIN_MAX && mm.tr.reduce((a, b) => a + b, 0) < TRAIN_TOTAL : it.cure ? mm.hp > 0 && !!mm.status : it.revive ? mm.hp <= 0 : mm.hp > 0 && mm.hp < stats(mm).hp);
     if (!m) continue;
+    if (it.up) {
+      G.items[k]--; if (!G.items[k]) delete G.items[k];
+      m.xp = Math.max(m.xp, (m.lvl + 1) ** 3);
+      await say(`A emenda caiu na conta de ${monName(m)}. Ninguém pediu prestação de contas.`);
+      await levelUps(m, false); closeDlg(); continue;
+    }
     const before = m.hp;
     if (useHealItem(k, m)) {
       if (inBattle) return { used: k, mon: m, healed: m.hp - before };
@@ -457,6 +465,7 @@ async function healAll() {
 
 async function pfHQ() {
   G.lastPF = { x: G.x, y: G.y };
+  markVisited(); await announceStock();
   await say('Superintendência da Polícia Federal. Em que posso ajudar, agente?', { wait: false });
   for (;;) {
     const i = await choose(['CURAR EQUIPE', 'ALMOXARIFADO', 'CARCERAGEM', 'SAIR']);
@@ -475,10 +484,13 @@ async function pfHQ() {
 
 async function shop() {
   for (;;) {
-    const i = await listScreen('ALMOXARIFADO', SHOP, k => `<span class="grow">${ITEMS[k].name}<br><span class="dim">${ITEMS[k].desc}</span></span><span>${fmtMoney(ITEMS[k].price)}</span>`,
+    const list = stockList(), next = SHOP.find(k => !list.includes(k));
+    const i = await listScreen('ALMOXARIFADO', next ? list.concat(null) : list, k => k ? `<span class="grow">${ITEMS[k].name}<br><span class="dim">${ITEMS[k].desc}</span></span><span>${fmtMoney(ITEMS[k].price)}</span>`
+      : `<span class="grow dim">🔒 Próximo lote<br>Chega na ${ITEMS[next].tier}ª capital da viagem, com ${Math.max(0, ITEMS[next].tier - 3)} insígnia(s).</span>`,
       { right: 'Cofre: ' + fmtMoney(G.money) });
     if (i < 0) return;
-    const k = SHOP[i];
+    const k = list[i];
+    if (!k) { toast('Ainda não chegou!'); continue; }
     const pr = ITEMS[k].price;
     await say(`${ITEMS[k].name}: ${fmtMoney(pr)} cada. Quantos?`, { wait: false });
     const q = await choose([`x1 · ${fmtMoney(pr)}`, `x5 · ${fmtMoney(pr * 5)}`, `x10 · ${fmtMoney(pr * 10)}`, 'VOLTAR'], { cls: 'menu-right' });
@@ -522,6 +534,7 @@ function worldPress(btn) {
     const [dx, dy] = DIRS[G.dir];
     const tx = G.x + dx, ty = G.y + dy;
     const npc = World.npcs.find(n => n.x === tx && n.y === ty && !n.hidden);
+    if (npc && npc.foe) { npc.dir = { up: 'down', down: 'up', left: 'right', right: 'left' }[G.dir]; runScript(() => fieldFight(npc)); return; }
     if (npc) { npc.dir = { up: 'down', down: 'up', left: 'right', right: 'left' }[G.dir]; runScript(() => talk(npc.lines)); return; }
     const sign = World.signs[`${tx},${ty}`];
     if (sign) { runScript(() => talk([sign])); return; }
@@ -581,6 +594,8 @@ function showRegion() {
 function onStep() {
   if (INT) return interiorStep();
   showRegion();
+  const it = itemAt(G.x, G.y); if (it) { runScript(() => pickItem(it)); return; }
+  const foe = foeSeeing(G.x, G.y); if (foe) { runScript(() => fieldFight(foe, true)); return; }
   const zone = tileAt(G.x, G.y) === 'tall' && zoneAt(G.x, G.y);
   if (zone && Math.random() < 0.12) {
     runScript(() => wildEncounter(zone));
@@ -624,7 +639,13 @@ function drawWorld() {
     const bi = buildingImg(b);
     if (bi) ctx.drawImage(bi, b.x * TILE - camX, b.y * TILE - camY, b.w * TILE, b.h * TILE);
   }
-  const actors = World.npcs.filter(n => !n.hidden).map(n => ({ y: n.y * TILE, draw: () => drawActor(personSprite(n.look, n.dir, 0), n.x * TILE - camX, n.y * TILE - camY) }));
+  if (G) drawHiddenItems(camX, camY, VW, VH);
+  const actors = World.npcs.filter(n => !n.hidden).map(n => ({ y: (n.y + (n.oy || 0)) * TILE, draw: () => {
+    const X = (n.x + (n.ox || 0)) * TILE - camX, Y = (n.y + (n.oy || 0)) * TILE - camY;
+    if (X < -TILE * 2 || Y < -TILE * 2 || X > VW + TILE || Y > VH + TILE * 2) return;
+    drawActor(personSprite(n.look, n.dir, n.fr || 0), X, Y);
+    if (n.alert) drawAlert(X, Y);
+  } }));
   actors.push({ y: py, draw: () => {
     // Ciclo do Fire Red: pé esquerdo / parado / pé direito / parado, com leve balanço.
     const stepping = S.moving && S.mt < 0.6;
@@ -812,7 +833,7 @@ async function whiteout() {
   await say('Todos os seus aliados foram derrotados...');
   G.money = Math.floor(G.money * 0.9);   // perder dói pouco: só 10% da verba
   await say('Você foi afastado e levado de volta à Superintendência. A corregedoria bloqueou 10% da verba.');
-  healAll(); const back = G.lastPF || startPos(); INT = null; S.iris = null; G.x = back.x; G.y = back.y; G.dir = 'up'; S.moving = false;
+  healAll(); const back = G.lastPF || startPos(); INT = null; S.iris = null; for (const n of World.npcs) if (n.home) Object.assign(n, n.home); G.x = back.x; G.y = back.y; G.dir = 'up'; S.moving = false;
   saveGame(); closeDlg();
 }
 
@@ -834,7 +855,7 @@ function statusChip(m) {
 function hudHTML(m, side) {
   const st = stats(m), f = Math.max(0, m.hp / st.hp);
   const xpNow = m.xp - m.lvl ** 3, xpNeed = (m.lvl + 1) ** 3 - m.lvl ** 3;
-  return `<div class="top"><span>${monName(m)}${G.caught[m.id] && side === 'e' ? ' 🔒' : ''}</span><span>Nv${m.lvl}</span></div>
+  return `<div class="top"><span>${monName(m)}${G.caught[m.id] && side === 'e' ? ' 🔒' : ''}</span><span>Nv${lvTxt(m.lvl)}</span></div>
     <div class="rank"><span class="rk">${rankName(m)}</span> ${statusChip(m)} ${typeChips(POL[m.id].types)}</div>
     <div class="hpline"><span>HP</span><div class="hpbar ${hpClass(f)}"><i style="width:${f * 100}%"></i></div></div>
     ${side === 'p' ? `<div class="num">${Math.max(0, m.hp)}/${st.hp}</div><div class="xp"><i style="width:${Math.min(100, xpNow / xpNeed * 100)}%"></i></div>` : ''}`;
@@ -1310,21 +1331,26 @@ async function giveXP(foe) {
     if (tr) toast(`${monName(m)} treinou ${STATS[si].name} (+${tr})`);
     if (i === B.pi) updateHud();
     await say(`${monName(m)} ganhou ${each} pontos de experiência!`);
+    await levelUps(m, i === B.pi);
+  }
+  B.used = new Set([B.pi]);
+}
+
+// Sobe os níveis pendentes (luta ou Emenda Pix); onField = está em campo na batalha.
+async function levelUps(m, onField) {
     while (m.lvl < 100 && m.xp >= (m.lvl + 1) ** 3) {
       const was = stats(m), old = was.hp, oldStage = careerStage(POL[m.id], m.lvl);
       m.lvl++;
       m.hp += stats(m).hp - old;
-      if (i === B.pi) updateHud();
+      if (onField) updateHud();
       sfx(784, 0.1, 'square', 0.05); await sleep(90); sfx(1046, 0.15, 'square', 0.05);
       const now = stats(m), card = el('div', 'box lvcard', STATS.map(s => `<span>${s.name}</span><b>${now[s.k]}</b><i>+${now[s.k] - was[s.k]}</i>`).join(''));
       ui.appendChild(card);
-      await say(`${monName(m)} subiu para o nível ${m.lvl}!`);
+      await say(`${monName(m)} subiu para o nível ${lvTxt(m.lvl)}!${m.lvl === 13 ? ' (Aqui ninguém fala o outro número.)' : ''}`);
       card.remove();
       for (const [l, mk] of POL[m.id].learn) if (l === m.lvl) await learnMove(m, mk);
-      if (careerStage(POL[m.id], m.lvl) !== oldStage) { await promote(m, i === B.pi); if (i === B.pi) { $('#hudP').dataset.key = ''; updateHud(); } }
+      if (careerStage(POL[m.id], m.lvl) !== oldStage) { await promote(m, onField); if (onField) { $('#hudP').dataset.key = ''; updateHud(); } }
     }
-  }
-  B.used = new Set([B.pi]);
 }
 
 async function throwBall(key) {
@@ -1567,6 +1593,7 @@ function boot() {
   buildWorld();
   addTravelArt();
   spawnGymGuards();
+  spawnFoes();
   fitCanvas();
   requestAnimationFrame(frame);
   const ready = Promise.all([loadBalance(), loadGyms(), loadEmpresas(), loadCustomSprites(), document.fonts ? document.fonts.ready : null, document.fonts ? document.fonts.load('700 16px Nunito') : null])

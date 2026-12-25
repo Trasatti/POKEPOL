@@ -101,7 +101,7 @@ function drawInterior() {
   for (const n of INT.npcs) if (!n.gone) things.push({ y: (n.y + (n.oy || 0)) * TILE, draw: () => {
     const X = (n.x + (n.ox || 0)) * TILE - cx, Y = (n.y + (n.oy || 0)) * TILE - cy;
     drawActor(personSprite(n.look, n.dir, n.fr || 0), X, Y);
-    if (n.alert) { ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2a2433'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(X + TILE / 2 - 7, Y - TILE * 0.95, 14, 17, 4); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#d02030'; ctx.fillRect(X + TILE / 2 - 1.5, Y - TILE * 0.95 + 3, 3, 7); ctx.fillRect(X + TILE / 2 - 1.5, Y - TILE * 0.95 + 11.5, 3, 3); }
+    if (n.alert) drawAlert(X, Y);
   } });
   const fr = S.moving && S.mt < 0.6 ? 1 + (S.frame % 2) : 0;
   things.push({ y: py, draw: () => drawActor(personSprite(AGENT_LOOK, G.dir, fr), px - cx, py - cy - (fr ? 2 : 0)) });
@@ -172,15 +172,7 @@ function interiorStep() {
 
 // O capanga vê o agente passar, vem até ele e desafia.
 async function spotted(t) {
-  t.alert = true; sfx(988, 0.08); await sleep(80); sfx(1318, 0.16); await sleep(520); t.alert = false;
-  const dir = t.x > G.x ? -1 : 1;
-  t.dir = dir < 0 ? 'left' : 'right';
-  while (Math.abs(t.x - G.x) > 1) {
-    t.fr = 1 + (t.x & 1);
-    await anim(170, k => { t.ox = dir * k; });
-    t.x += dir; t.ox = 0;
-  }
-  t.fr = 0; G.dir = dir < 0 ? 'right' : 'left';
+  await noticeAndCome(t);
   await fightTrainer(t);
 }
 
@@ -306,7 +298,7 @@ function drawVersus() {
   for (let i = -1; i < 9; i++) { const x = ((i * 64 - t * 110) % 576 + 576) % 576 - 40 + 0; ctx.beginPath(); ctx.moveTo(x + 60, 0); ctx.lineTo(x + 86, 0); ctx.lineTo(x - 34, SH); ctx.lineTo(x - 60, SH); ctx.fill(); }
   if (L) { ctx.fillStyle = `rgba(20,0,10,${0.22 + 0.16 * Math.sin(t * 7)})`; ctx.fillRect(0, 0, SW, SH); }
   ctx.font = '20px sans-serif'; ctx.globalAlpha = 0.35;
-  for (let i = 0; i < 9; i++) ctx.fillText(TYPES[V.cls].icon, 250 + (i * 53) % 230, ((i * 61 + t * 42) % 230) - 10);
+  if (V.cls !== 'NORMAL') for (let i = 0; i < 9; i++) ctx.fillText(TYPES[V.cls].icon, 250 + (i * 53) % 230, ((i * 61 + t * 42) % 230) - 10);
   ctx.globalAlpha = 1; ctx.restore();
   ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cut + 60, 0); ctx.lineTo(cut - 60, SH); ctx.stroke();
   // políticos como marionetes, presos por fios à mão do adversário
@@ -323,7 +315,7 @@ function drawVersus() {
   // faixa com função e classe
   ctx.fillStyle = 'rgba(8,10,24,.82)'; ctx.fillRect(0, 0, SW, 21);
   ctx.textAlign = 'left'; ctx.fillStyle = '#f4c430'; ctx.font = '800 11px Nunito, sans-serif'; ctx.fillText(V.tag, 8, 14.5);
-  ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.fillText(`${TYPES[V.cls].icon} ${TYPES[V.cls].label}`, SW - 8, 14.5);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; if (V.cls !== 'NORMAL') ctx.fillText(`${TYPES[V.cls].icon} ${TYPES[V.cls].label}`, SW - 8, 14.5);
   if (V.vs > 0) {
     const s = 1 + (1 - V.vs) * 2.2;
     ctx.save(); ctx.translate(SW / 2 - 8, 112); ctx.scale(s, s); ctx.textAlign = 'center'; ctx.font = '30px "Press Start 2P", monospace';

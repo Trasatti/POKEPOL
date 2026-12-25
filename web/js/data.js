@@ -771,20 +771,24 @@ const ZONE_LEVELS = { 1: [3, 7], 2: [8, 14], 3: [14, 22] };
 
 const ITEMS = {
   mandado:     { name: 'Mandado de Prisão',      price: 200,  ball: 1,   desc: 'Prende um político enfraquecido.' },
-  tornozeleira:{ name: 'Tornozeleira Eletrônica', price: 600,  ball: 1.8, desc: 'Prisão mais garantida que o mandado.' },
-  preventiva:  { name: 'Prisão Preventiva',      price: 2000, ball: 3.5, desc: 'Difícil escapar dessa.' },
+  tornozeleira:{ name: 'Tornozeleira Eletrônica', price: 600, tier: 4,  ball: 1.8, desc: 'Prisão mais garantida que o mandado.' },
+  preventiva:  { name: 'Prisão Preventiva',      price: 2000, tier: 11, ball: 3.5, desc: 'Difícil escapar dessa.' },
   cafe:        { name: 'Café da Delegacia',      price: 150,  heal: 25,  desc: 'Recupera 25 de vida.' },
-  cafeforte:   { name: 'Café Extraforte',        price: 500,  heal: 80,  desc: 'Recupera 80 de vida.' },
-  habeas:      { name: 'Habeas Corpus',          price: 300,  cure: true, desc: 'Livra um aliado de INVESTIGADO, PRESO ou PEDIDO DE VISTA.' },
-  atestado:    { name: 'Atestado Médico',        price: 800,  revive: true, desc: 'Reanima um aliado com metade da vida.' },
-  plano:       { name: 'Plano de Saúde',         price: 3000, train: 0, desc: 'Treino: +10 em Vida.' },
-  academia:    { name: 'Aula de Boxe',           price: 3000, train: 1, desc: 'Treino: +10 em Truculência (golpes físicos).' },
-  colete:      { name: 'Curso de Couraça',       price: 3000, train: 2, desc: 'Treino: +10 em Couraça (resiste a golpes físicos).' },
-  oratoria:    { name: 'Curso de Oratória',      price: 3000, train: 3, desc: 'Treino: +10 em Influência (golpes à distância).' },
-  consulta:    { name: 'Consulta Jurídica',      price: 3000, train: 4, desc: 'Treino: +10 em Assessoria (resiste à distância).' },
-  corrida:     { name: 'Treino de Fuga',         price: 3000, train: 5, desc: 'Treino: +10 em Agilidade (age primeiro).' },
+  cafeforte:   { name: 'Café Extraforte',        price: 500, tier: 5,  heal: 80,  desc: 'Recupera 80 de vida.' },
+  habeas:      { name: 'Habeas Corpus',          price: 300, tier: 2,  cure: true, desc: 'Livra um aliado de INVESTIGADO, PRESO ou PEDIDO DE VISTA.' },
+  atestado:    { name: 'Atestado Médico',        price: 800, tier: 6,  revive: true, desc: 'Reanima um aliado com metade da vida.' },
+  plano:       { name: 'Plano de Saúde',         price: 3000, tier: 8, train: 0, desc: 'Treino: +10 em Vida.' },
+  academia:    { name: 'Aula de Boxe',           price: 3000, tier: 8, train: 1, desc: 'Treino: +10 em Truculência (golpes físicos).' },
+  colete:      { name: 'Curso de Couraça',       price: 3000, tier: 8, train: 2, desc: 'Treino: +10 em Couraça (resiste a golpes físicos).' },
+  oratoria:    { name: 'Curso de Oratória',      price: 3000, tier: 8, train: 3, desc: 'Treino: +10 em Influência (golpes à distância).' },
+  consulta:    { name: 'Consulta Jurídica',      price: 3000, tier: 8, train: 4, desc: 'Treino: +10 em Assessoria (resiste à distância).' },
+  corrida:     { name: 'Treino de Fuga',         price: 3000, tier: 8, train: 5, desc: 'Treino: +10 em Agilidade (age primeiro).' },
+  cafepalacio: { name: 'Café do Palácio',        price: 1500, tier: 15, heal: 9999, desc: 'Recupera toda a vida. Servido em xícara oficial.' },
+  supremo:     { name: 'Ordem do Supremo',       price: 9000, tier: 20, ball: 8, desc: 'A prisão mais difícil de escapar.' },
+  emenda:      { name: 'Emenda Pix',             price: 0, up: true, desc: 'Cai na conta sem explicação: sobe um nível na hora.' },
 };
-const SHOP = ['mandado', 'tornozeleira', 'preventiva', 'cafe', 'cafeforte', 'habeas', 'atestado', 'plano', 'academia', 'colete', 'oratoria', 'consulta', 'corrida'];
+// Ordem de chegada ao almoxarifado: "tier" é a posição da capital que libera o item (ver estrada.js).
+const SHOP = ['mandado', 'cafe', 'habeas', 'tornozeleira', 'cafeforte', 'atestado', 'plano', 'academia', 'colete', 'oratoria', 'consulta', 'corrida', 'preventiva', 'cafepalacio', 'supremo'];
 
 const BOSSES = {
   cabral: {
